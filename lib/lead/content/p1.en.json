@@ -1,0 +1,640 @@
+[
+ {
+  "day": 1,
+  "title": "What leadership really is",
+  "insight": [
+   "There are around 350 definitions of leadership. Today, learn four that will guide your whole journey.",
+   "One: leadership is influence, the ability of one person to inspire, guide and develop others toward a shared purpose. You are leading whenever your words, your actions or your example help someone think, act or become better.",
+   "Two: leadership is a learned behaviour, an observable set of skills that anyone willing can develop. No one is born finished.",
+   "Three: leadership is not what we do; it is who we are. It has nothing to do with age, seniority or position.",
+   "Four, the highest definition: leadership is getting people to do what needs to be done, when and how it needs to be done, because they want to do it.",
+   "There are also three ways to use leadership. Doing things TO people uses them. Doing things FOR people makes them dependent. Doing things THROUGH people helps everyone grow. Only the third is true leadership. So the next time you ask, \"Why don't they do something?\", look in the mirror. Leadership starts with you, at any age, wherever you are."
+  ],
+  "example": "Think of Mama Ngono on a small street in Yaoundé. She has no title. Before the rainy season, she clears the gutter in front of her own house first. Then she knocks on her neighbours' doors and asks each family to clear theirs. By Saturday the whole street is working, and nobody was forced. Her influence moved people (one). She learned it by watching her own mother (two). It came from who she is, not from a position (three). And people did what needed to be done because they wanted to (four). She led THROUGH people.",
+  "closing": "So remember: leadership is not a title you wait for. It is influence you choose to use, today. Ask yourself: where can I help one person think, act or become better before tonight? Now, let's see what you would do.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "The water pipe on your street has been leaking for two weeks. Neighbours of every age complain each evening, but nobody acts. You have no title on the street. What do you do?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Wait for the authorities. It is not my job.",
+      "feedback": "Leadership is a function, not a title. Waiting for someone in charge can mean waiting forever.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Talk to two neighbours, agree on a plan together, and report the leak or bring in a plumber.",
+      "feedback": "That is leading THROUGH people: everyone acts and everyone grows. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Patch it myself every night without telling anyone.",
+      "feedback": "Kind, but doing everything FOR people keeps them dependent. Leaders involve others.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "truefalse",
+    "prompt": "True or false",
+    "statement": "You need a title to be a leader.",
+    "answer": false,
+    "explain": "Leadership is function, not title."
+   },
+   {
+    "type": "match",
+    "prompt": "Match the pairs",
+    "pairs": [
+     [
+      "Doing things TO people",
+      "uses them"
+     ],
+     [
+      "Doing things FOR people",
+      "makes them dependent"
+     ],
+     [
+      "Doing things THROUGH people",
+      "everyone grows."
+     ]
+    ]
+   },
+   {
+    "type": "fill",
+    "prompt": "Fill in the blank",
+    "statement": "\"Leadership is ______: the ability of one person to inspire, guide and develop others toward a shared purpose.\"",
+    "answer": "influence"
+   }
+  ],
+  "action": "Say out loud: \"I am not a leader\" is finished. \"I am learning to lead\" starts today. Then name one person you will positively influence before tonight, and do it.",
+  "reflection": "Until today, my definition of leadership was…",
+  "proverb": "\"He who learns, teaches.\" (Ethiopian proverb)",
+  "badge": []
+ },
+ {
+  "day": 2,
+  "title": "Know who you are",
+  "insight": [
+   "In 1955, in Bangkok, workers were moving a large statue everyone thought was plaster. It slipped, the plaster cracked, and something shone underneath. Under the plaster was solid gold. Long before, people had covered it to protect it from invaders, and over time everyone forgot what was inside.",
+   "Many of us are like that statue. Labels, fear, failures and other people's opinions cover the gold inside us.",
+   "The first question every leader must answer is \"Who am I?\" Leadership is not only something you do; it is something you are. The first person you must know is yourself. The first person you must get along with is yourself. The first person who will cause you problems is yourself. And the first person you must change is yourself.",
+   "So stand in front of the mirror. Insecure leaders copy others, perform for applause and see gifted people as a threat. Secure leaders know their value, so they are free to serve and to celebrate others. Your value was never in the plaster. Today, start chipping it away."
+  ],
+  "example": "",
+  "closing": "So remember: your value was never in the plaster. Before you lead anyone, know who you are. Ask yourself: what is one label I have believed about myself that is not true? Now, let's see what you would do.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "At a family meeting, your niece, much younger than you, shares a brilliant idea for the family business. Everyone praises her. You feel small. What do you do?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Point out the weak spots in her idea so I look stronger.",
+      "feedback": "That is insecurity talking. Insecure leaders see gifted people as a threat.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Thank her in front of everyone and offer to help her lead that part.",
+      "feedback": "Secure leaders celebrate other people's gifts. Her gold does not take away yours. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Stay silent and leave early.",
+      "feedback": "Fear keeps you small. Knowing your own value frees you to welcome hers.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "choice",
+    "prompt": "Multiple choice",
+    "question": "In the golden statue story, what hid the gold?",
+    "options": [
+     {
+      "key": "A",
+      "text": "gold paint",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "plaster",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "sand",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "type": "truefalse",
+    "prompt": "True or false",
+    "statement": "Secure leaders see gifted people as a threat.",
+    "answer": false,
+    "explain": "Secure leaders celebrate them."
+   },
+   {
+    "type": "fill",
+    "prompt": "Fill in the blank",
+    "statement": "\"The first person I must change is ______.\"",
+    "answer": "myself"
+   }
+  ],
+  "action": "Stand in front of a mirror and say three true strengths out loud. Then write down one label, one piece of \"plaster\", you will stop believing about yourself.",
+  "reflection": "One label that has covered my gold is…",
+  "proverb": "\"No matter how long a log stays in the water, it does not become a crocodile.\" (Bambara proverb, Mali)",
+  "badge": []
+ },
+ {
+  "day": 3,
+  "title": "Lead yourself first",
+  "insight": [
+   "Self-leadership is the daily practice of growing the qualities inside you, vision, character, discipline and excellence, that give you the credibility and the capacity to lead others. You can only lead others as far as you have led yourself.",
+   "Picture a hot-air balloon. To rise and move forward, it must drop the sandbags that hold it down. Your sandbags have names: procrastination, excuses, fear, laziness, blaming others. Every sandbag you drop, you rise a little higher.",
+   "A balloon seller was once asked by a child, \"If you let go of the dark balloon, will it fly too?\" He smiled: \"It's not the colour of the balloon that makes it rise. It's what's inside.\" Leadership is the same. Not your background, your age, your looks or your title. Your attitude, what is inside, is what lifts you.",
+   "Self-leadership stands on four pillars: know yourself, discipline yourself, manage your emotions, and take responsibility for your results. Drop one sandbag today."
+  ],
+  "example": "Think of a young teacher who wants to grow as a leader. She knows herself: when she is tired she speaks harshly, so she never answers difficult messages at night. She disciplines herself: her lessons are ready every Sunday evening. She manages her emotions: she takes a breath before replying to an angry parent. And she owns her results: when her class does badly, she first asks, \"How did I teach it?\" Within a year, other teachers come to her for advice. She led herself first, and others followed.",
+  "closing": "So remember: it is not the colour of the balloon, it is what is inside. Ask yourself: which sandbag is holding me down most right now? Name it, and drop it before the sun goes down. Now, let's see what you would do.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "An important form has sat on your table for three weeks: a business registration, a pension claim or a school application. It is Saturday morning and you have a free hour. What do you do?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Leave it for next week, when I feel ready.",
+      "feedback": "\"When I feel ready\" is the voice of procrastination, one of the heaviest sandbags.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Work on it for 20 minutes now, then plan when to finish.",
+      "feedback": "A small start drops the sandbag. The balloon rises. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Tell myself the office is too slow anyway.",
+      "feedback": "Blaming others is another sandbag. Leaders own their results.",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "title": "Bonus scenario: managing your emotions",
+    "prompt": "In a meeting, a member of your team challenges your decision in front of everyone. You feel the heat rising in your chest. What do you do?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Correct them on the spot to protect my authority.",
+      "feedback": "That is emotion leading you. Authority defended in anger costs trust.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Thank them, listen, and suggest we talk it through after the meeting.",
+      "feedback": "You managed your emotions and protected both the relationship and the mission. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Ignore it and move to the next point.",
+      "feedback": "Silence can look like weakness or disrespect. Leaders respond calmly; they do not hide.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "choice",
+    "prompt": "Multiple choice",
+    "question": "In the balloon story, what makes the balloon rise?",
+    "options": [
+     {
+      "key": "A",
+      "text": "its colour",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "what is inside it",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "its size",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "type": "match",
+    "prompt": "Match the sandbag to the way to drop it",
+    "pairs": [
+     [
+      "Procrastination",
+      "take the first small step now"
+     ],
+     [
+      "Excuses",
+      "own the result"
+     ],
+     [
+      "Fear",
+      "act anyway"
+     ]
+    ]
+   },
+   {
+    "type": "fill",
+    "prompt": "Fill in the blank",
+    "statement": "\"You can only lead others as far as you have led ______.\"",
+    "answer": "yourself"
+   }
+  ],
+  "action": "Name your heaviest sandbag. Then drop it with one 20-minute action on something you have been putting off.",
+  "reflection": "The sandbag that holds me down most is…",
+  "proverb": "\"A roaring lion kills no game.\" (African proverb)",
+  "badge": []
+ },
+ {
+  "day": 4,
+  "title": "Vision and purpose",
+  "insight": [
+   "Vision is the ability to see clearly what could be, and the determination to make it real through planning, goals and action. Purpose is the why behind it: the reason you are in the race. Vision awakens purpose, and purpose brings passion. Without vision, people wander.",
+   "Long ago, a leader named Nehemiah heard that his city's walls lay in ruins. He did not just complain. He grieved, he planned, he organised families into teams, and the wall was rebuilt in 52 days. Vision without a plan is a daydream. A plan without vision is drudgery.",
+   "But every vision has enemies. Fear invents reasons not to start. Comparison makes you run someone else's race. Negative voices, sometimes from people who love you, shrink your dream. Comfort whispers, \"You've done enough.\" And without accountability, a vision stays a wish.",
+   "So protect your vision. Write it down. Share it with people who feed it. And ask one person to check on your progress."
+  ],
+  "example": "A tailor in Douala dreamed of her own workshop. She wrote it on a sheet of paper and pinned it above her machine: \"My own workshop, with three apprentices, in two years.\" When friends laughed, she kept sewing. When she felt comfortable, she read the paper again. Every Friday, her older sister asked her, \"How much did you save this week?\" Two years later, she hung her own sign. Her vision was written, shared and checked.",
+  "closing": "So remember: vision shows you where you are going, and purpose tells you why. Ask yourself: where do I want to be one year from today, and why does it matter? Now, let's see what you would do.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "You share your plan to open a small reading corner for the children on your street once you retire. A relative laughs: \"At your age?\" What do you do?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Drop the idea. Maybe they are right.",
+      "feedback": "Negative voices are a classic vision killer. One laugh should not end your dream.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Smile, write a simple plan, and share it with someone who will help me and check on my progress.",
+      "feedback": "You protected your vision and gave it accountability. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Argue for an hour to prove them wrong.",
+      "feedback": "Energy spent arguing is energy taken from your vision. Choose carefully whom you share it with.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "fill",
+    "prompt": "Fill in the blank",
+    "statement": "\"Vision without a plan is a ______.\"",
+    "answer": "daydream"
+   },
+   {
+    "type": "match",
+    "prompt": "Sort each one: vision killer or vision protector?",
+    "pairs": [
+     [
+      "Fear",
+      "killer"
+     ],
+     [
+      "Writing it down",
+      "protector"
+     ],
+     [
+      "Comparison",
+      "killer"
+     ],
+     [
+      "An accountability partner",
+      "protector"
+     ],
+     [
+      "Comfort",
+      "killer"
+     ]
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Multiple choice",
+    "question": "Nehemiah's team rebuilt the wall in…",
+    "options": [
+     {
+      "key": "A",
+      "text": "52 days",
+      "correct": true
+     },
+     {
+      "key": "B",
+      "text": "5 years",
+      "correct": false
+     },
+     {
+      "key": "C",
+      "text": "one night",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "action": "Finish this sentence: \"In five years, I see…\" Send it to one person you trust and ask them to check on you in one week.",
+  "reflection": "The vision killer that speaks loudest in my life is…",
+  "proverb": "\"Where you will sit when you are old shows where you stood in youth.\" (Yoruba proverb, Nigeria)",
+  "badge": []
+ },
+ {
+  "day": 5,
+  "title": "Character: the iceberg",
+  "insight": [
+   "Character is the consistent alignment between your values, your words and your actions, in public and in private.",
+   "Think of an iceberg. Only a small part shows above the water: your skills, your title, your reputation, your charm. The largest part is hidden below: your values, your motives, your habits, what you do when no one is watching. Ships are not sunk by the tip of the iceberg. They are sunk by what lies beneath. Leaders are the same.",
+   "One young founder built a company valued at nine billion dollars. But her technology never worked, and instead of admitting it, she chose to deceive. She went to prison. Talent took her to the top; a weak character brought her down. The foundation decides the height of the building.",
+   "Look for five marks below your waterline: integrity, doing what you say; honesty, even when it costs you; humility, giving credit to others; courage, refusing what is wrong; and consistency, being the same person in every room. Charisma attracts people. Character keeps them."
+  ],
+  "example": "",
+  "closing": "So remember: what people see is only the tip. What holds you up is beneath. Ask yourself: if everyone saw what I did when no one was watching, would I be at peace? Now, let's see what you would do.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "You are treasurer of your community savings group. A member quietly offers you a gift if you move their payout turn earlier. No one would ever know. What do you do?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Accept it. Everyone does favours.",
+      "feedback": "What you do below the waterline is who you really are. \"Everyone\" is not your standard.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Refuse kindly and keep the order fair for everyone.",
+      "feedback": "Integrity and courage together. People trust a leader whose inside matches the outside. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Refuse the gift, but move their turn anyway because we are friends.",
+      "feedback": "Consistency means being fair to all, not only to people you like.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "match",
+    "prompt": "Sort: above or below the waterline?",
+    "pairs": [
+     [
+      "Title",
+      "above"
+     ],
+     [
+      "Values",
+      "below"
+     ],
+     [
+      "Skills",
+      "above"
+     ],
+     [
+      "Motives",
+      "below"
+     ],
+     [
+      "Private habits",
+      "below"
+     ],
+     [
+      "Reputation",
+      "above"
+     ]
+    ]
+   },
+   {
+    "type": "truefalse",
+    "prompt": "True or false",
+    "statement": "Character is who you are when people are watching.",
+    "answer": false,
+    "explain": "It is who you are when no one is watching."
+   },
+   {
+    "type": "fill",
+    "prompt": "Fill in the blank",
+    "statement": "\"Charisma attracts people. ______ keeps them.\"",
+    "answer": "Character"
+   }
+  ],
+  "action": "Keep one small promise today that nobody will check, and notice how it feels.",
+  "reflection": "Below my waterline, one thing I need to strengthen is…",
+  "proverb": "\"The rain wets the leopard's spots but does not wash them off.\" (Akan proverb, Ghana)",
+  "badge": []
+ },
+ {
+  "day": 6,
+  "title": "Discipline and excellence",
+  "insight": [
+   "Discipline is the daily practice of doing what needs to be done, whether you feel like it or not, because you are committed to who you are becoming. Feelings come and go. You will not always feel motivated, so you must learn to be disciplined. Like a climber on a mountain, you reach the top one step at a time, on good days and bad days.",
+   "Bruce Lee put it this way: \"I fear not the man who has practiced 10,000 kicks once, but I fear the man who has practiced one kick 10,000 times.\" Small actions repeated every day beat big efforts made once. Talent without discipline is like a loaded weapon with no aim. And remember: a crisis does not create your discipline. It reveals it.",
+   "Excellence is discipline's twin. It is the relentless commitment to do your very best, not to impress people, but because your work carries your name. Not perfection: your best, with what you have, wherever you are. The tailor who finishes the hem neatly when no one will check. The cleaner who leaves a room shining. The manager who returns every call. That is excellence.",
+   "Choose one thing today and do it a little better than yesterday."
+  ],
+  "example": "",
+  "closing": "So remember: you will not always feel motivated, but you can always choose to be disciplined, one step at a time, like the climber. Ask yourself: what is one small thing I will do at the same time every day this week? Now, let's see what you would do.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "You sell food at the market. Heavy rain has kept customers away all week, and your stall is starting to look tired. What do you do?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Close until business picks up.",
+      "feedback": "Discipline does not wait for good feelings or good weather.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Keep opening on time, and use the quiet hours to clean, repaint the sign and improve one dish.",
+      "feedback": "Discipline and excellence together. When customers return, they will notice. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Use cheaper ingredients to save money.",
+      "feedback": "Cutting quality cuts your name. Excellence means your best with what you have.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "fill",
+    "prompt": "Fill in the blank",
+    "statement": "\"A crisis does not create your discipline. It ______ it.\"",
+    "answer": "reveals"
+   },
+   {
+    "type": "choice",
+    "prompt": "Multiple choice",
+    "question": "Bruce Lee feared the man who practised…",
+    "options": [
+     {
+      "key": "A",
+      "text": "10,000 kicks once",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "one kick 10,000 times",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "no kicks at all",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "type": "truefalse",
+    "prompt": "True or false",
+    "statement": "Excellence means being perfect.",
+    "answer": false,
+    "explain": "It means your very best with what you have."
+   }
+  ],
+  "action": "Use the 3-S rule for one small habit. Same time: pick when you will do it every day. Small: make it so small you can do it even on a bad day. Show it: tick it off each day and don't break the chain.",
+  "reflection": "One thing I will practise every day this week is…",
+  "proverb": "\"By trying often, the monkey learns to jump from the tree.\" (Cameroonian proverb)",
+  "badge": []
+ },
+ {
+  "day": 7,
+  "title": "Stand firm under pressure",
+  "insight": [
+   "Every leader falls. What matters is what happens next. Resilience is the ability to bounce back, and it can be built.",
+   "Think of Joseph in the ancient story: betrayed by his brothers at seventeen, sold as a slave, falsely accused, thrown into prison. He had every reason to give up. Instead, he served with excellence in every season, from the pit to the palace.",
+   "Your circumstances will make you either better or bitter, and bitterness is an acid that destroys its own container. When you fall, watch for four traps: hiding from people, replaying the failure again and again, comparing yourself to others, and suffering without learning.",
+   "Then grow your roots, like the baobab that stands through every storm. Stay close to people who love you. Keep your daily habits, even in hard seasons. Care for your body. And change your question from \"Why is this happening to me?\" to \"What is this building in me?\" You are more than your story. Today you finish Path 1. You are rooted. Stand firm."
+  ],
+  "example": "A young woman failed her professional exam twice. The first time, she hid from her friends and replayed every mistake. The second time, she changed her question: \"What is this building in me?\" She found a study partner, kept her 5 a.m. routine and wrote down what she got wrong. On the third try she passed. Today she helps younger students who fail. Every fall made her roots go deeper.",
+  "closing": "So remember: every leader falls, but rooted leaders rise again. Ask yourself: what is my current difficulty building in me? You have walked seven days. You are rooted. Now, let's see what you would do.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "Your small business idea fails. You lose money and people in the neighbourhood talk. What do you do?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Hide, stop answering calls and avoid everyone.",
+      "feedback": "Shame pushes us to isolate, and isolation makes the fall deeper.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Take a few days to feel the loss, then sit with a mentor, write three lessons and a new plan.",
+      "feedback": "That is resilience: you let the setback build something in you. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Loudly blame my partners and the economy.",
+      "feedback": "Blame feels good for a moment, but it blocks the lessons you need to rise.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "choice",
+    "prompt": "Multiple choice",
+    "question": "Resilience is…",
+    "options": [
+     {
+      "key": "A",
+      "text": "never failing",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "the ability to bounce back",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "pretending everything is fine",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "type": "order",
+    "prompt": "Put in order, from first to last",
+    "steps": [
+     "Feel the loss",
+     "Learn the lesson",
+     "Make a new plan",
+     "Rise again"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Multiple choice",
+    "question": "After a setback, the better question is…",
+    "options": [
+     {
+      "key": "A",
+      "text": "\"Why me?\"",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "\"What is this building in me?\"",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "\"Who is to blame?\"",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "action": "Write down one past setback and one strength it built in you. Then invite one person to start Day 1 with you.",
+  "reflection": "One thing that helps me stand firm is…",
+  "proverb": "\"When the roots are deep, there is no reason to fear the wind.\" (African proverb)",
+  "badge": [
+   "Headline: Rooted Leader!",
+   "Message: You finished Lead Yourself: 7 days, 7 small steps. Your roots are down. Next comes Path 2, Lead Others.",
+   "Button: Share my badge",
+   "WhatsApp share text: I just earned the Rooted Leader badge on Equip2Lead. 7 days, 5 minutes a day. Start your journey with me: [link]",
+   "Circle prompt: Leaders multiply. Invite your first circle member now."
+  ]
+ }
+]

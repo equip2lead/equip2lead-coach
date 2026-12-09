@@ -1,0 +1,640 @@
+[
+ {
+  "day": 1,
+  "title": "Ce qu'est vraiment le leadership",
+  "insight": [
+   "Il existe environ 350 définitions du leadership. Aujourd'hui, retenez-en quatre qui guideront tout votre parcours.",
+   "Un : le leadership, c'est l'influence, la capacité d'une personne à inspirer, guider et faire grandir les autres vers un but commun. Vous dirigez chaque fois que vos paroles, vos actes ou votre exemple aident quelqu'un à penser, agir ou devenir meilleur.",
+   "Deux : le leadership est un comportement appris, un ensemble de compétences observables que toute personne volontaire peut développer. Personne ne naît achevé.",
+   "Trois : le leadership n'est pas ce que nous faisons, c'est ce que nous sommes. Il n'a rien à voir avec l'âge, l'ancienneté ou le poste.",
+   "Quatre, la définition la plus haute : le leadership, c'est amener les gens à faire ce qui doit être fait, quand et comme il faut le faire, parce qu'ils ont envie de le faire.",
+   "Il existe aussi trois façons d'exercer le leadership. Faire les choses AUX gens, c'est les utiliser. Faire les choses POUR les gens, c'est les rendre dépendants. Faire les choses À TRAVERS les gens, c'est faire grandir tout le monde. Seule la troisième est le vrai leadership. La prochaine fois que vous direz « Pourquoi personne ne fait rien ? », regardez-vous dans le miroir. Le leadership commence par vous, à tout âge, là où vous êtes."
+  ],
+  "example": "Pensez à Maman Ngono, dans une petite rue de Yaoundé. Elle n'a aucun titre. Avant la saison des pluies, elle nettoie d'abord la rigole devant sa propre maison. Puis elle frappe chez ses voisins et demande à chaque famille de nettoyer la sienne. Le samedi, toute la rue est au travail, et personne n'a été forcé. Son influence a fait bouger les gens (un). Elle l'a appris en regardant sa propre mère (deux). Cela venait de qui elle est, pas d'un poste (trois). Et les gens ont fait ce qu'il fallait parce qu'ils le voulaient (quatre). Elle a dirigé À TRAVERS les autres.",
+  "closing": "Retenez ceci : le leadership n'est pas un titre qu'on attend. C'est une influence qu'on choisit d'exercer, aujourd'hui. Demandez-vous : où puis-je aider une personne à penser, agir ou devenir meilleure avant ce soir ? Maintenant, voyons ce que vous feriez.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "Le tuyau d'eau de votre rue fuit depuis deux semaines. Chaque soir, des voisins de tous âges se plaignent, mais personne n'agit. Vous n'avez aucun titre dans le quartier. Que faites-vous ?",
+    "options": [
+     {
+      "key": "A",
+      "text": "J'attends les autorités. Ce n'est pas mon rôle.",
+      "feedback": "Le leadership est une fonction, pas un titre. Attendre un responsable, c'est parfois attendre toujours.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "J'en parle à deux voisins, nous décidons d'un plan ensemble, et nous signalons la fuite ou faisons venir un plombier.",
+      "feedback": "C'est diriger À TRAVERS les gens : chacun agit et chacun grandit. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Je répare moi-même chaque soir sans rien dire à personne.",
+      "feedback": "Généreux, mais tout faire POUR les autres les garde dépendants. Le leader implique les autres.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "truefalse",
+    "prompt": "Vrai ou faux",
+    "statement": "Il faut un titre pour être leader.",
+    "answer": false,
+    "explain": "Le leadership est une fonction, pas un titre."
+   },
+   {
+    "type": "match",
+    "prompt": "Reliez les paires",
+    "pairs": [
+     [
+      "Faire les choses AUX gens",
+      "les utiliser"
+     ],
+     [
+      "Faire les choses POUR les gens",
+      "les rendre dépendants"
+     ],
+     [
+      "Faire les choses À TRAVERS les gens",
+      "tout le monde grandit"
+     ]
+    ]
+   },
+   {
+    "type": "fill",
+    "prompt": "Complétez",
+    "statement": "« Le leadership, c'est l'______ : la capacité d'une personne à inspirer, guider et faire grandir les autres vers un but commun. »",
+    "answer": "influence"
+   }
+  ],
+  "action": "Dites à voix haute : « Je ne suis pas un leader », c'est fini. « J'apprends à diriger » commence aujourd'hui. Puis nommez une personne que vous allez influencer positivement avant ce soir, et faites-le.",
+  "reflection": "Jusqu'à aujourd'hui, ma définition du leadership était…",
+  "proverb": "« Celui qui apprend, enseigne. » (proverbe éthiopien)",
+  "badge": []
+ },
+ {
+  "day": 2,
+  "title": "Sachez qui vous êtes",
+  "insight": [
+   "En 1955, à Bangkok, des ouvriers déplaçaient une grande statue que tout le monde croyait en plâtre. Elle a glissé, le plâtre s'est fissuré, et quelque chose a brillé en dessous. Sous le plâtre se trouvait de l'or massif. Bien longtemps avant, on l'avait recouverte pour la protéger des envahisseurs, et avec le temps, tout le monde avait oublié ce qu'il y avait dedans.",
+   "Beaucoup d'entre nous ressemblent à cette statue. Les étiquettes, la peur, les échecs et l'avis des autres recouvrent l'or qui est en nous.",
+   "La première question que tout leader doit se poser est : « Qui suis-je ? » Le leadership n'est pas seulement ce que vous faites, c'est ce que vous êtes. La première personne que vous devez connaître, c'est vous. La première avec qui vous devez vous entendre, c'est vous. La première qui vous causera des problèmes, c'est vous. Et la première que vous devez changer, c'est vous.",
+   "Alors placez-vous devant le miroir. Le leader insécure copie les autres, joue un rôle pour être applaudi et voit les personnes douées comme une menace. Le leader sécure connaît sa valeur ; il est donc libre de servir et de célébrer les autres. Votre valeur n'a jamais été dans le plâtre. Aujourd'hui, commencez à le faire tomber."
+  ],
+  "example": "",
+  "closing": "Retenez ceci : votre valeur n'a jamais été dans le plâtre. Avant de diriger qui que ce soit, sachez qui vous êtes. Demandez-vous : quelle étiquette ai-je crue sur moi-même alors qu'elle n'est pas vraie ? Maintenant, voyons ce que vous feriez.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "Lors d'une réunion de famille, votre nièce, bien plus jeune que vous, propose une idée brillante pour l'entreprise familiale. Tout le monde la félicite. Vous vous sentez petit. Que faites-vous ?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Je souligne les faiblesses de son idée pour paraître plus fort.",
+      "feedback": "C'est l'insécurité qui parle. Le leader insécure voit les personnes douées comme une menace.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Je la remercie devant tous et je lui propose de l'aider à piloter cette partie.",
+      "feedback": "Le leader sécure célèbre les dons des autres. Son or n'enlève rien au vôtre. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Je me tais et je pars plus tôt.",
+      "feedback": "La peur vous garde petit. Connaître votre valeur vous libère pour accueillir la sienne.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "choice",
+    "prompt": "Choix multiple",
+    "question": "Dans l'histoire de la statue d'or, qu'est-ce qui cachait l'or ?",
+    "options": [
+     {
+      "key": "A",
+      "text": "de la peinture dorée",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "du plâtre",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "du sable",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "type": "truefalse",
+    "prompt": "Vrai ou faux",
+    "statement": "Le leader sécure voit les personnes douées comme une menace.",
+    "answer": false,
+    "explain": "Il les célèbre."
+   },
+   {
+    "type": "fill",
+    "prompt": "Complétez",
+    "statement": "« La première personne que je dois changer, c'est ______. »",
+    "answer": "moi-même"
+   }
+  ],
+  "action": "Placez-vous devant un miroir et dites à voix haute trois vraies forces. Puis écrivez une étiquette, un morceau de « plâtre », que vous allez cesser de croire sur vous-même.",
+  "reflection": "Une étiquette qui a recouvert mon or, c'est…",
+  "proverb": "« Un tronc d'arbre a beau rester longtemps dans l'eau, il ne devient pas crocodile. » (proverbe bambara, Mali)",
+  "badge": []
+ },
+ {
+  "day": 3,
+  "title": "Dirigez-vous d'abord",
+  "insight": [
+   "L'auto-leadership est la pratique quotidienne qui consiste à développer les qualités intérieures, la vision, le caractère, la discipline et l'excellence, qui vous donnent la crédibilité et la capacité de diriger les autres. On ne peut conduire les autres que jusqu'où l'on s'est conduit soi-même.",
+   "Imaginez une montgolfière. Pour monter et avancer, elle doit lâcher les sacs de sable qui la retiennent. Vos sacs de sable ont des noms : la procrastination, les excuses, la peur, la paresse, le fait d'accuser les autres. Chaque sac que vous lâchez vous fait monter un peu plus haut.",
+   "Un jour, un enfant a demandé à un vendeur de ballons : « Si vous lâchez le ballon foncé, est-ce qu'il va voler aussi ? » Il a souri : « Ce n'est pas la couleur du ballon qui le fait monter. C'est ce qu'il y a dedans. » Le leadership, c'est pareil. Ni votre origine, ni votre âge, ni votre apparence, ni votre titre. C'est votre attitude, ce qu'il y a dedans, qui vous élève.",
+   "L'auto-leadership repose sur quatre piliers : vous connaître, vous discipliner, maîtriser vos émotions et assumer vos résultats. Lâchez un sac de sable aujourd'hui."
+  ],
+  "example": "Pensez à une jeune enseignante qui veut grandir comme leader. Elle se connaît : quand elle est fatiguée, elle parle durement, alors elle ne répond jamais aux messages difficiles le soir. Elle se discipline : ses leçons sont prêtes chaque dimanche soir. Elle maîtrise ses émotions : elle respire avant de répondre à un parent en colère. Et elle assume ses résultats : quand sa classe échoue, elle se demande d'abord : « Comment l'ai-je enseigné ? » En un an, d'autres enseignants viennent lui demander conseil. Elle s'est dirigée elle-même d'abord, et les autres ont suivi.",
+  "closing": "Retenez ceci : ce n'est pas la couleur du ballon, c'est ce qu'il y a dedans. Demandez-vous : quel sac de sable me retient le plus en ce moment ? Nommez-le, et lâchez-le avant le coucher du soleil. Maintenant, voyons ce que vous feriez.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "Un formulaire important traîne sur votre table depuis trois semaines : l'enregistrement d'une activité, un dossier de retraite ou une inscription scolaire. C'est samedi matin et vous avez une heure de libre. Que faites-vous ?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Je le laisse pour la semaine prochaine, quand je me sentirai prêt.",
+      "feedback": "« Quand je me sentirai prêt », c'est la voix de la procrastination, l'un des sacs les plus lourds.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "J'y travaille 20 minutes maintenant, puis je prévois quand le terminer.",
+      "feedback": "Un petit début fait tomber le sac de sable. La montgolfière monte. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Je me dis que l'administration est trop lente de toute façon.",
+      "feedback": "Accuser les autres est un autre sac de sable. Le leader assume ses résultats.",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "title": "Scénario bonus : maîtriser ses émotions",
+    "prompt": "En réunion, un membre de votre équipe conteste votre décision devant tout le monde. Vous sentez la colère monter. Que faites-vous ?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Je le recadre immédiatement pour préserver mon autorité.",
+      "feedback": "C'est l'émotion qui vous dirige. Une autorité défendue dans la colère coûte de la confiance.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Je le remercie, j'écoute, et je propose d'en reparler après la réunion.",
+      "feedback": "Vous avez maîtrisé vos émotions et protégé à la fois la relation et la mission. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Je l'ignore et je passe au point suivant.",
+      "feedback": "Le silence peut paraître faible ou méprisant. Le leader répond avec calme ; il ne se cache pas.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "choice",
+    "prompt": "Choix multiple",
+    "question": "Dans l'histoire du ballon, qu'est-ce qui le fait monter ?",
+    "options": [
+     {
+      "key": "A",
+      "text": "sa couleur",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "ce qu'il y a dedans",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "sa taille",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "type": "match",
+    "prompt": "Reliez chaque sac de sable à la façon de le lâcher",
+    "pairs": [
+     [
+      "Procrastination",
+      "faire le premier petit pas maintenant"
+     ],
+     [
+      "Excuses",
+      "assumer le résultat"
+     ],
+     [
+      "Peur",
+      "agir quand même"
+     ]
+    ]
+   },
+   {
+    "type": "fill",
+    "prompt": "Complétez",
+    "statement": "« On ne peut conduire les autres que jusqu'où l'on s'est conduit ______. »",
+    "answer": "soi-même"
+   }
+  ],
+  "action": "Nommez votre sac de sable le plus lourd. Puis lâchez-le en consacrant 20 minutes à une tâche que vous repoussez.",
+  "reflection": "Le sac de sable qui me retient le plus, c'est…",
+  "proverb": "« Le lion qui rugit ne tue pas de gibier. » (proverbe africain)",
+  "badge": []
+ },
+ {
+  "day": 4,
+  "title": "Vision et but",
+  "insight": [
+   "La vision est la capacité de voir clairement ce qui pourrait être, et la détermination de le rendre réel par la planification, les objectifs et l'action. Le but en est le pourquoi : la raison pour laquelle vous courez. La vision réveille le but, et le but apporte la passion. Sans vision, on erre.",
+   "Il y a bien longtemps, un leader nommé Néhémie a appris que les murailles de sa ville étaient en ruine. Il ne s'est pas contenté de se plaindre. Il a pleuré, il a planifié, il a organisé les familles en équipes, et la muraille a été reconstruite en 52 jours. Une vision sans plan est une rêverie. Un plan sans vision est une corvée.",
+   "Mais toute vision a des ennemis. La peur invente des raisons de ne pas commencer. La comparaison vous fait courir la course de quelqu'un d'autre. Les voix négatives, parfois celles de gens qui vous aiment, réduisent votre rêve. Le confort murmure : « Tu en as assez fait. » Et sans personne pour vous suivre, une vision reste un souhait.",
+   "Alors protégez votre vision. Écrivez-la. Partagez-la avec ceux qui la nourrissent. Et demandez à une personne de suivre vos progrès."
+  ],
+  "example": "Une couturière de Douala rêvait d'avoir son propre atelier. Elle l'a écrit sur une feuille qu'elle a épinglée au-dessus de sa machine : « Mon propre atelier, avec trois apprenties, dans deux ans. » Quand ses amies se moquaient, elle continuait à coudre. Quand le confort la gagnait, elle relisait la feuille. Chaque vendredi, sa grande sœur lui demandait : « Combien as-tu épargné cette semaine ? » Deux ans plus tard, elle a accroché sa propre enseigne. Sa vision était écrite, partagée et suivie.",
+  "closing": "Retenez ceci : la vision vous montre où vous allez, et le but vous dit pourquoi. Demandez-vous : où est-ce que je veux être dans un an, et pourquoi est-ce important ? Maintenant, voyons ce que vous feriez.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "Vous partagez votre projet d'ouvrir un petit coin lecture pour les enfants de votre rue une fois à la retraite. Un proche éclate de rire : « À ton âge ? » Que faites-vous ?",
+    "options": [
+     {
+      "key": "A",
+      "text": "J'abandonne l'idée. Il a peut-être raison.",
+      "feedback": "Les voix négatives sont un tueur de vision classique. Un rire ne doit pas mettre fin à votre rêve.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Je souris, j'écris un plan simple et je le partage avec quelqu'un qui m'aidera et suivra mes progrès.",
+      "feedback": "Vous avez protégé votre vision et lui avez donné un suivi. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Je discute une heure pour lui prouver qu'il a tort.",
+      "feedback": "L'énergie dépensée à discuter est prise à votre vision. Choisissez avec soin à qui vous la confiez.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "fill",
+    "prompt": "Complétez",
+    "statement": "« Une vision sans plan est une ______. »",
+    "answer": "rêverie"
+   },
+   {
+    "type": "match",
+    "prompt": "Classez : tueur ou protecteur de vision ?",
+    "pairs": [
+     [
+      "La peur",
+      "tueur"
+     ],
+     [
+      "L'écrire",
+      "protecteur"
+     ],
+     [
+      "La comparaison",
+      "tueur"
+     ],
+     [
+      "Une personne qui suit vos progrès",
+      "protecteur"
+     ],
+     [
+      "Le confort",
+      "tueur"
+     ]
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Choix multiple",
+    "question": "L'équipe de Néhémie a reconstruit la muraille en…",
+    "options": [
+     {
+      "key": "A",
+      "text": "52 jours",
+      "correct": true
+     },
+     {
+      "key": "B",
+      "text": "5 ans",
+      "correct": false
+     },
+     {
+      "key": "C",
+      "text": "une nuit",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "action": "Complétez cette phrase : « Dans cinq ans, je vois… » Envoyez-la à une personne de confiance et demandez-lui de faire le point avec vous dans une semaine.",
+  "reflection": "Le tueur de vision qui parle le plus fort dans ma vie, c'est…",
+  "proverb": "« Là où tu t'assiéras dans ta vieillesse montre où tu te tenais dans ta jeunesse. » (proverbe yoruba, Nigeria)",
+  "badge": []
+ },
+ {
+  "day": 5,
+  "title": "Le caractère : l'iceberg",
+  "insight": [
+   "Le caractère, c'est l'accord constant entre vos valeurs, vos paroles et vos actes, en public comme en privé.",
+   "Pensez à un iceberg. Seule une petite partie dépasse de l'eau : vos compétences, votre titre, votre réputation, votre charme. La plus grande partie est cachée dessous : vos valeurs, vos motivations, vos habitudes, ce que vous faites quand personne ne regarde. Les navires ne coulent pas à cause de la pointe de l'iceberg. Ils coulent à cause de ce qui est dessous. Il en va de même pour les leaders.",
+   "Une jeune fondatrice a bâti une entreprise valorisée à neuf milliards de dollars. Mais sa technologie n'a jamais fonctionné, et au lieu de l'admettre, elle a choisi de tromper. Elle a fini en prison. Le talent l'a portée au sommet ; un caractère faible l'a fait tomber. Les fondations décident de la hauteur de l'immeuble.",
+   "Cherchez cinq marques sous votre ligne de flottaison : l'intégrité, faire ce que l'on dit ; l'honnêteté, même quand elle coûte ; l'humilité, donner le mérite aux autres ; le courage, refuser ce qui est mal ; et la cohérence, être la même personne dans chaque pièce. Le charisme attire les gens. Le caractère les garde."
+  ],
+  "example": "",
+  "closing": "Retenez ceci : ce que les gens voient n'est que la pointe. Ce qui vous porte est en dessous. Demandez-vous : si tout le monde voyait ce que j'ai fait quand personne ne regardait, serais-je en paix ? Maintenant, voyons ce que vous feriez.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "Vous êtes trésorier de la tontine de votre quartier. Un membre vous propose discrètement un cadeau si vous avancez son tour de bénéfice. Personne ne le saurait jamais. Que faites-vous ?",
+    "options": [
+     {
+      "key": "A",
+      "text": "J'accepte. Tout le monde se rend des services.",
+      "feedback": "Ce que vous faites sous la ligne de flottaison, c'est qui vous êtes vraiment. « Tout le monde » n'est pas votre mesure.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Je refuse gentiment et je garde l'ordre équitable pour tous.",
+      "feedback": "L'intégrité et le courage ensemble. On fait confiance au leader dont l'intérieur correspond à l'extérieur. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Je refuse le cadeau, mais j'avance quand même son tour parce que nous sommes amis.",
+      "feedback": "La cohérence, c'est être juste envers tous, pas seulement envers ceux qu'on aime.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "match",
+    "prompt": "Classez : au-dessus ou au-dessous de la ligne de flottaison ?",
+    "pairs": [
+     [
+      "Le titre",
+      "au-dessus"
+     ],
+     [
+      "Les valeurs",
+      "au-dessous"
+     ],
+     [
+      "Les compétences",
+      "au-dessus"
+     ],
+     [
+      "Les motivations",
+      "au-dessous"
+     ],
+     [
+      "Les habitudes privées",
+      "au-dessous"
+     ],
+     [
+      "La réputation",
+      "au-dessus"
+     ]
+    ]
+   },
+   {
+    "type": "truefalse",
+    "prompt": "Vrai ou faux",
+    "statement": "Le caractère, c'est qui vous êtes quand les gens vous regardent.",
+    "answer": false,
+    "explain": "C'est qui vous êtes quand personne ne regarde."
+   },
+   {
+    "type": "fill",
+    "prompt": "Complétez",
+    "statement": "« Le charisme attire les gens. Le ______ les garde. »",
+    "answer": "caractère"
+   }
+  ],
+  "action": "Tenez aujourd'hui une petite promesse que personne ne vérifiera, et remarquez ce que vous ressentez.",
+  "reflection": "Sous ma ligne de flottaison, une chose que je dois fortifier, c'est…",
+  "proverb": "« La pluie mouille les taches du léopard, mais ne les efface pas. » (proverbe akan, Ghana)",
+  "badge": []
+ },
+ {
+  "day": 6,
+  "title": "Discipline et excellence",
+  "insight": [
+   "La discipline est la pratique quotidienne de faire ce qui doit être fait, que vous en ayez envie ou non, parce que vous êtes engagé envers la personne que vous devenez. Les sentiments vont et viennent. Vous ne serez pas toujours motivé ; vous devez donc apprendre à être discipliné. Comme un alpiniste, on atteint le sommet pas à pas, les bons jours comme les mauvais.",
+   "Bruce Lee le disait ainsi : « Je ne crains pas l'homme qui a pratiqué 10 000 coups de pied une fois, mais je crains l'homme qui a pratiqué un coup de pied 10 000 fois. » De petites actions répétées chaque jour valent mieux que de grands efforts faits une seule fois. Le talent sans discipline est comme une arme chargée sans cible. Et retenez ceci : une crise ne crée pas votre discipline. Elle la révèle.",
+   "L'excellence est la jumelle de la discipline. C'est l'engagement sans relâche à donner le meilleur de vous-même, non pour impressionner, mais parce que votre travail porte votre nom. Pas la perfection : votre meilleur, avec ce que vous avez, là où vous êtes. Le tailleur qui soigne l'ourlet même si personne ne vérifiera. L'agent d'entretien qui laisse une pièce brillante. Le responsable qui rappelle chaque personne. Voilà l'excellence.",
+   "Choisissez une chose aujourd'hui et faites-la un peu mieux qu'hier."
+  ],
+  "example": "",
+  "closing": "Retenez ceci : vous ne serez pas toujours motivé, mais vous pouvez toujours choisir d'être discipliné, pas à pas, comme l'alpiniste. Demandez-vous : quelle petite chose vais-je faire à la même heure chaque jour cette semaine ? Maintenant, voyons ce que vous feriez.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "Vous vendez de la nourriture au marché. De fortes pluies ont éloigné les clients toute la semaine, et votre étal commence à paraître fatigué. Que faites-vous ?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Je ferme jusqu'à ce que les affaires reprennent.",
+      "feedback": "La discipline n'attend ni la bonne humeur ni le beau temps.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "J'ouvre toujours à l'heure, et j'utilise les heures calmes pour nettoyer, repeindre l'enseigne et améliorer un plat.",
+      "feedback": "Discipline et excellence ensemble. Quand les clients reviendront, ils le remarqueront. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "J'utilise des ingrédients moins chers pour économiser.",
+      "feedback": "Baisser la qualité, c'est abaisser votre nom. L'excellence, c'est votre meilleur avec ce que vous avez.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "fill",
+    "prompt": "Complétez",
+    "statement": "« Une crise ne crée pas votre discipline. Elle la ______. »",
+    "answer": "révèle"
+   },
+   {
+    "type": "choice",
+    "prompt": "Choix multiple",
+    "question": "Bruce Lee craignait l'homme qui avait pratiqué…",
+    "options": [
+     {
+      "key": "A",
+      "text": "10 000 coups de pied une fois",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "un coup de pied 10 000 fois",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "aucun coup de pied",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "type": "truefalse",
+    "prompt": "Vrai ou faux",
+    "statement": "L'excellence, c'est être parfait.",
+    "answer": false,
+    "explain": "C'est votre meilleur avec ce que vous avez."
+   }
+  ],
+  "action": "Appliquez la règle des 3 M à une petite habitude. Même heure : choisissez quand vous la ferez chaque jour. Mini : rendez-la si petite que vous pourrez la faire même un mauvais jour. Marquez-la : cochez-la chaque jour et ne brisez pas la chaîne.",
+  "reflection": "Une chose que je vais pratiquer chaque jour cette semaine, c'est…",
+  "proverb": "« C'est en essayant souvent que le singe apprend à sauter de l'arbre. » (proverbe camerounais)",
+  "badge": []
+ },
+ {
+  "day": 7,
+  "title": "Tenez bon sous la pression",
+  "insight": [
+   "Tout leader tombe un jour. Ce qui compte, c'est la suite. La résilience est la capacité de rebondir, et elle se construit.",
+   "Pensez à Joseph dans le récit ancien : trahi par ses frères à dix-sept ans, vendu comme esclave, faussement accusé, jeté en prison. Il avait toutes les raisons d'abandonner. Il a plutôt servi avec excellence dans chaque saison, du puits jusqu'au palais.",
+   "Vos circonstances vous rendront meilleur ou amer, et l'amertume est un acide qui détruit son propre récipient. Quand vous tombez, méfiez-vous de quatre pièges : vous isoler, rejouer l'échec en boucle, vous comparer aux autres, et souffrir sans apprendre.",
+   "Puis faites pousser vos racines, comme le baobab qui résiste à chaque tempête. Restez proche de ceux qui vous aiment. Gardez vos habitudes, même dans les saisons difficiles. Prenez soin de votre corps. Et changez votre question : non plus « Pourquoi cela m'arrive-t-il ? » mais « Qu'est-ce que cela construit en moi ? » Vous êtes plus que votre histoire. Aujourd'hui, vous terminez le Parcours 1. Vous êtes enraciné. Tenez bon."
+  ],
+  "example": "Une jeune femme a échoué deux fois à son examen professionnel. La première fois, elle s'est cachée de ses amis et a rejoué chaque erreur dans sa tête. La deuxième fois, elle a changé sa question : « Qu'est-ce que cela construit en moi ? » Elle a trouvé une partenaire d'étude, gardé sa routine de 5 h du matin et noté tout ce qu'elle avait raté. À la troisième tentative, elle a réussi. Aujourd'hui, elle aide des étudiants plus jeunes qui échouent. Chaque chute a enfoncé ses racines plus profondément.",
+  "closing": "Retenez ceci : tout leader tombe, mais le leader enraciné se relève. Demandez-vous : qu'est-ce que ma difficulté actuelle construit en moi ? Vous avez marché sept jours. Vous êtes enraciné. Maintenant, voyons ce que vous feriez.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "Votre petit projet d'entreprise échoue. Vous perdez de l'argent et les gens du quartier parlent. Que faites-vous ?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Je me cache, je ne réponds plus au téléphone et j'évite tout le monde.",
+      "feedback": "La honte pousse à s'isoler, et l'isolement creuse la chute.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Je prends quelques jours pour accuser le coup, puis je m'assois avec un mentor, j'écris trois leçons et un nouveau plan.",
+      "feedback": "C'est la résilience : vous laissez l'échec construire quelque chose en vous. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "J'accuse haut et fort mes associés et l'économie.",
+      "feedback": "Blâmer soulage un instant, mais bloque les leçons dont vous avez besoin pour vous relever.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "choice",
+    "prompt": "Choix multiple",
+    "question": "La résilience, c'est…",
+    "options": [
+     {
+      "key": "A",
+      "text": "ne jamais échouer",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "la capacité de rebondir",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "faire semblant que tout va bien",
+      "correct": false
+     }
+    ]
+   },
+   {
+    "type": "order",
+    "prompt": "Remettez dans l'ordre, du premier au dernier",
+    "steps": [
+     "Accuser le coup",
+     "Tirer la leçon",
+     "Faire un nouveau plan",
+     "Se relever"
+    ]
+   },
+   {
+    "type": "choice",
+    "prompt": "Choix multiple",
+    "question": "Après un échec, la meilleure question est…",
+    "options": [
+     {
+      "key": "A",
+      "text": "« Pourquoi moi ? »",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "« Qu'est-ce que cela construit en moi ? »",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "« À qui la faute ? »",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "action": "Notez un échec passé et une force qu'il a construite en vous. Puis invitez une personne à commencer le Jour 1 avec vous.",
+  "reflection": "Une chose qui m'aide à tenir bon, c'est…",
+  "proverb": "« Quand les racines sont profondes, il n'y a pas de raison de craindre le vent. » (proverbe africain)",
+  "badge": [
+   "Titre : Leader enraciné !",
+   "Message : Vous avez terminé Se diriger soi-même : 7 jours, 7 petits pas. Vos racines sont posées. Prochaine étape : le Parcours 2, Diriger les autres.",
+   "Bouton : Partager mon badge",
+   "Message de partage WhatsApp : Je viens d'obtenir le badge Leader enraciné sur Equip2Lead. 7 jours, 5 minutes par jour. Commence le parcours avec moi : [lien]",
+   "Invitation au cercle : Les leaders se multiplient. Invitez dès maintenant le premier membre de votre cercle."
+  ]
+ }
+]

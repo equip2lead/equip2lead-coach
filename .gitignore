@@ -9,3 +9,8 @@ node_modules/
 
 # Generated content exports — never committed (see docs/shipping-log.md)
 exports/
+
+# Lead app: raw doc exports used once to build content/lead/source (the editable markdown)
+content/lead/raw/
+next-env.d.ts
+tsconfig.tsbuildinfo

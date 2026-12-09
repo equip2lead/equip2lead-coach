@@ -1,0 +1,507 @@
+[
+ {
+  "day": 15,
+  "title": "Think like a multiplier",
+  "insight": [
+   "Some leaders add; others multiply. If you lead a hundred people, you have added. If you develop four leaders, and each of them develops four more, you have multiplied, and it doesn't stop with you.",
+   "Picture a mango seed. Plant it, and one day it becomes a tree. That tree gives hundreds of mangoes, and every mango carries its own seed. One seed, planted well, becomes an orchard.",
+   "Now think of a **candle**. When it lights another candle, it loses nothing. Its own flame is no smaller; the room is simply brighter. Sharing what you know never makes you less. It makes the world around you brighter.",
+   "Long ago, a leader wrote to his young student: what you have learned from me, pass on to faithful people who will be able to teach others. Count the generations in that one sentence: the teacher, the student, the faithful people, and the others. Four generations of leaders.",
+   "But remember: you can only reproduce what you are. If you want disciplined leaders, be disciplined. If you want honest leaders, be honest."
+  ],
+  "example": "Mama Esther started one savings group in her neighbourhood with twelve women. Instead of running it forever, she trained three of them to keep the books and lead the meetings. Each of them started a new group and trained three more. Ten years later, there are more than forty groups, and Mama Esther leads none of them. That is multiplication.",
+  "closing": "So remember: followers add, but leaders who develop leaders multiply. Ask yourself: who am I pouring into, so that they can pour into others? Now, let's see what you would do.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "Last year you organised your community's big event almost alone. It was a success. Now they ask you to do it again. What do you do?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Do it alone again; you know how, and it worked.",
+      "feedback": "It worked once. But when you are tired or gone, the event dies with you.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Accept, but choose two or three people to lead parts of it with you, so that next year they can lead it.",
+      "feedback": "You turned one event into a leadership school. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Refuse; someone else should do it this year.",
+      "feedback": "Rest matters, but walking away without training anyone leaves a gap.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "truefalse",
+    "prompt": "True or false",
+    "statement": "Leading many followers is the same as multiplying.",
+    "answer": false,
+    "explain": "Followers add; developing leaders multiplies."
+   },
+   {
+    "type": "order",
+    "prompt": "Put in order",
+    "steps": [
+     "The teacher",
+     "the student",
+     "faithful people",
+     "others."
+    ]
+   },
+   {
+    "type": "fill",
+    "prompt": "Fill in the blank",
+    "statement": "\"You can only reproduce what you ______.\"",
+    "answer": "are"
+   }
+  ],
+  "action": "Write down the names of two people you could begin to develop. Tell one of them today: \"I see leadership in you.\"",
+  "reflection": "The person who poured into me the most was…",
+  "proverb": "\"It takes a village to raise a child.\" (African proverb)",
+  "badge": []
+ },
+ {
+  "day": 16,
+  "title": "Spot potential",
+  "insight": [
+   "A carver looks at a rough log and sees a figure inside it. Others see wood; he sees what it can become. Leaders look at people the same way.",
+   "Don't look only for talent. Talent is common; faithfulness is rare. Look for **FAT** people: **Faithful**, they keep small commitments; **Available**, they make time to grow; and **Teachable**, they receive correction without sulking.",
+   "And don't hand someone the whole river on the first day. Give a small responsibility first, and watch how they carry it. People who are faithful in small things can be trusted with bigger ones."
+  ],
+  "example": "In a busy church, the pastor noticed a teenager who came early every week to arrange the chairs, without being asked. He gave him the keys to open the hall. The boy was never late. Next, he asked him to lead the welcome team. Fifteen years later, that young man runs a school of six hundred pupils. It started with chairs.",
+  "closing": "So remember: look past the rough wood to the figure inside, and test with small things first. Ask yourself: who around me is faithful in small things? Now, let's see what you would do.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "You can invest in one person this year. Two volunteer. One is very talented, but often late and defensive when corrected. The other is less gifted, but always faithful and eager to learn. Who do you choose?",
+    "options": [
+     {
+      "key": "A",
+      "text": "The talented one; talent wins.",
+      "feedback": "Talent without faithfulness is hard to build on. Character carries gifts.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "The faithful, teachable one, while still encouraging the talented one to grow in reliability.",
+      "feedback": "FAT people grow fastest. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Neither; wait for someone perfect.",
+      "feedback": "No one is finished. Leaders develop people; they don't find them ready-made.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "match",
+    "prompt": "Match the pairs",
+    "pairs": [
+     [
+      "Faithful",
+      "keeps small commitments"
+     ],
+     [
+      "Available",
+      "makes time to grow"
+     ],
+     [
+      "Teachable",
+      "receives correction."
+     ]
+    ]
+   },
+   {
+    "type": "truefalse",
+    "prompt": "True or false",
+    "statement": "Give the biggest responsibility first to see what someone can do.",
+    "answer": false,
+    "explain": "Test with small things first."
+   },
+   {
+    "type": "fill",
+    "prompt": "Fill in the blank",
+    "statement": "\"No one tests the depth of a river with both ______.\"",
+    "answer": "feet"
+   }
+  ],
+  "action": "Give one person a small, real responsibility today, and watch how they carry it.",
+  "reflection": "Someone once saw potential in me when…",
+  "proverb": "\"No one tests the depth of a river with both feet.\" (Akan proverb, Ghana)",
+  "badge": []
+ },
+ {
+  "day": 17,
+  "title": "Coach with questions",
+  "insight": [
+   "When people bring you a problem, the fastest thing is to give them the answer. But if you always give the answer, they will always need you. Coaches ask questions, so that people learn to think.",
+   "Picture a path at night. The coach does not carry the person; he holds the lamp, and they walk.",
+   "Use five simple questions: **What happened? What do you think caused it? What have you learned? What could you do differently? What will you do next?**"
+  ],
+  "example": "A young shop manager came to his supervisor, upset. A big customer had left. She did not lecture him; she asked the five questions. By the third one, he said, \"I never called him back after the delivery was late.\" By the fifth, he had a plan: call every customer after a problem. He won the customer back, and he never forgot the lesson, because he found it himself.",
+  "closing": "So remember: telling solves today's problem; asking grows tomorrow's leader. Ask yourself: who do I need to stop rescuing and start coaching? Now, let's see what you would do.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "A team member comes to you: \"The project is stuck. What should I do?\" You know the answer. What do you do?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Tell them exactly what to do; it's faster.",
+      "feedback": "Faster today, but they'll be back tomorrow with the next problem.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Ask, \"What have you tried? What do you think is causing it? What options do you see?\" and help them choose.",
+      "feedback": "You held the lamp; they walked. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Take the project back and finish it yourself.",
+      "feedback": "Rescuing people teaches them to depend on you.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "order",
+    "prompt": "Put in order",
+    "steps": [
+     "What happened?",
+     "What caused it?",
+     "What have you learned?",
+     "What could you do differently?",
+     "What will you do next?"
+    ]
+   },
+   {
+    "type": "truefalse",
+    "prompt": "True or false",
+    "statement": "A good coach always has the answer ready.",
+    "answer": false,
+    "explain": "A good coach has good questions."
+   },
+   {
+    "type": "fill",
+    "prompt": "Fill in the blank",
+    "statement": "\"Do not look where you fell, but where you ______.\"",
+    "answer": "slipped"
+   }
+  ],
+  "action": "The next time someone asks you for an answer today, ask a question back first.",
+  "reflection": "A question that once changed my thinking was…",
+  "proverb": "\"Do not look where you fell, but where you slipped.\" (African proverb)",
+  "badge": []
+ },
+ {
+  "day": 18,
+  "title": "Give feedback that grows people",
+  "insight": [
+   "Feedback is a gift. Without it, people repeat their mistakes and never discover their strengths. A leader who stays silent is not being kind; he is absent.",
+   "Think of a gardener. He prunes a plant, not to hurt it, but to help it grow stronger and bear more fruit. Good feedback cuts carefully, in the right place, for the sake of growth.",
+   "Use the **three-by-three**: three things done well, three things to improve, and three actions for next time. Be **specific**: \"Your opening was clear\" helps more than \"Good job.\" Be **timely**: soon after, not months later. And **praise in public, correct in private**."
+  ],
+  "example": "A young cook prepared her first big meal for a restaurant event. Afterwards, the head chef took her aside. \"Three things you did well: the sauce, the timing, and how clean you kept the kitchen. Three to improve: the rice was salty, two plates went out cold, and you didn't ask for help when you needed it. Next time: taste before you serve, warm the plates, and call me early.\" She wrote it down. Today she runs her own kitchen, and she gives feedback the same way.",
+  "closing": "So remember: praise in public, correct in private, and always be specific. Ask yourself: who is waiting for honest, kind feedback from me? Now, let's see what you would do.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "A team member hands in a report full of mistakes. It's late in the day, and you are tired. What do you do?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Fix it yourself and say nothing.",
+      "feedback": "They will make the same mistakes next time.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Post in the group chat: \"This report is unacceptable.\"",
+      "feedback": "Public correction humiliates. Correct in private.",
+      "correct": false
+     },
+     {
+      "key": "C",
+      "text": "Meet them privately: name what was good, point out the specific mistakes, and agree on what to do next time.",
+      "feedback": "The three-by-three. They grow, and the next report is better. +10 XP",
+      "correct": true
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "fill",
+    "prompt": "Fill in the blank",
+    "statement": "\"Praise in ______, correct in private.\"",
+    "answer": "public"
+   },
+   {
+    "type": "match",
+    "prompt": "Match the pairs",
+    "pairs": [
+     [
+      "Done well",
+      "three strengths"
+     ],
+     [
+      "To improve",
+      "three gaps"
+     ],
+     [
+      "Next time",
+      "three actions."
+     ]
+    ]
+   },
+   {
+    "type": "truefalse",
+    "prompt": "True or false",
+    "statement": "\"Good job\" is the most helpful feedback.",
+    "answer": false,
+    "explain": "Specific feedback helps people repeat what worked."
+   }
+  ],
+  "action": "Give one person specific feedback today. A short version is fine: one strength, one thing to improve, one next step.",
+  "reflection": "The feedback that helped me most in my life was…",
+  "proverb": "\"Faithful are the wounds of a friend.\" (Proverb)",
+  "badge": []
+ },
+ {
+  "day": 19,
+  "title": "Mentor someone",
+  "insight": [
+   "Teaching shares information. Mentoring shares a life. A mentor walks beside someone long enough for them to learn not only what you know, but who you are.",
+   "Long ago, an old prophet chose a young farmer to follow him. For years, the young man walked with him, watched him, served him and asked him questions. When the old man's time ended, his cloak fell, and the young man picked it up and carried the work even further.",
+   "Mentoring is walking together. **Share your life**: let them see how you live. **Share your skills**: show them how you work. **Share your lessons**: tell them your mistakes, not only your wins. And **share your doors**: introduce them to people and opportunities they could not reach alone."
+  ],
+  "example": "When Grace began teaching, a retired teacher in her town offered to mentor her. Every Sunday afternoon for two years, they drank tea and talked: difficult pupils, lesson plans, money, family. Once a term, he visited her classroom. When he passed away, Grace found she was ready. Today she mentors three young teachers, every Sunday afternoon.",
+  "closing": "So remember: mentoring is not a programme; it's a relationship. Ask yourself: who could walk beside me for a season and learn from my life? Now, let's see what you would do.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "A young person asks you to mentor them. You are very busy. What do you do?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Say no; you don't have time.",
+      "feedback": "Understandable, but you may miss the most important investment of your year.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Say yes, with a simple, realistic plan: one hour every two weeks, and they join you in some of what you already do.",
+      "feedback": "Mentoring fits into real life. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Say yes, then never follow up.",
+      "feedback": "A broken promise teaches the wrong lesson.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "truefalse",
+    "prompt": "True or false",
+    "statement": "Mentoring is mostly giving lectures.",
+    "answer": false,
+    "explain": "It is walking together: life, skills, lessons and doors."
+   },
+   {
+    "type": "match",
+    "prompt": "Match the pairs",
+    "pairs": [
+     [
+      "Share your life",
+      "let them see how you live"
+     ],
+     [
+      "Share your skills",
+      "show them how you work"
+     ],
+     [
+      "Share your doors",
+      "open opportunities."
+     ]
+    ]
+   },
+   {
+    "type": "fill",
+    "prompt": "Fill in the blank",
+    "statement": "\"The young bird does not crow until it hears the ______ ones.\"",
+    "answer": "old"
+   }
+  ],
+  "action": "Invite one person to come with you this week, to a meeting, a visit or a task, and talk on the way.",
+  "reflection": "If I could have one mentor in my life right now, I would ask them…",
+  "proverb": "\"The young bird does not crow until it hears the old ones.\" (Setswana proverb, Botswana)",
+  "badge": []
+ },
+ {
+  "day": 20,
+  "title": "Build leaders, not followers",
+  "insight": [
+   "Some leaders want followers who need them. Great leaders build leaders who no longer need them. Empowerment means giving people real authority, not only tasks.",
+   "A mother eagle builds a soft nest. But when the eaglets are ready, she stirs it up, so they must step out and use their wings. She flies below them, ready to catch them if they fall, until they can fly on their own.",
+   "Four habits empower people. **Give authority** along with the responsibility. **Let them decide**, for real. **Protect them when they fail**, and learn together. And **celebrate their success** more than your own.",
+   "**How to empower, step by step.** **I do, you watch.** **We do it together.** **You do, I watch.** **You do it alone**, and then you teach someone else. Each step hands over a little more, until the person no longer needs you."
+  ],
+  "example": "A bank manager trained his deputy for a year. Then, at the big quarterly meeting, he let her present the results to the director: his own moment. She made a small mistake; he said nothing in public and helped her afterwards. Two years later, she was promoted to lead her own branch. He called it the proudest day of his career.",
+  "closing": "So remember: the measure of your leadership is not how many people need you, but how many no longer do. Ask yourself: what authority can I give away this week? Now, let's see what you would do.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "The person you have been training makes a decision you would not have made. It isn't dangerous, just different. What do you do?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Overrule them in front of the team.",
+      "feedback": "They learn that their authority isn't real.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Let the decision stand, then talk privately about what they learned.",
+      "feedback": "You stirred the nest and flew below. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Quietly redo it your way later.",
+      "feedback": "They will stop deciding anything.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "truefalse",
+    "prompt": "True or false",
+    "statement": "Empowerment means giving tasks without authority.",
+    "answer": false,
+    "explain": "Give authority with the responsibility."
+   },
+   {
+    "type": "order",
+    "prompt": "Put in order",
+    "steps": [
+     "The eagle builds the nest",
+     "stirs the nest",
+     "flies below",
+     "the eaglets fly alone."
+    ]
+   },
+   {
+    "type": "fill",
+    "prompt": "Fill in the blank",
+    "statement": "\"A child who is carried on the back does not know how far the ______ is.\"",
+    "answer": "journey"
+   }
+  ],
+  "action": "Give someone one real decision today that you would normally make yourself, and support what they choose, unless it would cause harm.",
+  "reflection": "What makes it hard for me to let others lead is…",
+  "proverb": "\"A child who is carried on the back does not know how far the journey is.\" (Nigerian proverb)",
+  "badge": []
+ },
+ {
+  "day": 21,
+  "title": "Leave a legacy",
+  "insight": [
+   "The ultimate test of your leadership is not what happens while you are there. It is what happens when you are gone.",
+   "Picture a grandfather who plants a baobab beside the village. It grows so slowly that he will never sit in its shade. Fifty years later, children learn their lessons under it. That is legacy: planting trees whose shade you will never enjoy.",
+   "Legacy is not only buildings or money. It is people: the ones you connected with, trusted, served, coached, corrected and released. They carry you into places you will never go."
+  ],
+  "example": "In 1977, Wangari Maathai of Kenya planted a row of seven trees in a park in Nairobi. Then she trained ordinary women to plant trees, care for them and teach others. The movement she started has planted millions of trees across Kenya. She received the Nobel Peace Prize in 2004 and died in 2011, but the trees, and the women she trained, are still growing.",
+  "closing": "So remember: success is what you do; legacy is what you leave in people. Ask yourself: when my season is over, who will be better, stronger and more capable because I was there? You have finished all 21 days. You are a Baobab Leader. Now, let's see what you would do.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "You are moving to a new city in six months. You lead a group that depends on you. What do you do?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Keep leading as normal and announce it in your last week.",
+      "feedback": "The group may fall apart. Legacy needs preparation.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Tell them early, choose and train a successor, and step back gradually so they lead while you are still there.",
+      "feedback": "The ultimate test: what happens when you are gone. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Close the group; no one can do it like you.",
+      "feedback": "Then it was about you, not them.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "truefalse",
+    "prompt": "True or false",
+    "statement": "The ultimate test of leadership is what happens when you are gone.",
+    "answer": true,
+    "explain": ""
+   },
+   {
+    "type": "fill",
+    "prompt": "Fill in the blank",
+    "statement": "\"Success is what you do; legacy is what you leave in ______.\"",
+    "answer": "people"
+   },
+   {
+    "type": "match",
+    "prompt": "Match the paths and badges",
+    "pairs": [
+     [
+      "Lead Yourself",
+      "Rooted Leader"
+     ],
+     [
+      "Lead Others",
+      "Bridge Builder"
+     ],
+     [
+      "Multiply",
+      "Baobab Leader."
+     ]
+    ]
+   }
+  ],
+  "action": "Write your legacy statement in one sentence: \"Because I lived and led, ______ will be ______.\" Then name three people you will invest in this year.",
+  "reflection": "The one thing I want people to say I left in them is…",
+  "proverb": "\"When an old person dies, a library burns.\" (West African saying)",
+  "badge": [
+   "The badge animation: the seed from Day 1 grows through the Rooted Leader and Bridge Builder badges into a full baobab, with people gathered in its shade.",
+   "Screen text: \"You finished all 21 days. You are a Baobab Leader.\"",
+   "The Leader Certificate: the person's name, country and date, signed by Dr. Denis Ekobena, with a link anyone can check. Downloadable as a PDF.",
+   "Share card for WhatsApp Status: \"I completed 21 days of leadership with Equip2Lead. I'm a Baobab Leader 🌳\", with the person's country flag.",
+   "Their 21-day summary: actions completed, longest streak, and three of their own reflections.",
+   "Next: invite three people who know them to the before-and-after feedback, start a circle, or go deeper with Equip2Lead Coach."
+  ]
+ }
+]

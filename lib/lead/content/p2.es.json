@@ -1,0 +1,522 @@
+[
+ {
+  "day": 8,
+  "title": "Conéctese antes de dirigir",
+  "insight": [
+   "La gente no seguirá sus instrucciones hasta que sienta su corazón. El líder toca un corazón antes de pedir una mano. La conexión es el puente por el que cruza su influencia.",
+   "Hace mucho tiempo, un joven rey heredó el trono de su padre. El pueblo vino a decirle: «Tu padre puso sobre nosotros una carga pesada. Alíviala, y te serviremos». Los consejeros ancianos le dijeron: «Sirve hoy a este pueblo, háblales con bondad, y te servirán toda la vida». Sus amigos jóvenes le dijeron: «Demuéstrales que eres más duro que tu padre». Escuchó a sus amigos. En pocos días, la mayor parte del reino le dio la espalda. Conservó la corona, pero perdió al pueblo.",
+   "La conexión no es una técnica; es la decisión de interesarse por los demás. Tres hábitos sencillos la construyen: conocer el nombre y la historia de las personas; preguntar por su vida, no solo por su trabajo; y notar las cosas pequeñas: un bebé recién nacido, una madre enferma, un trabajo bien hecho."
+  ],
+  "example": "Cuando la señora Abena llegó a ser jefa de enfermeras de una sala muy ocupada, no cambió nada en sus dos primeras semanas. Hizo un turno de noche junto a cada enfermera, aprendió el nombre de cada persona de limpieza y preguntó a cada uno: «¿Qué hace difícil su trabajo aquí?». La tercera semana, cambió el horario usando sus respuestas. Nadie se resistió, porque ellos habían ayudado a escribirlo.",
+  "closing": "Recuerde: a la gente no le importa cuánto sabe usted hasta que sabe cuánto le importa. Pregúntese: ¿a quién he estado dirigiendo sin conectar, en casa o en el trabajo? Ahora, veamos qué haría usted.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "Acaban de ponerlo a cargo de un pequeño equipo en el trabajo o de un grupo en su comunidad. Trabajaban bien con el líder anterior y todavía no lo conocen. ¿Qué hace en su primera semana?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Anunciar sus nuevas reglas el primer día para que sepan quién manda.",
+      "feedback": "La autoridad sin conexión consigue, en el mejor caso, obediencia; en el peor, resistencia.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Reunirse con cada persona una por una, preguntar por su trabajo y su vida, y escuchar antes de cambiar nada.",
+      "feedback": "Primero tocó los corazones. Ahora puede pedir las manos. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Dejar todo como estaba y evitar reunirse con nadie.",
+      "feedback": "Paz por ahora, pero sin conexión ni dirección. Necesitan conocer a su líder.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "truefalse",
+    "prompt": "Verdadero o falso",
+    "statement": "La gente sigue su cargo antes que su corazón.",
+    "answer": false,
+    "explain": "Un título consigue obediencia; la conexión consigue compromiso."
+   },
+   {
+    "type": "fill",
+    "prompt": "Complete",
+    "statement": "«El líder toca un ______ antes de pedir una mano».",
+    "answer": "corazón"
+   },
+   {
+    "type": "choice",
+    "prompt": "Elija una",
+    "question": "El joven rey perdió al pueblo porque…",
+    "options": [
+     {
+      "key": "A",
+      "text": "bajó los impuestos",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "eligió la dureza en vez de servir",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "viajaba demasiado.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "action": "Tenga hoy una conversación que no sea sobre tareas. Pregunte a alguien: «¿Cómo estás de verdad?», y escuche la respuesta completa.",
+  "reflection": "La persona con la que necesito conectar antes de seguir dirigiéndola es…",
+  "proverb": "«La lluvia no cae sobre un solo techo». (Proverbio camerunés)",
+  "badge": []
+ },
+ {
+  "day": 9,
+  "title": "Construya confianza",
+  "insight": [
+   "La confianza es la moneda del liderazgo. Sin ella, cada instrucción cuesta el doble. Con ella, la gente lo sigue incluso antes de entenderlo todo.",
+   "Imagine una tinaja de agua. Cada promesa cumplida añade una gota. Cada vez que es justo, una gota. Cada vez que reconoce un error, una gota. Con los meses, la tinaja se llena. Pero una mentira, una promesa rota, una traición pueden rajarla, y el agua desaparece en un momento.",
+   "La confianza nace de cuatro cosas: la **competencia**, usted sabe hacer el trabajo; el **carácter**, usted hace lo correcto; la **constancia**, usted es el mismo cada día; y el **tiempo**, porque la confianza nunca se construye con prisa."
+  ],
+  "example": "Pa Ndi conduce un mototaxi. Durante diez años ha recogido a los mismos escolares a las 6:30 cada mañana, llueva o haga sol. Padres a los que nunca ha visto le confían a sus hijos, porque otros padres les dijeron: «Ndi nunca llega tarde, y nunca corre con niños». Nunca ha hecho publicidad. Simplemente ha cumplido su palabra, cada día, y su tinaja está llena.",
+  "closing": "Recuerde: la confianza se llena gota a gota y se pierde a cubetazos. Pregúntese: ¿qué promesa necesito cumplir esta semana? Ahora, veamos qué haría usted.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "Usted prometió a su equipo un día libre después de un gran proyecto. Ahora su jefe dice que es imposible. Su equipo espera su respuesta. ¿Qué hace?",
+    "options": [
+     {
+      "key": "A",
+      "text": "No decir nada y esperar que lo olviden.",
+      "feedback": "No lo olvidarán. El silencio vacía la tinaja más rápido que una mala noticia.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Culpar al jefe: «No soy yo, son ellos».",
+      "feedback": "Se protege usted, pero enseña a su equipo que su palabra no vale nada.",
+      "correct": false
+     },
+     {
+      "key": "C",
+      "text": "Decirles la verdad pronto, asumir su parte («Prometí antes de verificar») y ofrecer lo que sí puede: un día más corto o una nueva fecha firme.",
+      "feedback": "Honestidad, responsabilidad y una promesa que sí puede cumplir. La tinaja sigue llena. +10 XP",
+      "correct": true
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "match",
+    "prompt": "Una las parejas",
+    "pairs": [
+     [
+      "Competencia",
+      "sé hacer el trabajo"
+     ],
+     [
+      "Carácter",
+      "hago lo correcto"
+     ],
+     [
+      "Constancia",
+      "soy el mismo cada día"
+     ],
+     [
+      "Tiempo",
+      "la confianza crece despacio."
+     ]
+    ]
+   },
+   {
+    "type": "truefalse",
+    "prompt": "Verdadero o falso",
+    "statement": "Una sola promesa rota puede deshacer meses de confianza.",
+    "answer": true,
+    "explain": ""
+   },
+   {
+    "type": "fill",
+    "prompt": "Complete",
+    "statement": "«La confianza se llena gota a gota y se pierde a ______».",
+    "answer": "cubetazos"
+   }
+  ],
+  "action": "Cumpla hoy una pequeña promesa exactamente como la dijo: la hora, la llamada de vuelta, lo que dijo que traería. Y no haga ninguna promesa que no pueda cumplir.",
+  "reflection": "La persona que más confía en mí confía porque…",
+  "proverb": "«El hacha olvida, pero el árbol recuerda». (Proverbio shona, Zimbabue)",
+  "badge": []
+ },
+ {
+  "day": 10,
+  "title": "Escuche primero",
+  "insight": [
+   "La mayoría de la gente no escucha para entender; escucha para responder. El líder escucha primero. Usted tiene dos oídos y una sola boca: úselos en esa proporción.",
+   "Tres pasos lo hacen mejor comunicador. **Escuche** para entender, no para contestar. **Hable** para ser entendido: con claridad y sencillez. **Compruebe** que lo entendieron, preguntando: «¿Qué entendiste de lo que dije?».",
+   "En muchas aldeas, el tambor parlante lleva mensajes de colina en colina. Pero el tamborilero primero aprende a oír el ritmo antes de tocarlo. Un líder que nunca oye el ritmo de su gente toca un tambor que nadie entiende."
+  ],
+  "example": "Una líder de jóvenes notó que Kofi, un joven callado, había dejado de venir. En lugar de anunciar una regla de asistencia, lo visitó y le hizo una sola pregunta: «¿Qué cambió?». Luego lo escuchó veinte minutos sin interrumpir. Su padre había perdido el empleo, y Kofi ahora trabajaba por las tardes. Ella cambió la reunión al sábado por la mañana. Kofi volvió, y también otros tres que tenían el mismo problema.",
+  "closing": "Recuerde: la gente abre su corazón a los líderes que abren sus oídos. Pregúntese: ¿a quién he estado respondiendo sin escucharlo de verdad? Ahora, veamos qué haría usted.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "Un miembro del equipo que solía hablar en las reuniones lleva semanas en silencio. ¿Qué hace?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Señalarlo en la reunión: «No has dicho nada. ¡Habla!».",
+      "feedback": "La presión en público cierra todavía más a las personas.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Buscar un momento tranquilo, hacer una pregunta abierta («Te noto más callado. ¿Cómo van las cosas?») y escuchar sin correr a arreglarlo.",
+      "feedback": "Abrió un espacio. Ahora puede hablar. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Ignorarlo. Un adulto debe hablar si tiene un problema.",
+      "feedback": "El silencio suele ser una señal. El líder lo nota.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "fill",
+    "prompt": "Complete",
+    "statement": "«Escuche para ______, no para responder».",
+    "answer": "entender"
+   },
+   {
+    "type": "order",
+    "prompt": "Ordene",
+    "steps": [
+     "Escuchar para entender",
+     "Hablar para ser entendido",
+     "Comprobar que lo entendieron."
+    ]
+   },
+   {
+    "type": "truefalse",
+    "prompt": "Verdadero o falso",
+    "statement": "Quien escucha bien da consejos rápido.",
+    "answer": false,
+    "explain": "Primero entender; el consejo puede esperar."
+   }
+  ],
+  "action": "En su próxima conversación de verdad, no interrumpa ni una vez. Antes de responder, repita lo que oyó: «Entonces lo que me dices es que…».",
+  "reflection": "La última vez que alguien me escuchó de verdad, me sentí…",
+  "proverb": "«La sabiduría es como un baobab: una sola persona no puede abrazarlo». (Proverbio akan, Ghana)",
+  "badge": []
+ },
+ {
+  "day": 11,
+  "title": "Servir para liderar",
+  "insight": [
+   "El mundo dice que el líder es aquel a quien sirven. El verdadero liderazgo le da la vuelta: el líder es el que sirve. El liderazgo de servicio no es debilidad. Es fuerza puesta a trabajar por los demás.",
+   "Imagine una noche, hace mucho tiempo. Un maestro respetado tomó una toalla y una palangana y lavó los pies polvorientos de sus discípulos, el trabajo del sirviente más humilde de la casa. Luego dijo: «Les he dado ejemplo». Esos discípulos cambiaron el mundo.",
+   "Para las personas que dirigen, los buenos líderes son tres cosas: un **pastor**, que protege y cuida; un **maestro**, que ayuda a crecer; y un **guía**, que muestra el camino recorriéndolo primero."
+  ],
+  "example": "Al final de una gran boda, los invitados se fueron y el salón era un desastre. Los jóvenes estaban de pie, esperando. Entonces la coordinadora del evento, una mujer de unos cincuenta años con su mejor vestido, se quitó los zapatos y empezó a apilar sillas. En cinco minutos, treinta personas estaban trabajando. A nadie hubo que decírselo.",
+  "closing": "Recuerde: no se sirve para llegar a ser líder; se sirve porque uno ya lo es. Pregúntese: ¿dónde puedo servir discretamente esta semana a alguien que dirijo? Ahora, veamos qué haría usted.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "El evento de la comunidad terminó. Todos están cansados y el salón está desordenado. Usted es el líder. ¿Qué hace?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Repartir tareas e irse a casa; ha trabajado todo el día.",
+      "feedback": "Es justo, pero la gente recuerda quién se quedó.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Tomar una escoba primero e invitar a los demás a unirse.",
+      "feedback": "Servir primero mueve a la gente más rápido que las órdenes. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Dejarlo para el personal de limpieza mañana.",
+      "feedback": "Otra persona cargará con el peso que usted pudo compartir.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "truefalse",
+    "prompt": "Verdadero o falso",
+    "statement": "El líder servidor evita las decisiones difíciles.",
+    "answer": false,
+    "explain": "El liderazgo de servicio es fuerza al servicio de otros, no falta de fuerza."
+   },
+   {
+    "type": "match",
+    "prompt": "Una las parejas",
+    "pairs": [
+     [
+      "Pastor",
+      "protege y cuida"
+     ],
+     [
+      "Maestro",
+      "ayuda a crecer"
+     ],
+     [
+      "Guía",
+      "muestra el camino recorriéndolo."
+     ]
+    ]
+   },
+   {
+    "type": "fill",
+    "prompt": "Complete",
+    "statement": "«No se sirve para llegar a ser líder; se sirve porque uno ya lo ______».",
+    "answer": "es"
+   }
+  ],
+  "action": "Haga hoy una tarea que la gente considera «por debajo» de su cargo, sin anunciarlo.",
+  "reflection": "El líder que más me sirvió fue… y lo que hizo fue…",
+  "proverb": "«Un jefe es jefe gracias a su pueblo». (Proverbio tswana, Botsuana)",
+  "badge": []
+ },
+ {
+  "day": 12,
+  "title": "Delegue y desarrolle",
+  "insight": [
+   "Un líder que lo hace todo solo no es fuerte; está cansado. Y un líder cansado no hace crecer a nadie.",
+   "Hace mucho tiempo, un gran líder juzgaba los pleitos del pueblo de la mañana a la noche. Su suegro lo observó y le dijo: «Lo que haces no está bien. Te vas a agotar, y este pueblo también. Escoge personas capaces y dignas de confianza, y deja que lleven la carga contigo». Lo escuchó. Escogió jefes de mil, de cien, de cincuenta y de diez, y toda la nación fue mejor atendida.",
+   "Delegar no es deshacerse del trabajo. Es hacer crecer a las personas. Siga cinco pasos: **Yo lo hago. Yo lo hago, y tú estás conmigo. Tú lo haces, y yo estoy contigo. Tú lo haces. Tú lo haces, y alguien más está contigo.** Ahora usted se ha multiplicado."
+  ],
+  "example": "Tía Bih tiene un pequeño restaurante muy concurrido. Durante años lo hizo todo ella misma. Luego empezó a formar a su sobrina: primero la sobrina la miraba contar el inventario, después contaba con ella, luego contaba mientras la tía la miraba, y al final contaba sola. Hoy la sobrina forma a la nueva empleada. Tía Bih tomó sus primeras vacaciones en ocho años, y esa semana el restaurante ganó más dinero.",
+  "closing": "Recuerde: si quiere llegar más lejos, ponga la carga sobre más hombros. Pregúntese: ¿qué tarea hago solo yo que otra persona podría aprender? Ahora, veamos qué haría usted.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "Está agotado. Dirige el grupo, organiza cada evento y responde usted mismo cada mensaje. Alguien se ofrece a ayudar. ¿Qué hace?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Decir: «Gracias, pero es más rápido si lo hago yo».",
+      "feedback": "Más rápido hoy, más lento para siempre, y usted se va a agotar.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Darle todo de golpe y desaparecer.",
+      "feedback": "Eso es deshacerse del trabajo, no delegar. Le costará, y ambos perderán confianza.",
+      "correct": false
+     },
+     {
+      "key": "C",
+      "text": "Darle una tarea, enseñarle cómo, hacerla juntos y luego dejar que la dirija mientras usted se mantiene cerca.",
+      "feedback": "Los cinco pasos: forma a un líder y se cuida usted. +10 XP",
+      "correct": true
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "order",
+    "prompt": "Ordene",
+    "steps": [
+     "Yo lo hago",
+     "Yo lo hago, tú estás conmigo",
+     "Tú lo haces, yo estoy contigo",
+     "Tú lo haces",
+     "Tú lo haces, alguien está contigo."
+    ]
+   },
+   {
+    "type": "truefalse",
+    "prompt": "Verdadero o falso",
+    "statement": "Delegar es dar las tareas que no nos gustan.",
+    "answer": false,
+    "explain": "Es hacer crecer a las personas, con acompañamiento."
+   },
+   {
+    "type": "fill",
+    "prompt": "Complete",
+    "statement": "«Te vas a ______».",
+    "answer": "agotar"
+   }
+  ],
+  "action": "Elija una tarea y empiece hoy el paso 2: hágala con alguien a su lado, que mire y ayude.",
+  "reflection": "Algo que retengo porque tengo miedo de soltarlo es…",
+  "proverb": "«Dos hormigas no fallan al arrastrar un saltamontes». (Proverbio tanzano)",
+  "badge": []
+ },
+ {
+  "day": 13,
+  "title": "Maneje bien los conflictos",
+  "insight": [
+   "Donde hay personas, habrá conflictos. El conflicto no es el problema. El conflicto mal manejado sí lo es.",
+   "Imagine dos elefantes peleando en un campo. Los dos sobreviven, pero la hierba bajo sus patas queda aplastada. Cuando los líderes pelean, o dejan que las peleas sigan, todo el equipo sale pisoteado.",
+   "Tres reglas ayudan. **Vaya primero en privado:** hable con la persona, no de la persona. **Ataque el problema, no a la persona:** diga «No se cumplió este plazo», no «Eres perezoso». **Termine con un acuerdo:** ¿qué hará cada uno de forma diferente?",
+   "Ahora imagine a dos personas tirando de una cuerda una contra la otra. Luego imagínelas del mismo lado, tirando juntas contra el problema. Su tarea como líder es llevarlas al mismo lado de la cuerda."
+  ],
+  "example": "Dos mujeres del coro dejaron de hablarse tras una discusión sobre los solos. La directora no dijo nada en el ensayo. Las invitó a las dos a tomar un té, dejó que cada una hablara sin interrumpirla y luego preguntó: «¿Qué quieren las dos para este coro?». Ambas dijeron: «Que cante bien». Acordaron turnarse los solos y acudir primero a ella la próxima vez. El domingo siguiente cantaron a dúo.",
+  "closing": "Recuerde: hable con las personas, no de ellas, y luche contra el problema, no contra la persona. Pregúntese: ¿hay un conflicto que estoy evitando y que debo enfrentar con amabilidad? Ahora, veamos qué haría usted.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "Dos miembros de su equipo han dejado de hablarse. El trabajo se retrasa y los demás toman partido. ¿Qué hace?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Esperar. Los adultos lo resolverán solos.",
+      "feedback": "Mientras tanto, la hierba sigue aplastada. El conflicto que se deja solo se extiende.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Tratarlo delante de todo el equipo para que todos lo oigan.",
+      "feedback": "La corrección en público humilla y endurece las posturas.",
+      "correct": false
+     },
+     {
+      "key": "C",
+      "text": "Reunirse con ellos en privado, dejar hablar a cada uno, centrarse en el problema y en el objetivo común, y acordar juntos los próximos pasos.",
+      "feedback": "Los llevó al mismo lado de la cuerda. +10 XP",
+      "correct": true
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "fill",
+    "prompt": "Complete",
+    "statement": "«Cuando dos elefantes pelean, es la ______ la que sufre».",
+    "answer": "hierba"
+   },
+   {
+    "type": "truefalse",
+    "prompt": "Verdadero o falso",
+    "statement": "«Eres perezoso» ataca el problema.",
+    "answer": false,
+    "explain": "Ataca a la persona. Nombre mejor el comportamiento."
+   },
+   {
+    "type": "choice",
+    "prompt": "Elija el mejor primer paso",
+    "question": "",
+    "options": [
+     {
+      "key": "A",
+      "text": "una reunión de equipo",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "una conversación privada",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "un mensaje en el chat del grupo.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "action": "Piense en una tensión que ha estado evitando. Dé hoy el primer paso: envíe un mensaje amable pidiendo hablar en privado.",
+  "reflection": "Cuando llega un conflicto, mi primera reacción suele ser…",
+  "proverb": "«Cuando dos elefantes pelean, es la hierba la que sufre». (Proverbio suajili, África Oriental)",
+  "badge": []
+ },
+ {
+  "day": 14,
+  "title": "Forme un equipo que gana unido",
+  "insight": [
+   "Un equipo no es solo gente en el mismo lugar. Un equipo son personas que comparten un propósito, cumplen cada una su parte y celebran juntas.",
+   "Una vieja historia cuenta que un padre dio a cada uno de sus hijos un solo palo y les pidió que lo rompieran. Fácil. Luego ató los palos en un haz. Nadie pudo romperlo. «Solos, es fácil quebrarlos», dijo. «Juntos, son fuertes».",
+   "Los grandes líderes hacen tres cosas por su equipo. Dejar claro el **propósito**, para que todos sepan por qué. Poner a cada persona en su **lugar**, donde encaja su don, para que todos cuenten. Y **celebrar** juntos: dar el mérito a otros y asumir la culpa."
+  ],
+  "example": "El equipo de fútbol de una pequeña escuela de aldea llegó a la final regional. Un periodista le preguntó al entrenador: «¿Cómo lo lograron?». Él señaló a los jugadores, a las madres que les cocinaban y al conductor que los llevaba gratis. «Fueron todos ellos», dijo. Cuando perdieron la final, se puso solo frente a las cámaras y dijo: «Esa derrota es responsabilidad mía». Al año siguiente, todas las familias de la aldea vinieron a ayudar.",
+  "closing": "Recuerde: si quiere ir rápido, vaya solo; si quiere llegar lejos, vaya acompañado. Pregúntese: ¿quién de mi equipo merece un agradecimiento público esta semana? Ha terminado la Ruta 2. Usted es un Constructor de puentes. Ahora, veamos qué haría usted.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "Su equipo acaba de lograr una gran meta. Su jefe lo felicita en una reunión, delante de todos. ¿Qué dice?",
+    "options": [
+     {
+      "key": "A",
+      "text": "«Gracias, trabajé muchísimo en esto».",
+      "feedback": "Quizá sea cierto, pero su equipo acaba de oírlo quedarse con el mérito.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "«Gracias. El mérito es del equipo», y nombrar a personas concretas y lo que hicieron.",
+      "feedback": "El mérito que se regala vuelve como lealtad. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "No decir nada y sonreír.",
+      "feedback": "Humilde, pero una oportunidad perdida de honrar a quienes hicieron el trabajo.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "match",
+    "prompt": "Una las parejas",
+    "pairs": [
+     [
+      "Propósito",
+      "todos saben por qué"
+     ],
+     [
+      "Lugar",
+      "todos cumplen su parte"
+     ],
+     [
+      "Celebración",
+      "todos comparten la victoria."
+     ]
+    ]
+   },
+   {
+    "type": "truefalse",
+    "prompt": "Verdadero o falso",
+    "statement": "Un buen líder se queda con el mérito y reparte la culpa.",
+    "answer": false,
+    "explain": "Regala el mérito y asume la culpa."
+   },
+   {
+    "type": "fill",
+    "prompt": "Complete",
+    "statement": "«Los palos en un ______ son irrompibles».",
+    "answer": "haz"
+   }
+  ],
+  "action": "Agradezca hoy a una persona delante de otros, por su nombre, por algo concreto que hizo.",
+  "reflection": "El mejor equipo del que he formado parte funcionaba porque…",
+  "proverb": "«Los palos en un haz son irrompibles». (Proverbio keniano)",
+  "badge": [
+   "La animación de la insignia: un puente de cuerda se construye tabla a tabla entre dos colinas, y la gente lo cruza.",
+   "Texto en pantalla: «Terminó la Ruta 2 · Liderar a otros. Usted es un Constructor de puentes».",
+   "Tarjeta para compartir en el estado de WhatsApp: «Terminé Liderar a otros en Equip2Lead. Soy un Constructor de puentes 🌉», con la bandera del país de la persona.",
+   "Después: la Ruta 3 · Multiplicar se abre el Día 15."
+  ]
+ }
+]

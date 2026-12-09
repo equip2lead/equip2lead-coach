@@ -1,0 +1,121 @@
+'use client';
+
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import LessonFlow, { type LessonResult } from '@/components/lead/LessonFlow';
+import { Baobab, Button, GOLD, PATH_COLORS } from '@/components/lead/ui';
+import { fillAnswers, loadPath, pathOf, type Lesson } from '@/lib/lead/content';
+import { t } from '@/lib/lead/i18n';
+import { dayStatus, loadState, saveDayToAccount, saveState, streak, type LeadState } from '@/lib/lead/progress';
+
+export default function DayPage({ params }: { params: { day: string } }) {
+  const day = Number(params.day);
+  const [state, setState] = useState<LeadState | null>(null);
+  const [lesson, setLesson] = useState<Lesson | null>(null);
+  const [distractors, setDistractors] = useState<string[]>([]);
+  const [result, setResult] = useState<LessonResult | null>(null);
+  const [blocked, setBlocked] = useState(false);
+
+  useEffect(() => {
+    const s = loadState();
+    if (!s.lang) {
+      window.location.replace('/lead');
+      return;
+    }
+    const preview = sessionStorage.getItem('e2l-preview') === '1';
+    const st = dayStatus(s, day, preview);
+    if (!(day >= 1 && day <= 21) || st === 'locked' || st === 'tomorrow') {
+      setBlocked(true);
+    }
+    setState(s);
+    loadPath(pathOf(day), s.lang).then((lessons) => {
+      setLesson(lessons.find((l) => l.day === day) ?? null);
+      setDistractors(fillAnswers(lessons));
+    });
+  }, [day]);
+
+  if (!state || !state.lang) return null;
+  const s = t(state.lang);
+  const color = PATH_COLORS[pathOf(day) - 1] ?? PATH_COLORS[0];
+
+  if (blocked) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
+        <Baobab size={72} />
+        <p className="mt-6 text-lg font-bold">{s.tomorrow}</p>
+        <div className="mt-8 w-full">
+          <Link href="/lead" className="block rounded-2xl bg-[#F97316] px-5 py-4 font-extrabold text-white">
+            {s.backHome}
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  if (!lesson) return null;
+
+  if (result) {
+    const endOfPath = day % 7 === 0;
+    const shareUrl = typeof window !== 'undefined' ? `${window.location.origin}/lead` : '';
+    const wa = `https://wa.me/?text=${encodeURIComponent(`${s.shareText(day)} ${shareUrl}`)}`;
+    return (
+      <div className="flex min-h-screen flex-col items-center px-6 pb-8 pt-16 text-center">
+        <div className="text-6xl" aria-hidden>
+          {endOfPath ? '🏅' : '🎉'}
+        </div>
+        <h1 className="mt-4 text-3xl font-extrabold" style={{ color }}>
+          {endOfPath ? s.pathComplete : s.dayComplete}
+        </h1>
+        {endOfPath && <p className="mt-2 text-xl font-bold">{s.badges[pathOf(day) - 1]}</p>}
+        <div className="mt-8 grid w-full grid-cols-2 gap-3">
+          <div className="rounded-3xl bg-white p-5 shadow-[0_3px_0_#F1E6DC]">
+            <div className="text-3xl font-extrabold" style={{ color: GOLD }}>
+              +{result.xp}
+            </div>
+            <div className="text-sm font-bold text-[#8A7B70]">{s.xp}</div>
+          </div>
+          <div className="rounded-3xl bg-white p-5 shadow-[0_3px_0_#F1E6DC]">
+            <div className="text-3xl font-extrabold text-[#F97316]">🔥 {streak(state)}</div>
+            <div className="text-sm font-bold text-[#8A7B70]">{s.streak}</div>
+          </div>
+        </div>
+        <div className="mt-auto w-full space-y-3 pt-10">
+          <a
+            href={wa}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block w-full rounded-2xl bg-[#25D366] px-5 py-4 font-extrabold text-white shadow-[0_4px_0_#1DA851]"
+          >
+            {s.share}
+          </a>
+          <Button variant="outline" onClick={() => (window.location.href = '/lead')}>
+            {s.backHome}
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <LessonFlow
+      lesson={lesson}
+      s={s}
+      distractors={distractors}
+      onFinish={(r) => {
+        const already = state.done[day];
+        const record = {
+          at: already?.at ?? new Date().toISOString(),
+          xp: already ? already.xp : r.xp,
+          note: r.note || already?.note,
+          reflection: r.reflection || already?.reflection,
+        };
+        const next = { ...state, done: { ...state.done, [day]: record } };
+        saveState(next);
+        setState(next);
+        saveDayToAccount(day, record);
+        setResult({ ...r, xp: already ? 0 : r.xp });
+        window.scrollTo({ top: 0 });
+      }}
+    />
+  );
+}

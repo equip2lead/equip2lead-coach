@@ -1,0 +1,507 @@
+[
+ {
+  "day": 15,
+  "title": "Pensez comme un multiplicateur",
+  "insight": [
+   "Certains leaders additionnent ; d'autres multiplient. Si vous dirigez cent personnes, vous avez additionné. Si vous formez quatre leaders, et que chacun en forme quatre autres, vous avez multiplié, et cela ne s'arrête pas avec vous.",
+   "Imaginez un noyau de mangue. Plantez-le, et un jour il devient un arbre. Cet arbre donne des centaines de mangues, et chaque mangue porte son propre noyau. Un seul noyau, bien planté, devient un verger.",
+   "Pensez maintenant à une **bougie**. Quand elle en allume une autre, elle ne perd rien. Sa propre flamme n'est pas plus petite ; la pièce est simplement plus éclairée. Partager ce que vous savez ne vous diminue jamais. Cela éclaire le monde autour de vous.",
+   "Il y a bien longtemps, un leader écrivit à son jeune disciple : ce que tu as appris de moi, transmets-le à des personnes fidèles qui seront capables d'enseigner à d'autres. Comptez les générations dans cette seule phrase : le maître, le disciple, les personnes fidèles, et les autres. Quatre générations de leaders.",
+   "Mais retenez ceci : on ne peut reproduire que ce que l'on est. Si vous voulez des leaders disciplinés, soyez discipliné. Si vous voulez des leaders honnêtes, soyez honnête."
+  ],
+  "example": "Maman Esther a lancé une tontine dans son quartier avec douze femmes. Au lieu de la diriger pour toujours, elle en a formé trois à tenir les comptes et à conduire les réunions. Chacune a lancé un nouveau groupe et en a formé trois autres. Dix ans plus tard, il y a plus de quarante groupes, et Maman Esther n'en dirige aucun. C'est cela, multiplier.",
+  "closing": "Retenez ceci : les suiveurs s'additionnent, mais les leaders qui forment des leaders se multiplient. Demandez-vous : dans qui est-ce que je verse, pour qu'il puisse verser dans d'autres ? Maintenant, voyons ce que vous feriez.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "L'an dernier, vous avez organisé presque seul le grand événement de votre communauté. Ce fut un succès. On vous demande de recommencer. Que faites-vous ?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Le refaire seul ; vous savez comment faire, et ça a marché.",
+      "feedback": "Ça a marché une fois. Mais quand vous serez fatigué ou parti, l'événement mourra avec vous.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Accepter, mais choisir deux ou trois personnes pour en diriger des parties avec vous, afin qu'elles puissent le diriger l'année prochaine.",
+      "feedback": "Vous avez transformé un événement en école de leadership. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Refuser ; quelqu'un d'autre doit s'en charger cette année.",
+      "feedback": "Le repos compte, mais partir sans avoir formé personne laisse un vide.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "truefalse",
+    "prompt": "Vrai ou faux",
+    "statement": "Diriger beaucoup de suiveurs, c'est multiplier.",
+    "answer": false,
+    "explain": "Les suiveurs s'additionnent ; former des leaders multiplie."
+   },
+   {
+    "type": "order",
+    "prompt": "Remettez dans l'ordre",
+    "steps": [
+     "Le maître",
+     "le disciple",
+     "les personnes fidèles",
+     "les autres."
+    ]
+   },
+   {
+    "type": "fill",
+    "prompt": "Complétez",
+    "statement": "« On ne peut reproduire que ce que l'on ______. »",
+    "answer": "est"
+   }
+  ],
+  "action": "Écrivez le nom de deux personnes que vous pourriez commencer à former. Dites aujourd'hui à l'une d'elles : « Je vois un leader en toi. »",
+  "reflection": "La personne qui a le plus versé dans ma vie, c'est…",
+  "proverb": "« Il faut tout un village pour élever un enfant. » (Proverbe africain)",
+  "badge": []
+ },
+ {
+  "day": 16,
+  "title": "Repérez le potentiel",
+  "insight": [
+   "Un sculpteur regarde une bûche brute et voit une figure à l'intérieur. Les autres voient du bois ; lui voit ce que cela peut devenir. Les leaders regardent les gens de la même manière.",
+   "Ne cherchez pas seulement le talent. Le talent est courant ; la fidélité est rare. Cherchez des personnes **FDE** : **Fidèles**, elles tiennent leurs petits engagements ; **Disponibles**, elles prennent le temps de grandir ; et **Éducables**, elles reçoivent la correction sans bouder.",
+   "Et ne confiez pas toute la rivière à quelqu'un dès le premier jour. Donnez d'abord une petite responsabilité, et observez comment il la porte. Celui qui est fidèle dans les petites choses peut recevoir les grandes."
+  ],
+  "example": "Dans une église très fréquentée, le pasteur a remarqué un adolescent qui arrivait tôt chaque semaine pour ranger les chaises, sans qu'on le lui demande. Il lui a confié les clés pour ouvrir la salle. Le garçon n'a jamais été en retard. Ensuite, il lui a demandé de diriger l'équipe d'accueil. Quinze ans plus tard, ce jeune homme dirige une école de six cents élèves. Tout a commencé avec des chaises.",
+  "closing": "Retenez ceci : regardez au-delà du bois brut, vers la figure à l'intérieur, et commencez par les petites choses. Demandez-vous : qui autour de moi est fidèle dans les petites choses ? Maintenant, voyons ce que vous feriez.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "Cette année, vous pouvez investir dans une seule personne. Deux se proposent. L'une est très talentueuse, mais souvent en retard et sur la défensive quand on la corrige. L'autre est moins douée, mais toujours fidèle et avide d'apprendre. Qui choisissez-vous ?",
+    "options": [
+     {
+      "key": "A",
+      "text": "La talentueuse ; le talent gagne toujours.",
+      "feedback": "Le talent sans fidélité est difficile à bâtir. C'est le caractère qui porte les dons.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "La personne fidèle et éducable, tout en encourageant la talentueuse à devenir plus fiable.",
+      "feedback": "Les personnes FDE grandissent le plus vite. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Aucune ; attendre quelqu'un de parfait.",
+      "feedback": "Personne n'est fini. Le leader forme les gens ; il ne les trouve pas tout prêts.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "match",
+    "prompt": "Associez",
+    "pairs": [
+     [
+      "Fidèle",
+      "tient ses petits engagements"
+     ],
+     [
+      "Disponible",
+      "prend le temps de grandir"
+     ],
+     [
+      "Éducable",
+      "reçoit la correction."
+     ]
+    ]
+   },
+   {
+    "type": "truefalse",
+    "prompt": "Vrai ou faux",
+    "statement": "Il faut d'abord confier la plus grande responsabilité pour voir ce que quelqu'un vaut.",
+    "answer": false,
+    "explain": "Commencez par les petites choses."
+   },
+   {
+    "type": "fill",
+    "prompt": "Complétez",
+    "statement": "« On ne teste pas la profondeur d'une rivière avec les deux ______. »",
+    "answer": "pieds"
+   }
+  ],
+  "action": "Confiez aujourd'hui une petite responsabilité réelle à quelqu'un, et observez comment il la porte.",
+  "reflection": "Un jour, quelqu'un a vu du potentiel en moi quand…",
+  "proverb": "« On ne teste pas la profondeur d'une rivière avec les deux pieds. » (Proverbe akan, Ghana)",
+  "badge": []
+ },
+ {
+  "day": 17,
+  "title": "Accompagnez par les questions",
+  "insight": [
+   "Quand quelqu'un vous apporte un problème, le plus rapide est de lui donner la réponse. Mais si vous donnez toujours la réponse, il aura toujours besoin de vous. Le coach pose des questions, pour que les gens apprennent à réfléchir.",
+   "Imaginez un sentier la nuit. Le coach ne porte pas la personne ; il tient la lampe, et elle marche.",
+   "Utilisez cinq questions simples : **Que s'est-il passé ? Selon toi, qu'est-ce qui l'a causé ? Qu'as-tu appris ? Que pourrais-tu faire autrement ? Que vas-tu faire maintenant ?**"
+  ],
+  "example": "Un jeune gérant de boutique est venu voir sa responsable, contrarié. Un gros client était parti. Elle ne lui a pas fait la leçon ; elle lui a posé les cinq questions. À la troisième, il a dit : « Je ne l'ai jamais rappelé après le retard de livraison. » À la cinquième, il avait un plan : rappeler chaque client après un problème. Il a reconquis le client, et il n'a jamais oublié la leçon, parce qu'il l'avait trouvée lui-même.",
+  "closing": "Retenez ceci : dire la réponse règle le problème d'aujourd'hui ; poser des questions forme le leader de demain. Demandez-vous : qui dois-je arrêter de secourir pour commencer à l'accompagner ? Maintenant, voyons ce que vous feriez.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "Un membre de l'équipe vient vous voir : « Le projet est bloqué. Qu'est-ce que je dois faire ? » Vous connaissez la réponse. Que faites-vous ?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Lui dire exactement quoi faire ; c'est plus rapide.",
+      "feedback": "Plus rapide aujourd'hui, mais il reviendra demain avec le prochain problème.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Demander : « Qu'as-tu essayé ? Selon toi, qu'est-ce qui bloque ? Quelles options vois-tu ? » et l'aider à choisir.",
+      "feedback": "Vous avez tenu la lampe ; il a marché. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Reprendre le projet et le terminer vous-même.",
+      "feedback": "Secourir les gens leur apprend à dépendre de vous.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "order",
+    "prompt": "Remettez dans l'ordre",
+    "steps": [
+     "Que s'est-il passé ?",
+     "Qu'est-ce qui l'a causé ?",
+     "Qu'as-tu appris ?",
+     "Que pourrais-tu faire autrement ?",
+     "Que vas-tu faire maintenant ?"
+    ]
+   },
+   {
+    "type": "truefalse",
+    "prompt": "Vrai ou faux",
+    "statement": "Un bon coach a toujours la réponse prête.",
+    "answer": false,
+    "explain": "Un bon coach a de bonnes questions."
+   },
+   {
+    "type": "fill",
+    "prompt": "Complétez",
+    "statement": "« Ne regarde pas là où tu es tombé, mais là où tu as ______. »",
+    "answer": "glissé"
+   }
+  ],
+  "action": "Aujourd'hui, la prochaine fois que quelqu'un vous demande une réponse, posez-lui d'abord une question.",
+  "reflection": "Une question qui a un jour changé ma façon de penser, c'est…",
+  "proverb": "« Ne regarde pas là où tu es tombé, mais là où tu as glissé. » (Proverbe africain)",
+  "badge": []
+ },
+ {
+  "day": 18,
+  "title": "Donnez un retour qui fait grandir",
+  "insight": [
+   "Le retour est un cadeau. Sans lui, les gens répètent leurs erreurs et ne découvrent jamais leurs forces. Un leader qui se tait n'est pas gentil ; il est absent.",
+   "Pensez à un jardinier. Il taille une plante, non pour la blesser, mais pour l'aider à devenir plus forte et à porter plus de fruits. Un bon retour coupe avec soin, au bon endroit, pour faire grandir.",
+   "Utilisez le **trois-trois-trois** : trois choses bien faites, trois choses à améliorer, et trois actions pour la prochaine fois. Soyez **précis** : « Ton introduction était claire » aide plus que « Bon travail ». Soyez **rapide** : peu après, pas des mois plus tard. Et **félicitez en public, corrigez en privé**."
+  ],
+  "example": "Une jeune cuisinière a préparé son premier grand repas pour un événement du restaurant. Ensuite, le chef l'a prise à part. « Trois choses bien faites : la sauce, le timing, et la propreté de ta cuisine. Trois à améliorer : le riz était trop salé, deux assiettes sont parties froides, et tu n'as pas demandé d'aide quand tu en avais besoin. La prochaine fois : goûte avant de servir, chauffe les assiettes, et appelle-moi tôt. » Elle l'a noté. Aujourd'hui, elle dirige sa propre cuisine, et elle donne ses retours de la même façon.",
+  "closing": "Retenez ceci : félicitez en public, corrigez en privé, et soyez toujours précis. Demandez-vous : qui attend de moi un retour honnête et bienveillant ? Maintenant, voyons ce que vous feriez.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "Un membre de l'équipe rend un rapport plein d'erreurs. La journée est avancée et vous êtes fatigué. Que faites-vous ?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Le corriger vous-même sans rien dire.",
+      "feedback": "Il fera les mêmes erreurs la prochaine fois.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Écrire dans le groupe : « Ce rapport est inacceptable. »",
+      "feedback": "La correction publique humilie. Corrigez en privé.",
+      "correct": false
+     },
+     {
+      "key": "C",
+      "text": "Le rencontrer en privé : nommer ce qui était bien, montrer les erreurs précises, et convenir de ce qu'il fera la prochaine fois.",
+      "feedback": "Le trois-trois-trois. Il grandit, et le prochain rapport sera meilleur. +10 XP",
+      "correct": true
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "fill",
+    "prompt": "Complétez",
+    "statement": "« Félicitez en ______, corrigez en privé. »",
+    "answer": "public"
+   },
+   {
+    "type": "match",
+    "prompt": "Associez",
+    "pairs": [
+     [
+      "Bien fait",
+      "trois forces"
+     ],
+     [
+      "À améliorer",
+      "trois manques"
+     ],
+     [
+      "La prochaine fois",
+      "trois actions."
+     ]
+    ]
+   },
+   {
+    "type": "truefalse",
+    "prompt": "Vrai ou faux",
+    "statement": "« Bon travail » est le retour le plus utile.",
+    "answer": false,
+    "explain": "Un retour précis aide à refaire ce qui a marché."
+   }
+  ],
+  "action": "Donnez aujourd'hui un retour précis à une personne. Une version courte suffit : une force, un point à améliorer, une prochaine étape.",
+  "reflection": "Le retour qui m'a le plus aidé dans ma vie, c'est…",
+  "proverb": "« Les blessures d'un ami sont fidèles. » (Proverbe)",
+  "badge": []
+ },
+ {
+  "day": 19,
+  "title": "Soyez le mentor de quelqu'un",
+  "insight": [
+   "Enseigner partage des informations. Le mentorat partage une vie. Un mentor marche aux côtés de quelqu'un assez longtemps pour qu'il apprenne non seulement ce que vous savez, mais qui vous êtes.",
+   "Il y a bien longtemps, un vieux prophète choisit un jeune cultivateur pour le suivre. Pendant des années, le jeune homme marcha avec lui, l'observa, le servit et lui posa des questions. Quand le temps du vieil homme prit fin, son manteau tomba ; le jeune homme le ramassa et porta l'œuvre encore plus loin.",
+   "Le mentorat, c'est marcher ensemble. **Partagez votre vie** : laissez-les voir comment vous vivez. **Partagez vos savoir-faire** : montrez-leur comment vous travaillez. **Partagez vos leçons** : racontez vos erreurs, pas seulement vos victoires. Et **partagez vos portes** : présentez-les à des personnes et à des occasions qu'ils ne pourraient pas atteindre seuls."
+  ],
+  "example": "Quand Grace a commencé à enseigner, un enseignant retraité de sa ville lui a proposé d'être son mentor. Chaque dimanche après-midi pendant deux ans, ils ont bu le thé et parlé : élèves difficiles, préparation des cours, argent, famille. Une fois par trimestre, il visitait sa classe. Quand il est décédé, Grace s'est découverte prête. Aujourd'hui, elle accompagne trois jeunes enseignants, chaque dimanche après-midi.",
+  "closing": "Retenez ceci : le mentorat n'est pas un programme ; c'est une relation. Demandez-vous : qui pourrait marcher à mes côtés pendant une saison et apprendre de ma vie ? Maintenant, voyons ce que vous feriez.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "Un jeune vous demande d'être son mentor. Vous êtes très occupé. Que faites-vous ?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Refuser ; vous n'avez pas le temps.",
+      "feedback": "C'est compréhensible, mais vous risquez de manquer l'investissement le plus important de votre année.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Accepter, avec un plan simple et réaliste : une heure toutes les deux semaines, et il vous accompagne dans certaines choses que vous faites déjà.",
+      "feedback": "Le mentorat s'intègre à la vraie vie. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Accepter, puis ne jamais donner suite.",
+      "feedback": "Une promesse rompue enseigne la mauvaise leçon.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "truefalse",
+    "prompt": "Vrai ou faux",
+    "statement": "Le mentorat consiste surtout à donner des leçons.",
+    "answer": false,
+    "explain": "C'est marcher ensemble : la vie, les savoir-faire, les leçons et les portes."
+   },
+   {
+    "type": "match",
+    "prompt": "Associez",
+    "pairs": [
+     [
+      "Partager sa vie",
+      "laisser voir comment on vit"
+     ],
+     [
+      "Partager ses savoir-faire",
+      "montrer comment on travaille"
+     ],
+     [
+      "Partager ses portes",
+      "ouvrir des occasions."
+     ]
+    ]
+   },
+   {
+    "type": "fill",
+    "prompt": "Complétez",
+    "statement": "« Le jeune oiseau ne chante pas avant d'avoir entendu les ______. »",
+    "answer": "anciens"
+   }
+  ],
+  "action": "Invitez cette semaine une personne à vous accompagner, à une réunion, une visite ou une tâche, et parlez en chemin.",
+  "reflection": "Si je pouvais avoir un mentor en ce moment, je lui demanderais…",
+  "proverb": "« Le jeune oiseau ne chante pas avant d'avoir entendu les anciens. » (Proverbe tswana, Botswana)",
+  "badge": []
+ },
+ {
+  "day": 20,
+  "title": "Formez des leaders, pas des suiveurs",
+  "insight": [
+   "Certains leaders veulent des suiveurs qui ont besoin d'eux. Les grands leaders forment des leaders qui n'ont plus besoin d'eux. Responsabiliser, c'est donner aux gens une vraie autorité, pas seulement des tâches.",
+   "Une mère aigle construit un nid douillet. Mais quand les aiglons sont prêts, elle remue le nid, pour qu'ils doivent en sortir et utiliser leurs ailes. Elle vole en dessous d'eux, prête à les rattraper s'ils tombent, jusqu'à ce qu'ils volent seuls.",
+   "Quatre habitudes responsabilisent les gens. **Donnez l'autorité** avec la responsabilité. **Laissez-les décider**, pour de vrai. **Protégez-les quand ils échouent**, et apprenez ensemble. Et **célébrez leurs succès** plus que les vôtres.",
+   "**Comment responsabiliser, étape par étape.** **Je fais, tu regardes.** **Nous faisons ensemble.** **Tu fais, je regarde.** **Tu fais seul**, puis tu l'enseignes à quelqu'un d'autre. Chaque étape transmet un peu plus, jusqu'à ce que la personne n'ait plus besoin de vous."
+  ],
+  "example": "Un directeur d'agence bancaire a formé son adjointe pendant un an. Puis, lors de la grande réunion trimestrielle, il l'a laissée présenter les résultats au directeur régional : son propre moment. Elle a fait une petite erreur ; il n'a rien dit en public et l'a aidée ensuite. Deux ans plus tard, elle a été promue à la tête de sa propre agence. Il a dit que c'était le plus beau jour de sa carrière.",
+  "closing": "Retenez ceci : la mesure de votre leadership n'est pas le nombre de personnes qui ont besoin de vous, mais le nombre de celles qui n'en ont plus besoin. Demandez-vous : quelle autorité puis-je confier cette semaine ? Maintenant, voyons ce que vous feriez.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "La personne que vous formez prend une décision que vous n'auriez pas prise. Ce n'est pas dangereux, juste différent. Que faites-vous ?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Annuler sa décision devant l'équipe.",
+      "feedback": "Elle apprend que son autorité n'est pas réelle.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Laisser la décision en place, puis parler en privé de ce qu'elle a appris.",
+      "feedback": "Vous avez remué le nid et volé en dessous. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Tout refaire discrètement à votre façon plus tard.",
+      "feedback": "Elle cessera de décider quoi que ce soit.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "truefalse",
+    "prompt": "Vrai ou faux",
+    "statement": "Responsabiliser, c'est donner des tâches sans autorité.",
+    "answer": false,
+    "explain": "Donnez l'autorité avec la responsabilité."
+   },
+   {
+    "type": "order",
+    "prompt": "Remettez dans l'ordre",
+    "steps": [
+     "L'aigle construit le nid",
+     "remue le nid",
+     "vole en dessous",
+     "les aiglons volent seuls."
+    ]
+   },
+   {
+    "type": "fill",
+    "prompt": "Complétez",
+    "statement": "« L'enfant qu'on porte sur le dos ne sait pas combien le ______ est long. »",
+    "answer": "chemin"
+   }
+  ],
+  "action": "Confiez aujourd'hui à quelqu'un une vraie décision que vous prendriez normalement vous-même, et soutenez son choix, sauf s'il cause du tort.",
+  "reflection": "Ce qui m'empêche de laisser les autres diriger, c'est…",
+  "proverb": "« L'enfant qu'on porte sur le dos ne sait pas combien le chemin est long. » (Proverbe nigérian)",
+  "badge": []
+ },
+ {
+  "day": 21,
+  "title": "Laissez un héritage",
+  "insight": [
+   "Le test ultime de votre leadership n'est pas ce qui se passe quand vous êtes là. C'est ce qui se passe quand vous êtes parti.",
+   "Imaginez un grand-père qui plante un baobab à côté du village. Il pousse si lentement qu'il ne s'assiéra jamais à son ombre. Cinquante ans plus tard, des enfants apprennent leurs leçons sous ses branches. Voilà l'héritage : planter des arbres dont on ne profitera jamais de l'ombre.",
+   "L'héritage, ce ne sont pas seulement des bâtiments ou de l'argent. Ce sont des personnes : celles avec qui vous vous êtes connecté, que vous avez servies, accompagnées, corrigées et libérées. Elles vous portent là où vous n'irez jamais."
+  ],
+  "example": "En 1977, Wangari Maathai, au Kenya, a planté une rangée de sept arbres dans un parc de Nairobi. Puis elle a formé des femmes ordinaires à planter des arbres, à en prendre soin et à l'enseigner à d'autres. Le mouvement qu'elle a lancé a planté des millions d'arbres à travers le Kenya. Elle a reçu le prix Nobel de la paix en 2004 et est décédée en 2011, mais les arbres, et les femmes qu'elle a formées, continuent de grandir.",
+  "closing": "Retenez ceci : le succès, c'est ce que vous faites ; l'héritage, c'est ce que vous laissez dans les gens. Demandez-vous : quand ma saison sera finie, qui sera meilleur, plus fort et plus capable parce que j'étais là ? Vous avez terminé les 21 jours. Vous êtes un Leader Baobab. Maintenant, voyons ce que vous feriez.",
+  "scenarios": [
+   {
+    "title": "",
+    "prompt": "Vous déménagez dans une autre ville dans six mois. Vous dirigez un groupe qui compte sur vous. Que faites-vous ?",
+    "options": [
+     {
+      "key": "A",
+      "text": "Continuer normalement et l'annoncer la dernière semaine.",
+      "feedback": "Le groupe risque de s'effondrer. L'héritage se prépare.",
+      "correct": false
+     },
+     {
+      "key": "B",
+      "text": "Le dire tôt, choisir et former un successeur, et vous retirer progressivement pour qu'il dirige pendant que vous êtes encore là.",
+      "feedback": "Le test ultime : ce qui se passe quand vous êtes parti. +10 XP",
+      "correct": true
+     },
+     {
+      "key": "C",
+      "text": "Fermer le groupe ; personne ne peut le faire comme vous.",
+      "feedback": "Alors c'était pour vous, pas pour eux.",
+      "correct": false
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "type": "truefalse",
+    "prompt": "Vrai ou faux",
+    "statement": "Le test ultime du leadership, c'est ce qui se passe quand vous êtes parti.",
+    "answer": true,
+    "explain": ""
+   },
+   {
+    "type": "fill",
+    "prompt": "Complétez",
+    "statement": "« Le succès, c'est ce que vous faites ; l'héritage, c'est ce que vous laissez dans les ______. »",
+    "answer": "gens"
+   },
+   {
+    "type": "match",
+    "prompt": "Associez les parcours et les badges",
+    "pairs": [
+     [
+      "Se diriger soi-même",
+      "Leader enraciné"
+     ],
+     [
+      "Diriger les autres",
+      "Bâtisseur de ponts"
+     ],
+     [
+      "Multiplier",
+      "Leader Baobab."
+     ]
+    ]
+   }
+  ],
+  "action": "Écrivez votre déclaration d'héritage en une phrase : « Parce que j'ai vécu et dirigé, ______ sera ______. » Puis nommez trois personnes dans lesquelles vous investirez cette année.",
+  "reflection": "La chose que je veux qu'on dise que j'ai laissée en eux, c'est…",
+  "proverb": "« Quand un vieillard meurt, c'est une bibliothèque qui brûle. » (Parole ouest-africaine)",
+  "badge": [
+   "L'animation du badge : la graine du Jour 1 grandit à travers les badges Leader enraciné et Bâtisseur de ponts jusqu'à devenir un grand baobab, avec des gens rassemblés à son ombre.",
+   "Texte à l'écran : « Vous avez terminé les 21 jours. Vous êtes un Leader Baobab. »",
+   "Le Certificat de leader : nom, pays et date de la personne, signé par le Dr Denis Ekobena, avec un lien que tout le monde peut vérifier. Téléchargeable en PDF.",
+   "Carte à partager en statut WhatsApp : « J'ai terminé 21 jours de leadership avec Equip2Lead. Je suis un Leader Baobab 🌳 », avec le drapeau du pays de la personne.",
+   "Son bilan des 21 jours : actions accomplies, plus longue série, et trois de ses propres réflexions.",
+   "Ensuite : inviter trois proches au retour avant-après, lancer un cercle, ou aller plus loin avec Equip2Lead Coach."
+  ]
+ }
+]
