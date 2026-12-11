@@ -274,7 +274,7 @@
   "title": "Vision et but",
   "insight": [
    "La vision est la capacité de voir clairement ce qui pourrait être, et la détermination de le rendre réel par la planification, les objectifs et l'action. Le but en est le pourquoi : la raison pour laquelle vous courez. La vision réveille le but, et le but apporte la passion. Sans vision, on erre.",
-   "Il y a bien longtemps, un leader nommé Néhémie a appris que les murailles de sa ville étaient en ruine. Il ne s'est pas contenté de se plaindre. Il a pleuré, il a planifié, il a organisé les familles en équipes, et la muraille a été reconstruite en 52 jours. Une vision sans plan est une rêverie. Un plan sans vision est une corvée.",
+   "Quand un incendie a détruit le grand marché d'une ville, beaucoup de commerçants ont pleuré et attendu. Une femme, Maman Adèle, ne s'est pas contentée de se plaindre. Elle a pleuré, elle a planifié, et elle a confié à chaque famille le tronçon devant son propre étal à reconstruire. En 52 jours, le marché a rouvert. Une vision sans plan est une rêverie. Un plan sans vision est une corvée.",
    "Mais toute vision a des ennemis. La peur invente des raisons de ne pas commencer. La comparaison vous fait courir la course de quelqu'un d'autre. Les voix négatives, parfois celles de gens qui vous aiment, réduisent votre rêve. Le confort murmure : « Tu en as assez fait. » Et sans personne pour vous suivre, une vision reste un souhait.",
    "Alors protégez votre vision. Écrivez-la. Partagez-la avec ceux qui la nourrissent. Et demandez à une personne de suivre vos progrès."
   ],
@@ -342,7 +342,7 @@
    {
     "type": "choice",
     "prompt": "Choix multiple",
-    "question": "L'équipe de Néhémie a reconstruit la muraille en…",
+    "question": "Les commerçants de Maman Adèle ont reconstruit leur marché en…",
     "options": [
      {
       "key": "A",
@@ -538,7 +538,7 @@
   "title": "Tenez bon sous la pression",
   "insight": [
    "Tout leader tombe un jour. Ce qui compte, c'est la suite. La résilience est la capacité de rebondir, et elle se construit.",
-   "Pensez à Joseph dans le récit ancien : trahi par ses frères à dix-sept ans, vendu comme esclave, faussement accusé, jeté en prison. Il avait toutes les raisons d'abandonner. Il a plutôt servi avec excellence dans chaque saison, du puits jusqu'au palais.",
+   "Pensez à Nelson Mandela : arrêté, condamné, et gardé en prison pendant 27 ans. Il avait toutes les raisons d'en sortir plein de colère. Il a plutôt utilisé ces années pour lire, apprendre et se maîtriser, et il en est sorti prêt à conduire toute une nation vers la paix.",
    "Vos circonstances vous rendront meilleur ou amer, et l'amertume est un acide qui détruit son propre récipient. Quand vous tombez, méfiez-vous de quatre pièges : vous isoler, rejouer l'échec en boucle, vous comparer aux autres, et souffrir sans apprendre.",
    "Puis faites pousser vos racines, comme le baobab qui résiste à chaque tempête. Restez proche de ceux qui vous aiment. Gardez vos habitudes, même dans les saisons difficiles. Prenez soin de votre corps. Et changez votre question : non plus « Pourquoi cela m'arrive-t-il ? » mais « Qu'est-ce que cela construit en moi ? » Vous êtes plus que votre histoire. Aujourd'hui, vous terminez le Parcours 1. Vous êtes enraciné. Tenez bon."
   ],

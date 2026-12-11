@@ -274,7 +274,7 @@
   "title": "Vision and purpose",
   "insight": [
    "Vision is the ability to see clearly what could be, and the determination to make it real through planning, goals and action. Purpose is the why behind it: the reason you are in the race. Vision awakens purpose, and purpose brings passion. Without vision, people wander.",
-   "Long ago, a leader named Nehemiah heard that his city's walls lay in ruins. He did not just complain. He grieved, he planned, he organised families into teams, and the wall was rebuilt in 52 days. Vision without a plan is a daydream. A plan without vision is drudgery.",
+   "When fire destroyed the central market in one town, many traders simply cried and waited. One woman, Mama Adèle, did not just complain. She grieved, she planned, and she gave every family the stretch in front of its own stall to rebuild. In 52 days, the market was open again. Vision without a plan is a daydream. A plan without vision is drudgery.",
    "But every vision has enemies. Fear invents reasons not to start. Comparison makes you run someone else's race. Negative voices, sometimes from people who love you, shrink your dream. Comfort whispers, \"You've done enough.\" And without accountability, a vision stays a wish.",
    "So protect your vision. Write it down. Share it with people who feed it. And ask one person to check on your progress."
   ],
@@ -342,7 +342,7 @@
    {
     "type": "choice",
     "prompt": "Multiple choice",
-    "question": "Nehemiah's team rebuilt the wall in…",
+    "question": "Mama Adèle's traders rebuilt their market in…",
     "options": [
      {
       "key": "A",
@@ -538,7 +538,7 @@
   "title": "Stand firm under pressure",
   "insight": [
    "Every leader falls. What matters is what happens next. Resilience is the ability to bounce back, and it can be built.",
-   "Think of Joseph in the ancient story: betrayed by his brothers at seventeen, sold as a slave, falsely accused, thrown into prison. He had every reason to give up. Instead, he served with excellence in every season, from the pit to the palace.",
+   "Think of Nelson Mandela: arrested, sentenced, and kept in prison for 27 years. He had every reason to come out angry. Instead, he used those years to read, to learn and to master himself, and he walked out ready to lead a whole nation toward peace.",
    "Your circumstances will make you either better or bitter, and bitterness is an acid that destroys its own container. When you fall, watch for four traps: hiding from people, replaying the failure again and again, comparing yourself to others, and suffering without learning.",
    "Then grow your roots, like the baobab that stands through every storm. Stay close to people who love you. Keep your daily habits, even in hard seasons. Care for your body. And change your question from \"Why is this happening to me?\" to \"What is this building in me?\" You are more than your story. Today you finish Path 1. You are rooted. Stand firm."
   ],

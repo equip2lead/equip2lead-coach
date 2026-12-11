@@ -274,7 +274,7 @@
   "title": "Visión y propósito",
   "insight": [
    "La visión es la capacidad de ver con claridad lo que podría ser, y la determinación de hacerlo realidad mediante la planificación, las metas y la acción. El propósito es el porqué: la razón por la que usted corre. La visión despierta el propósito, y el propósito trae pasión. Sin visión, la gente anda sin rumbo.",
-   "Hace mucho tiempo, un líder llamado Nehemías supo que las murallas de su ciudad estaban en ruinas. No se limitó a quejarse. Lloró, planificó, organizó a las familias en equipos, y la muralla fue reconstruida en 52 días. Una visión sin plan es un sueño despierto. Un plan sin visión es una carga.",
+   "Cuando un incendio destruyó el gran mercado de una ciudad, muchos comerciantes lloraron y esperaron. Una mujer, Mamá Adèle, no se limitó a quejarse. Lloró, planificó y asignó a cada familia el tramo frente a su propio puesto para reconstruirlo. En 52 días, el mercado volvió a abrir. Una visión sin plan es un sueño despierto. Un plan sin visión es una carga.",
    "Pero toda visión tiene enemigos. El miedo inventa razones para no empezar. La comparación le hace correr la carrera de otro. Las voces negativas, a veces de personas que le quieren, achican su sueño. La comodidad susurra: «Ya has hecho bastante.» Y sin nadie que le acompañe, una visión se queda en deseo.",
    "Así que proteja su visión. Escríbala. Compártala con quienes la alimentan. Y pídale a una persona que siga su progreso."
   ],
@@ -342,7 +342,7 @@
    {
     "type": "choice",
     "prompt": "Opción múltiple",
-    "question": "El equipo de Nehemías reconstruyó la muralla en…",
+    "question": "Los comerciantes de Mamá Adèle reconstruyeron su mercado en…",
     "options": [
      {
       "key": "A",
@@ -538,7 +538,7 @@
   "title": "Firme bajo presión",
   "insight": [
    "Todo líder cae alguna vez. Lo que importa es lo que viene después. La resiliencia es la capacidad de levantarse, y se puede construir.",
-   "Piense en José en el relato antiguo: traicionado por sus hermanos a los diecisiete años, vendido como esclavo, acusado falsamente, encerrado en prisión. Tenía todas las razones para rendirse. En cambio, sirvió con excelencia en cada etapa, desde el pozo hasta el palacio.",
+   "Piense en Nelson Mandela: arrestado, condenado y encarcelado durante 27 años. Tenía todas las razones para salir lleno de rabia. En cambio, usó esos años para leer, aprender y dominarse, y salió listo para conducir a toda una nación hacia la paz.",
    "Sus circunstancias le harán mejor o amargado, y la amargura es un ácido que destruye su propio recipiente. Cuando caiga, cuidado con cuatro trampas: aislarse, repetir el fracaso una y otra vez en la mente, compararse con otros y sufrir sin aprender.",
    "Luego haga crecer sus raíces, como el baobab que resiste cada tormenta. Manténgase cerca de quienes le quieren. Conserve sus hábitos diarios, incluso en las temporadas difíciles. Cuide su cuerpo. Y cambie su pregunta: ya no «¿Por qué me pasa esto?», sino «¿Qué está construyendo esto en mí?» Usted es más que su historia. Hoy termina la Ruta 1. Está enraizado. Manténgase firme."
   ],
