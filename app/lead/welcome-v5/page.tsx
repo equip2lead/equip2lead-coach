@@ -87,7 +87,7 @@ function GrowingTree() {
         // eslint-disable-next-line @next/next/no-img-element
         <img
           key={i}
-          src={`${ART}/baobab-${i}.svg`}
+          src={`${ART}/baobab-${i}.webp`}
           alt=""
           className={`e2l-anim absolute inset-0 h-full w-full ${i === 4 ? 'e2l-tree-last' : ''}`}
           style={{ animation: 'e2l-grow 10s ease-in-out infinite', animationDelay: `${i * 2}s`, opacity: 0 }}

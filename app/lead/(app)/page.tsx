@@ -124,7 +124,7 @@ export default function LeadHome() {
           <div className="flex items-start gap-3">
             <span className="shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={art.zuri('think')} alt="" className="h-[52px] w-[58px]" />
+              <img src={art.zuri('think')} alt="" className="h-[52px] w-[58px] object-contain" />
             </span>
             <div className="min-w-0">
               <p className="text-sm font-extrabold text-[#8A7B70]">{s.checkinQ(checkDay)}</p>
@@ -165,9 +165,9 @@ export default function LeadHome() {
         const days = Array.from({ length: 7 }, (_, i) => p * 7 + i + 1);
         const pathDone = days.every((d) => state.done[d]);
         const mascot = [
-          { src: '/lead/art/zuri/zuri-happy.svg', side: 'left' },
-          { src: '/lead/art/cast/kwame-speak.svg', side: 'left' },
-          { src: '/lead/art/cast/tunde-listen.svg', side: 'left' },
+          { src: '/lead/art/zuri.webp', side: 'left' },
+          { src: '/lead/art/people/kwame.webp', side: 'left' },
+          { src: '/lead/art/people/tunde.webp', side: 'left' },
         ][p];
         return (
           <section key={p} className="mb-10">

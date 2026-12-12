@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { Baobab, WeaverBird } from '@/components/lead/ui';
+import { Baobab } from '@/components/lead/ui';
 import { LANGS, flag, type Lang } from '@/lib/lead/i18n';
 import { LANDING } from '@/lib/lead/landing';
 import { currentDay, loadState, type LeadState } from '@/lib/lead/progress';
@@ -205,7 +205,8 @@ export default function Landing() {
           />
           <div className="absolute bottom-3.5 left-3.5 right-3.5 lg:bottom-auto lg:left-0 lg:right-auto lg:top-14 lg:w-[290px]">{DayCard}</div>
           <div className="absolute -right-4 bottom-11 hidden w-[340px] items-center gap-3 rounded-[20px] px-[18px] py-4 text-white shadow-[0_12px_32px_rgba(45,27,14,0.25)] lg:flex" style={{ background: C.ink }}>
-            <WeaverBird size={44} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/lead/art/zuri.webp" alt="" className="h-12 w-[52px] shrink-0 object-contain" />
             <div>
               <div className="text-[11px] font-black tracking-wider" style={{ color: C.gold }}>
                 {L.proverbLabel.toUpperCase()}
@@ -317,6 +318,49 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* meet your guides */}
+      <section id="guides" className="px-5 pb-10 lg:px-10 lg:pb-[72px]">
+        <div className="mx-auto flex max-w-[1160px] flex-col gap-4 lg:gap-6">
+          <div>
+            <span className="text-xs font-black uppercase tracking-wider lg:text-sm" style={{ color: C.orange }}>
+              {L.castLabel}
+            </span>
+            <h2 className="m-0 mt-1 text-[22px] font-black leading-tight lg:text-[40px]">{L.castTitle}</h2>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-5">
+            {L.cast.map(([name, role], i) => (
+              <figure key={name} className="m-0 flex flex-col overflow-hidden rounded-[22px] border-2 bg-white" style={{ borderColor: C.line, borderBottomWidth: 5 }}>
+                <div className="relative aspect-[4/4.4] overflow-hidden" style={{ background: ['#FFF4E6', '#E7F5FF', '#FFF9DB', '#F3F0FF', '#FFF0E6'][i] }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`/lead/art/people/${(['amara', 'kwame', 'nadia', 'esther', 'tunde'] as const)[i]}.webp`}
+                    alt={name}
+                    className="absolute inset-x-0 bottom-0 h-[94%] w-full object-contain object-bottom"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption className="px-3.5 py-3 lg:px-4">
+                  <div className="text-base font-black lg:text-lg">{name}</div>
+                  <div className="text-[13px] font-bold leading-snug lg:text-sm" style={{ color: C.muted }}>
+                    {role}
+                  </div>
+                </figcaption>
+              </figure>
+            ))}
+            <figure className="m-0 flex flex-col items-center justify-center gap-2 rounded-[22px] border-2 border-dashed p-4 text-center sm:col-span-3 lg:hidden" style={{ borderColor: C.line }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/lead/art/zuri.webp" alt="Zuri" className="h-24 w-auto" loading="lazy" />
+              <figcaption className="text-[13px] font-extrabold" style={{ color: C.muted }}>{L.zuriNote}</figcaption>
+            </figure>
+          </div>
+          <p className="m-0 hidden items-center gap-3 text-base font-extrabold lg:flex" style={{ color: C.muted }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/lead/art/zuri.webp" alt="Zuri" className="h-14 w-auto" loading="lazy" />
+            {L.zuriNote}
+          </p>
+        </div>
+      </section>
+
       {/* leaders' words */}
       <section id="words" className="px-5 pb-10 lg:px-10 lg:pb-[72px]">
         <div className="mx-auto flex max-w-[1160px] flex-col gap-4 lg:gap-6">
@@ -344,10 +388,12 @@ export default function Landing() {
       <section className="px-5 pb-10 lg:px-10 lg:pb-[72px]">
         <div className="mx-auto flex max-w-[1160px] items-center gap-4 rounded-3xl p-5 text-white lg:gap-9 lg:rounded-[32px] lg:px-14 lg:py-12" style={{ background: C.green }}>
           <span className="shrink-0 lg:hidden">
-            <WeaverBird size={64} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/lead/art/zuri.webp" alt="" className="h-16 w-[70px] object-contain" />
           </span>
           <span className="hidden shrink-0 lg:block">
-            <WeaverBird size={120} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/lead/art/zuri.webp" alt="" className="h-[130px] w-[142px] object-contain" />
           </span>
           <div className="flex flex-col gap-1 lg:gap-2.5">
             <span className="text-[11px] font-black uppercase tracking-wider lg:text-[13px]" style={{ color: C.gold }}>

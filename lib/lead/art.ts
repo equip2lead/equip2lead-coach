@@ -1,12 +1,14 @@
 import type { Lang } from './i18n';
 
-// V5 illustration library (approved master style). Characters and small items are SVG;
-// worlds, lesson scenes and celebration screens are WebP for fast loading on phones.
+// Final art chosen by Dey: 3D characters, Zuri and the baobab stages (transparent WebP).
+// Zuri has one pose for now; every mood uses it until more poses are made.
 const BASE = '/lead/art';
 export const art = {
   land: (path: number) => `${BASE}/land-${path}.webp`,
-  zuri: (mood: 'happy' | 'cheer' | 'think' | 'worried' | 'proud') => `${BASE}/zuri-${mood}.svg`,
-  baobab: (stage: number) => `${BASE}/baobab-${stage}.svg`,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  zuri: (_mood?: 'happy' | 'cheer' | 'think' | 'worried' | 'proud') => `${BASE}/zuri.webp`,
+  person: (who: 'amara' | 'kwame' | 'nadia' | 'esther' | 'tunde') => `${BASE}/people/${who}.webp`,
+  baobab: (stage: number) => `${BASE}/baobab-${stage}.webp`,
   complete: (stage: number) => `${BASE}/complete-${stage}.webp`,
   action: `${BASE}/action.webp`,
   reflection: `${BASE}/reflection.webp`,

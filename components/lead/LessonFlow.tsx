@@ -265,7 +265,7 @@ function ScenarioStep({
       {sc.title && <div className="mb-2 text-sm font-bold text-[#8A7B70]">{sc.title}</div>}
       <div className="mb-2 flex items-center gap-3">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={art.zuri(solved ? 'cheer' : picked.length ? 'worried' : 'think')} alt="" width={80} height={72} />
+        <img src={art.zuri(solved ? 'cheer' : picked.length ? 'worried' : 'think')} alt="" width={80} height={72} className="object-contain" />
         <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#8A7B70]">{s.whatWouldYouDo}</h2>
       </div>
       <p className="mb-5 text-xl font-bold leading-snug">{sc.prompt}</p>

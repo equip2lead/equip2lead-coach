@@ -5,6 +5,10 @@ export const LANDING = {
     kicker: 'Everyone can lead',
     free: '100% free',
     subV4: "Leadership is everyone's business. Five minutes a day: listen, face real leadership moments, and act on what you learn.",
+    castLabel: 'Meet your guides',
+    castTitle: 'Five people walk the 21 days with you.',
+    cast: [['Amara', 'Student, 19'], ['Kwame', 'Team leader, 34'], ['Nadia', 'Entrepreneur, 28'], ['Mama Esther', 'Community organiser, 58'], ['Baba Tunde', 'Elder and mentor, 63']],
+    zuriNote: 'And Zuri the weaver bird cheers you on every day.',
     wordsLabel: "Leaders' words",
     wordsTitle: "Every lesson ends with a proverb and a great leader's words.",
     quotes: [
@@ -62,6 +66,10 @@ export const LANDING = {
     kicker: 'Tout le monde peut diriger',
     free: '100 % gratuit',
     subV4: "Le leadership est l'affaire de tous. Cinq minutes par jour : écoutez, vivez de vraies situations de leadership, et passez à l'action.",
+    castLabel: 'Vos guides',
+    castTitle: 'Cinq personnes font les 21 jours avec vous.',
+    cast: [['Amara', 'Étudiante, 19 ans'], ['Kwame', "Chef d'équipe, 34 ans"], ['Nadia', 'Entrepreneure, 28 ans'], ['Mama Esther', 'Animatrice communautaire, 58 ans'], ['Baba Tunde', 'Sage et mentor, 63 ans']],
+    zuriNote: 'Et Zuri, l’oiseau tisserin, vous encourage chaque jour.',
     wordsLabel: 'Paroles de leaders',
     wordsTitle: 'Chaque leçon se termine par un proverbe et les mots d’un grand leader.',
     quotes: [
@@ -119,6 +127,10 @@ export const LANDING = {
     kicker: 'Todos pueden liderar',
     free: '100 % gratis',
     subV4: 'El liderazgo es asunto de todos. Cinco minutos al día: escuche, viva situaciones reales de liderazgo y ponga en práctica lo que aprende.',
+    castLabel: 'Tus guías',
+    castTitle: 'Cinco personas recorren los 21 días contigo.',
+    cast: [['Amara', 'Estudiante, 19 años'], ['Kwame', 'Líder de equipo, 34 años'], ['Nadia', 'Emprendedora, 28 años'], ['Mama Esther', 'Organizadora comunitaria, 58 años'], ['Baba Tunde', 'Sabio y mentor, 63 años']],
+    zuriNote: 'Y Zuri, el pájaro tejedor, te anima cada día.',
     wordsLabel: 'Palabras de líderes',
     wordsTitle: 'Cada lección termina con un proverbio y las palabras de un gran líder.',
     quotes: [
