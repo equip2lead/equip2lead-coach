@@ -6,15 +6,23 @@ import { useEffect, useState } from 'react';
 import { ta } from '@/lib/lead/i18n-app';
 import { loadState } from '@/lib/lead/progress';
 import type { Lang } from '@/lib/lead/i18n';
+import { tv } from '@/lib/lead/videos';
 
 const ORANGE = '#F76707';
 
-function Icon({ name, on }: { name: 'home' | 'circle' | 'me'; on: boolean }) {
+function Icon({ name, on }: { name: 'home' | 'leaders' | 'circle' | 'me'; on: boolean }) {
   const c = on ? ORANGE : '#AFA69C';
   if (name === 'home')
     return (
       <svg width="28" height="28" viewBox="0 0 24 24" fill={on ? c : 'none'} stroke={c} strokeWidth="2.2" strokeLinejoin="round" aria-hidden>
         <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+      </svg>
+    );
+  if (name === 'leaders')
+    return (
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="2.2" strokeLinejoin="round" aria-hidden>
+        <rect x="2.5" y="5" width="19" height="14" rx="3.5" fill={on ? c : 'none'} />
+        <path d="M10 9.2v5.6l4.8-2.8z" fill={on ? '#fff' : c} stroke={on ? '#fff' : c} strokeWidth="1.4" />
       </svg>
     );
   if (name === 'circle')
@@ -44,6 +52,7 @@ export default function TabBar() {
   const s = ta(lang);
   const tabs = [
     { href: '/lead', label: s.tabHome, icon: 'home' as const, on: path === '/lead' },
+    { href: '/lead/leaders', label: tv(lang).tab, icon: 'leaders' as const, on: path.startsWith('/lead/leaders') },
     { href: '/lead/circle', label: s.tabCircle, icon: 'circle' as const, on: path.startsWith('/lead/circle') },
     { href: '/lead/me', label: s.tabMe, icon: 'me' as const, on: path.startsWith('/lead/me') || path.startsWith('/lead/signin') },
   ];
