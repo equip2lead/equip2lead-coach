@@ -19,7 +19,7 @@ export const viewport: Viewport = {
 // The coaching platform is dark; the free app is bright orange and white (V3 design: Nunito).
 export default function LeadLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-[#FFF8F1] text-[#2B211C]" style={{ fontFamily: 'Nunito, system-ui, sans-serif' }}>
+    <div className="min-h-screen bg-white text-[#2B211C]" style={{ fontFamily: 'Nunito, system-ui, sans-serif' }}>
       {/* eslint-disable-next-line @next/next/no-page-custom-font */}
       <link
         rel="stylesheet"
