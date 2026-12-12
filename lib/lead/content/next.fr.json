@@ -1,0 +1,698 @@
+{
+ "1.0": {
+  "A": [
+   {
+    "when": "Deux semaines plus tard",
+    "what": "La fuite s'aggrave. Un enfant glisse dans la boue en allant à l'école."
+   },
+   {
+    "when": "Un mois plus tard",
+    "what": "Les autorités arrivent enfin, mais la route est déjà abîmée."
+   }
+  ],
+  "B": [
+   {
+    "when": "Le soir même",
+    "what": "Trois voisins participent. L'un connaît un plombier, un autre appelle la compagnie des eaux."
+   },
+   {
+    "when": "Deux jours plus tard",
+    "what": "Le tuyau est réparé. Maintenant, la rue vous demande quoi réparer ensuite."
+   }
+  ],
+  "C": [
+   {
+    "when": "Une semaine plus tard",
+    "what": "La fuite s'arrête, mais seulement tant que vous la colmatez."
+   },
+   {
+    "when": "Un mois plus tard",
+    "what": "Vous êtes épuisé, et personne d'autre ne sait comment aider."
+   }
+  ]
+ },
+ "2.0": {
+  "A": [
+   {
+    "when": "Aussitôt",
+    "what": "La salle se tait. Votre nièce ne parle plus du reste de la réunion."
+   },
+   {
+    "when": "Quelques mois plus tard",
+    "what": "Elle apporte ses idées à une autre entreprise familiale."
+   }
+  ],
+  "B": [
+   {
+    "when": "Aussitôt",
+    "what": "Elle sourit, et la famille voit deux leaders, pas un seul."
+   },
+   {
+    "when": "Trois mois plus tard",
+    "what": "Sa partie de l'entreprise grandit, et elle vient vous demander conseil."
+   }
+  ],
+  "C": [
+   {
+    "when": "Cette nuit-là",
+    "what": "Vous restez éveillé à repasser la réunion dans votre tête."
+   },
+   {
+    "when": "À la réunion suivante",
+    "what": "C'est elle qui mène la discussion. Vous vous sentez encore plus à l'écart."
+   }
+  ]
+ },
+ "3.0": {
+  "A": [
+   {
+    "when": "Samedi prochain",
+    "what": "Le formulaire est toujours là, avec une pénalité de retard."
+   },
+   {
+    "when": "Un mois plus tard",
+    "what": "Le délai est passé. Vous recommencez toute la démarche."
+   }
+  ],
+  "B": [
+   {
+    "when": "20 minutes plus tard",
+    "what": "La moitié du formulaire est faite. C'était plus facile que prévu."
+   },
+   {
+    "when": "Mardi",
+    "what": "Vous le déposez avec trois jours d'avance, et vous vous sentez léger toute la semaine."
+   }
+  ],
+  "C": [
+   {
+    "when": "L'après-midi",
+    "what": "Vous vous sentez mieux pendant une heure."
+   },
+   {
+    "when": "Des semaines plus tard",
+    "what": "Le formulaire, et le regret, sont toujours sur votre table."
+   }
+  ]
+ },
+ "3.1": {
+  "A": [
+   {
+    "when": "Aussitôt",
+    "what": "La réunion se tend. Deux personnes baissent les yeux."
+   },
+   {
+    "when": "La semaine suivante",
+    "what": "Plus personne ne vous contredit, et plus personne ne vous dit ce qui ne va pas."
+   }
+  ],
+  "B": [
+   {
+    "when": "Après la réunion",
+    "what": "Autour d'un thé, vous découvrez qu'il avait vu un risque qui vous avait échappé."
+   },
+   {
+    "when": "Un mois plus tard",
+    "what": "Votre équipe parle tôt, et vos décisions s'améliorent."
+   }
+  ],
+  "C": [
+   {
+    "when": "Aussitôt",
+    "what": "L'équipe vous voit détourner le regard."
+   },
+   {
+    "when": "La semaine suivante",
+    "what": "La même personne revient à la charge, plus fort, devant votre responsable."
+   }
+  ]
+ },
+ "4.0": {
+  "A": [
+   {
+    "when": "Cette semaine-là",
+    "what": "Vous rangez les livres dans le placard."
+   },
+   {
+    "when": "Un an plus tard",
+    "what": "Les enfants de votre rue n'ont toujours nulle part où lire."
+   }
+  ],
+  "B": [
+   {
+    "when": "Deux semaines plus tard",
+    "what": "Un voisin offre une étagère ; votre ami prend de vos nouvelles chaque vendredi."
+   },
+   {
+    "when": "Six mois plus tard",
+    "what": "Douze enfants lisent dans votre coin chaque samedi."
+   }
+  ],
+  "C": [
+   {
+    "when": "Le soir même",
+    "what": "Vous gagnez la dispute et perdez la soirée."
+   },
+   {
+    "when": "Un mois plus tard",
+    "what": "Votre projet n'est toujours que des mots."
+   }
+  ]
+ },
+ "5.0": {
+  "A": [
+   {
+    "when": "Aussitôt",
+    "what": "Le cadeau est dans votre poche. Personne n'a rien vu."
+   },
+   {
+    "when": "Trois mois plus tard",
+    "what": "Un autre membre demande la même faveur. Le groupe commence à chuchoter."
+   }
+  ],
+  "B": [
+   {
+    "when": "Aussitôt",
+    "what": "Le membre est surpris, puis respectueux."
+   },
+   {
+    "when": "À l'élection suivante",
+    "what": "Le groupe vous demande de rester trésorier. Votre parole est leur garantie."
+   }
+  ],
+  "C": [
+   {
+    "when": "Au versement suivant",
+    "what": "Un membre qui attendait depuis plus longtemps remarque le changement."
+   },
+   {
+    "when": "Un mois plus tard",
+    "what": "La confiance dans tout le groupe commence à se fissurer."
+   }
+  ]
+ },
+ "6.0": {
+  "A": [
+   {
+    "when": "La semaine suivante",
+    "what": "La pluie s'arrête, mais vos clients fidèles ont trouvé un autre étal."
+   },
+   {
+    "when": "Un mois plus tard",
+    "what": "Vous repartez de zéro."
+   }
+  ],
+  "B": [
+   {
+    "when": "Deux semaines plus tard",
+    "what": "Votre étal est le plus beau de la rangée."
+   },
+   {
+    "when": "Quand le soleil revient",
+    "what": "Les clients reviennent, et de nouveaux suivent la nouvelle enseigne."
+   }
+  ],
+  "C": [
+   {
+    "when": "La semaine suivante",
+    "what": "Un client fidèle trouve que le goût a changé."
+   },
+   {
+    "when": "Un mois plus tard",
+    "what": "Vous économisez un peu et perdez vos meilleurs clients."
+   }
+  ]
+ },
+ "7.0": {
+  "A": [
+   {
+    "when": "Une semaine plus tard",
+    "what": "Les amis n'appellent plus. Le silence pèse plus que la perte."
+   },
+   {
+    "when": "Des mois plus tard",
+    "what": "Les leçons restent enterrées avec la honte."
+   }
+  ],
+  "B": [
+   {
+    "when": "Trois semaines plus tard",
+    "what": "Votre mentor vous aide à voir ce qui a échoué, et ce qui a marché."
+   },
+   {
+    "when": "Un an plus tard",
+    "what": "Votre deuxième affaire est plus petite, plus intelligente, et rentable."
+   }
+  ],
+  "C": [
+   {
+    "when": "Aussitôt",
+    "what": "Les gens hochent la tête, mais prennent aussi leurs distances."
+   },
+   {
+    "when": "Des mois plus tard",
+    "what": "Plus aucun associé ne veut travailler avec vous."
+   }
+  ]
+ },
+ "8.0": {
+  "A": [
+   {
+    "when": "Le premier jour",
+    "what": "L'équipe dit oui, et rien de plus."
+   },
+   {
+    "when": "Un mois plus tard",
+    "what": "Ils font le minimum, et le meilleur demande une mutation."
+   }
+  ],
+  "B": [
+   {
+    "when": "La deuxième semaine",
+    "what": "Vous connaissez chaque prénom et chaque souci."
+   },
+   {
+    "when": "La troisième semaine",
+    "what": "Vous changez le planning avec leurs idées. Personne ne résiste."
+   }
+  ],
+  "C": [
+   {
+    "when": "Un mois plus tard",
+    "what": "Tout tourne, mais personne ne sait où va l'équipe."
+   },
+   {
+    "when": "Trois mois plus tard",
+    "what": "Votre responsable demande ce que vous avez changé. Rien."
+   }
+  ]
+ },
+ "9.0": {
+  "A": [
+   {
+    "when": "Vendredi",
+    "what": "L'équipe demande des nouvelles du jour de repos. Vous n'avez pas de réponse."
+   },
+   {
+    "when": "Un mois plus tard",
+    "what": "Ils ne croient plus à vos promesses."
+   }
+  ],
+  "B": [
+   {
+    "when": "Aussitôt",
+    "what": "L'équipe est en colère, contre le responsable et contre vous."
+   },
+   {
+    "when": "Projet suivant",
+    "what": "Ils ne travaillent dur que lorsque le responsable regarde."
+   }
+  ],
+  "C": [
+   {
+    "when": "Aussitôt",
+    "what": "L'équipe est déçue, mais vous remercie pour la vérité."
+   },
+   {
+    "when": "Deux semaines plus tard",
+    "what": "Vous tenez la demi-journée promise. Votre parole vaut plus qu'avant."
+   }
+  ]
+ },
+ "10.0": {
+  "A": [
+   {
+    "when": "Aussitôt",
+    "what": "Il marmonne quelque chose et rougit."
+   },
+   {
+    "when": "La semaine suivante",
+    "what": "Il ne vient plus aux réunions."
+   }
+  ],
+  "B": [
+   {
+    "when": "L'après-midi",
+    "what": "Il vous confie que son père a perdu son emploi ; il travaille maintenant le soir."
+   },
+   {
+    "when": "La semaine suivante",
+    "what": "Vous déplacez la réunion. Il revient, et trois autres avec lui."
+   }
+  ],
+  "C": [
+   {
+    "when": "Un mois plus tard",
+    "what": "Il démissionne. Vous apprenez pourquoi par quelqu'un d'autre."
+   }
+  ]
+ },
+ "11.0": {
+  "A": [
+   {
+    "when": "Aussitôt",
+    "what": "Chacun termine sa tâche, lentement, puis s'en va."
+   },
+   {
+    "when": "Événement suivant",
+    "what": "Moins de bénévoles s'inscrivent."
+   }
+  ],
+  "B": [
+   {
+    "when": "Dix minutes plus tard",
+    "what": "La moitié des jeunes ont un balai en main."
+   },
+   {
+    "when": "Événement suivant",
+    "what": "Les bénévoles demandent quoi faire avant même que vous le demandiez."
+   }
+  ],
+  "C": [
+   {
+    "when": "Le lendemain matin",
+    "what": "Les agents d'entretien sont fâchés, et le propriétaire de la salle vous appelle."
+   },
+   {
+    "when": "Réservation suivante",
+    "what": "La salle n'est plus disponible pour votre groupe."
+   }
+  ]
+ },
+ "12.0": {
+  "A": [
+   {
+    "when": "Ce mois-ci",
+    "what": "Vous finissez tout, à minuit."
+   },
+   {
+    "when": "Trois mois plus tard",
+    "what": "Vous vous épuisez, et le groupe s'arrête."
+   }
+  ],
+  "B": [
+   {
+    "when": "Une semaine plus tard",
+    "what": "Il est perdu, et le plan de l'événement est à moitié fait."
+   },
+   {
+    "when": "Après l'événement",
+    "what": "Aucun de vous deux ne veut plus essayer de déléguer."
+   }
+  ],
+  "C": [
+   {
+    "when": "Deux semaines plus tard",
+    "what": "Il mène la tâche sous vos yeux ; vous corrigez un petit détail."
+   },
+   {
+    "when": "Deux mois plus tard",
+    "what": "Il la mène seul, et vous avez enfin une soirée libre."
+   }
+  ]
+ },
+ "13.0": {
+  "A": [
+   {
+    "when": "Deux semaines plus tard",
+    "what": "Les autres prennent parti. Le travail ralentit."
+   },
+   {
+    "when": "Un mois plus tard",
+    "what": "Votre meilleur membre demande à partir."
+   }
+  ],
+  "B": [
+   {
+    "when": "Aussitôt",
+    "what": "Les deux sont humiliés, et la salle se glace."
+   },
+   {
+    "when": "La semaine suivante",
+    "what": "Ils vous évitent, vous aussi."
+   }
+  ],
+  "C": [
+   {
+    "when": "Le soir même",
+    "what": "Chacun se sent écouté. Ils s'accordent sur une prochaine étape."
+   },
+   {
+    "when": "Un mois plus tard",
+    "what": "Ils présentent le plan ensemble."
+   }
+  ]
+ },
+ "14.0": {
+  "A": [
+   {
+    "when": "Aussitôt",
+    "what": "Votre responsable sourit. Votre équipe, non."
+   },
+   {
+    "when": "Projet suivant",
+    "what": "L'équipe donne exactement ce qu'on lui demande, rien de plus."
+   }
+  ],
+  "B": [
+   {
+    "when": "Aussitôt",
+    "what": "Trois visages s'illuminent quand vous dites leurs noms."
+   },
+   {
+    "when": "Projet suivant",
+    "what": "L'équipe travaille plus que jamais, pour vous et avec vous."
+   }
+  ],
+  "C": [
+   {
+    "when": "Aussitôt",
+    "what": "Le moment passe."
+   },
+   {
+    "when": "Le soir même",
+    "what": "Un membre se demande si vous avez seulement remarqué son travail."
+   }
+  ]
+ },
+ "15.0": {
+  "A": [
+   {
+    "when": "Cette année",
+    "what": "L'événement réussit, et vous êtes épuisé."
+   },
+   {
+    "when": "L'année suivante",
+    "what": "Vous tombez malade la semaine d'avant. L'événement est annulé."
+   }
+  ],
+  "B": [
+   {
+    "when": "Cette année",
+    "what": "L'événement réussit, avec trois nouveaux leaders à vos côtés."
+   },
+   {
+    "when": "L'année suivante",
+    "what": "Ils l'organisent ; vous êtes dans le public, et vous souriez."
+   }
+  ],
+  "C": [
+   {
+    "when": "Cette année",
+    "what": "Personne ne se propose."
+   },
+   {
+    "when": "L'année suivante",
+    "what": "L'événement est oublié."
+   }
+  ]
+ },
+ "16.0": {
+  "A": [
+   {
+    "when": "Trois mois plus tard",
+    "what": "Il manque deux réunions importantes, puis vous accuse."
+   },
+   {
+    "when": "Six mois plus tard",
+    "what": "Vous avez investi votre année, et il est parti."
+   }
+  ],
+  "B": [
+   {
+    "when": "Trois mois plus tard",
+    "what": "Le fidèle mène un petit groupe. Le talentueux le remarque, et commence à arriver à l'heure."
+   },
+   {
+    "when": "Un an plus tard",
+    "what": "Les deux grandissent : vous avez deux leaders au lieu d'un."
+   }
+  ],
+  "C": [
+   {
+    "when": "Un an plus tard",
+    "what": "Personne n'a grandi, vous non plus."
+   }
+  ]
+ },
+ "17.0": {
+  "A": [
+   {
+    "when": "Aussitôt",
+    "what": "Le projet repart."
+   },
+   {
+    "when": "Demain",
+    "what": "Il revient frapper à votre porte avec le problème suivant."
+   }
+  ],
+  "B": [
+   {
+    "when": "Aussitôt",
+    "what": "À la troisième question, il voit lui-même la réponse."
+   },
+   {
+    "when": "Un mois plus tard",
+    "what": "Il résout les problèmes avant même que vous en entendiez parler."
+   }
+  ],
+  "C": [
+   {
+    "when": "Cette semaine",
+    "what": "Vous finissez le projet, tard le soir."
+   },
+   {
+    "when": "Projet suivant",
+    "what": "Il vous le rapporte directement."
+   }
+  ]
+ },
+ "18.0": {
+  "A": [
+   {
+    "when": "Ce soir",
+    "what": "Vous corrigez jusqu'à 22 h."
+   },
+   {
+    "when": "Rapport suivant",
+    "what": "Les mêmes erreurs, encore."
+   }
+  ],
+  "B": [
+   {
+    "when": "Aussitôt",
+    "what": "Le groupe se tait. Il se sent humilié devant tout le monde."
+   },
+   {
+    "when": "La semaine suivante",
+    "what": "Il vous évite, et deux autres ont peur de rendre leur travail."
+   }
+  ],
+  "C": [
+   {
+    "when": "Le lendemain matin",
+    "what": "Il vous remercie : il ne connaissait pas le bon format."
+   },
+   {
+    "when": "Rapport suivant",
+    "what": "Propre, à l'heure, et meilleur que les vôtres d'autrefois."
+   }
+  ]
+ },
+ "19.0": {
+  "A": [
+   {
+    "when": "Aussitôt",
+    "what": "Il vous remercie poliment."
+   },
+   {
+    "when": "Des années plus tard",
+    "what": "Il dit à quelqu'un : « Personne n'avait de temps pour moi. »"
+   }
+  ],
+  "B": [
+   {
+    "when": "Six mois plus tard",
+    "what": "Il mène le premier projet du groupe de jeunes."
+   },
+   {
+    "when": "Un an plus tard",
+    "what": "Il commence à accompagner quelqu'un de plus jeune."
+   }
+  ],
+  "C": [
+   {
+    "when": "Un mois plus tard",
+    "what": "Il ne demande plus rien."
+   },
+   {
+    "when": "Des années plus tard",
+    "what": "Il se souvient de la promesse, et de pas grand-chose d'autre."
+   }
+  ]
+ },
+ "20.0": {
+  "A": [
+   {
+    "when": "Aussitôt",
+    "what": "La décision est annulée. Son visage se ferme."
+   },
+   {
+    "when": "Un mois plus tard",
+    "what": "Il vous apporte chaque petite décision."
+   }
+  ],
+  "B": [
+   {
+    "when": "La semaine suivante",
+    "what": "Il a plus appris de son choix que de n'importe quelle leçon."
+   },
+   {
+    "when": "Trois mois plus tard",
+    "what": "Il prend des décisions dont vous êtes fier."
+   }
+  ],
+  "C": [
+   {
+    "when": "La semaine suivante",
+    "what": "Il découvre le changement."
+   },
+   {
+    "when": "Un mois plus tard",
+    "what": "Il ne décide plus rien."
+   }
+  ]
+ },
+ "21.0": {
+  "A": [
+   {
+    "when": "Votre dernière semaine",
+    "what": "Le groupe est sous le choc."
+   },
+   {
+    "when": "Trois mois plus tard",
+    "what": "Le groupe ne se réunit plus."
+   }
+  ],
+  "B": [
+   {
+    "when": "Six mois plus tard",
+    "what": "Vous partez, et le groupe se réunit dès la semaine suivante."
+   },
+   {
+    "when": "Un an plus tard",
+    "what": "Votre successeur a formé quelqu'un à son tour. Le baobab a des graines."
+   }
+  ],
+  "C": [
+   {
+    "when": "Aussitôt",
+    "what": "Le groupe s'arrête avec vous."
+   },
+   {
+    "when": "Des années plus tard",
+    "what": "Les gens disent : « C'était bien tant que ça a duré. »"
+   }
+  ]
+ }
+}

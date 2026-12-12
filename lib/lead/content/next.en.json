@@ -1,0 +1,698 @@
+{
+ "1.0": {
+  "A": [
+   {
+    "when": "Two weeks later",
+    "what": "The leak is worse. A child slips in the mud on the way to school."
+   },
+   {
+    "when": "A month later",
+    "what": "The authorities finally come, but the road is already damaged."
+   }
+  ],
+  "B": [
+   {
+    "when": "That evening",
+    "what": "Three neighbours chip in. One knows a plumber; another calls the water office."
+   },
+   {
+    "when": "Two days later",
+    "what": "The pipe is fixed. Now the street asks you what to fix next."
+   }
+  ],
+  "C": [
+   {
+    "when": "A week later",
+    "what": "The leak stops, but only while you keep patching it."
+   },
+   {
+    "when": "A month later",
+    "what": "You are tired, and no one else even knows how to help."
+   }
+  ]
+ },
+ "2.0": {
+  "A": [
+   {
+    "when": "Right away",
+    "what": "The room goes quiet. Your niece stops talking for the rest of the meeting."
+   },
+   {
+    "when": "Months later",
+    "what": "She takes her ideas to another family business."
+   }
+  ],
+  "B": [
+   {
+    "when": "Right away",
+    "what": "She smiles, and the family sees two leaders, not one."
+   },
+   {
+    "when": "Three months later",
+    "what": "Her part of the business is growing, and she asks you for advice."
+   }
+  ],
+  "C": [
+   {
+    "when": "That night",
+    "what": "You lie awake, replaying the meeting."
+   },
+   {
+    "when": "Next meeting",
+    "what": "She leads the discussion. You feel even further outside."
+   }
+  ]
+ },
+ "3.0": {
+  "A": [
+   {
+    "when": "Next Saturday",
+    "what": "The form is still there, now with a late penalty."
+   },
+   {
+    "when": "A month later",
+    "what": "The deadline passes. You start the whole process again."
+   }
+  ],
+  "B": [
+   {
+    "when": "20 minutes later",
+    "what": "Half the form is done. It was easier than you feared."
+   },
+   {
+    "when": "Tuesday",
+    "what": "You hand it in, three days early, and feel lighter all week."
+   }
+  ],
+  "C": [
+   {
+    "when": "That afternoon",
+    "what": "You feel better for an hour."
+   },
+   {
+    "when": "Weeks later",
+    "what": "The form, and the regret, are still on your table."
+   }
+  ]
+ },
+ "3.1": {
+  "A": [
+   {
+    "when": "Right away",
+    "what": "The meeting turns tense. Two people look at the floor."
+   },
+   {
+    "when": "Next week",
+    "what": "Nobody challenges you again, and nobody tells you what is going wrong."
+   }
+  ],
+  "B": [
+   {
+    "when": "After the meeting",
+    "what": "Over tea, you learn they saw a risk you had missed."
+   },
+   {
+    "when": "A month later",
+    "what": "Your team speaks up early, and your decisions get better."
+   }
+  ],
+  "C": [
+   {
+    "when": "Right away",
+    "what": "The team sees you look away."
+   },
+   {
+    "when": "Next week",
+    "what": "The same person raises it again, louder, in front of your manager."
+   }
+  ]
+ },
+ "4.0": {
+  "A": [
+   {
+    "when": "That week",
+    "what": "You put the books back in the cupboard."
+   },
+   {
+    "when": "A year later",
+    "what": "The children on your street still have nowhere to read."
+   }
+  ],
+  "B": [
+   {
+    "when": "Two weeks later",
+    "what": "A neighbour offers a shelf; your friend checks on you every Friday."
+   },
+   {
+    "when": "Six months later",
+    "what": "Twelve children read in your corner every Saturday."
+   }
+  ],
+  "C": [
+   {
+    "when": "That evening",
+    "what": "You win the argument and lose the evening."
+   },
+   {
+    "when": "A month later",
+    "what": "Your plan is still only words."
+   }
+  ]
+ },
+ "5.0": {
+  "A": [
+   {
+    "when": "Right away",
+    "what": "The gift is in your pocket. No one saw."
+   },
+   {
+    "when": "Three months later",
+    "what": "Another member asks for the same favour. The group starts to whisper."
+   }
+  ],
+  "B": [
+   {
+    "when": "Right away",
+    "what": "The member is surprised, then respectful."
+   },
+   {
+    "when": "At the next election",
+    "what": "The group asks you to stay treasurer. Your word is their guarantee."
+   }
+  ],
+  "C": [
+   {
+    "when": "Next payout",
+    "what": "A member who waited longer notices the change."
+   },
+   {
+    "when": "A month later",
+    "what": "Trust in the whole group starts to crack."
+   }
+  ]
+ },
+ "6.0": {
+  "A": [
+   {
+    "when": "Next week",
+    "what": "The rain stops, but your regular customers have found another stall."
+   },
+   {
+    "when": "A month later",
+    "what": "You are starting again from zero."
+   }
+  ],
+  "B": [
+   {
+    "when": "Two weeks later",
+    "what": "Your stall looks the brightest in the row."
+   },
+   {
+    "when": "When the sun returns",
+    "what": "Customers come back, and new ones follow the new sign."
+   }
+  ],
+  "C": [
+   {
+    "when": "Next week",
+    "what": "A regular customer says the food tastes different."
+   },
+   {
+    "when": "A month later",
+    "what": "You save a little money and lose your best customers."
+   }
+  ]
+ },
+ "7.0": {
+  "A": [
+   {
+    "when": "A week later",
+    "what": "Friends stop calling. The silence feels heavier than the loss."
+   },
+   {
+    "when": "Months later",
+    "what": "The lessons are still buried with the shame."
+   }
+  ],
+  "B": [
+   {
+    "when": "Three weeks later",
+    "what": "Your mentor helps you see what went wrong, and what went right."
+   },
+   {
+    "when": "A year later",
+    "what": "Your second business is smaller, smarter, and making a profit."
+   }
+  ],
+  "C": [
+   {
+    "when": "Right away",
+    "what": "People nod, but they also step back."
+   },
+   {
+    "when": "Months later",
+    "what": "No partner wants to work with you again."
+   }
+  ]
+ },
+ "8.0": {
+  "A": [
+   {
+    "when": "Day one",
+    "what": "The team says yes, and nothing more."
+   },
+   {
+    "when": "A month later",
+    "what": "They do the minimum, and the best person asks for a transfer."
+   }
+  ],
+  "B": [
+   {
+    "when": "Week two",
+    "what": "You know every name and every worry."
+   },
+   {
+    "when": "Week three",
+    "what": "You change the schedule using their ideas. Nobody resists."
+   }
+  ],
+  "C": [
+   {
+    "when": "A month later",
+    "what": "Things run, but nobody knows where the team is going."
+   },
+   {
+    "when": "Three months later",
+    "what": "Your manager asks what you have changed. Nothing."
+   }
+  ]
+ },
+ "9.0": {
+  "A": [
+   {
+    "when": "Friday",
+    "what": "The team asks about the day off. You have no answer."
+   },
+   {
+    "when": "A month later",
+    "what": "They stop believing your promises."
+   }
+  ],
+  "B": [
+   {
+    "when": "Right away",
+    "what": "The team is angry, at the manager and at you."
+   },
+   {
+    "when": "Next project",
+    "what": "They work hard only when the manager is watching."
+   }
+  ],
+  "C": [
+   {
+    "when": "Right away",
+    "what": "The team is disappointed, but they thank you for the truth."
+   },
+   {
+    "when": "Two weeks later",
+    "what": "You deliver the half-day you promised. Your word is worth more now."
+   }
+  ]
+ },
+ "10.0": {
+  "A": [
+   {
+    "when": "Right away",
+    "what": "They mumble something and go red."
+   },
+   {
+    "when": "Next week",
+    "what": "They stop coming to meetings."
+   }
+  ],
+  "B": [
+   {
+    "when": "That afternoon",
+    "what": "They tell you their father lost his job; they now work evenings."
+   },
+   {
+    "when": "Next week",
+    "what": "You move the meeting. They are back, and so are three others."
+   }
+  ],
+  "C": [
+   {
+    "when": "A month later",
+    "what": "They resign. You find out why from someone else."
+   }
+  ]
+ },
+ "11.0": {
+  "A": [
+   {
+    "when": "Right away",
+    "what": "People finish the tasks, slowly, and leave."
+   },
+   {
+    "when": "Next event",
+    "what": "Fewer volunteers sign up."
+   }
+  ],
+  "B": [
+   {
+    "when": "Ten minutes later",
+    "what": "Half the young people have brooms in their hands."
+   },
+   {
+    "when": "Next event",
+    "what": "Volunteers ask what they can do before you ask them."
+   }
+  ],
+  "C": [
+   {
+    "when": "Next morning",
+    "what": "The cleaners are angry, and the hall owner calls you."
+   },
+   {
+    "when": "Next booking",
+    "what": "The hall is no longer available to your group."
+   }
+  ]
+ },
+ "12.0": {
+  "A": [
+   {
+    "when": "This month",
+    "what": "You finish everything, at midnight."
+   },
+   {
+    "when": "Three months later",
+    "what": "You burn out, and the group stops."
+   }
+  ],
+  "B": [
+   {
+    "when": "A week later",
+    "what": "They are lost, and the event plan is half done."
+   },
+   {
+    "when": "After the event",
+    "what": "Neither of you wants to try delegating again."
+   }
+  ],
+  "C": [
+   {
+    "when": "Two weeks later",
+    "what": "They run the task while you watch; you correct one small thing."
+   },
+   {
+    "when": "Two months later",
+    "what": "They lead it alone, and you finally have a free evening."
+   }
+  ]
+ },
+ "13.0": {
+  "A": [
+   {
+    "when": "Two weeks later",
+    "what": "Others are taking sides. Work slows down."
+   },
+   {
+    "when": "A month later",
+    "what": "Your best team member asks to leave."
+   }
+  ],
+  "B": [
+   {
+    "when": "Right away",
+    "what": "Both are humiliated, and the room goes cold."
+   },
+   {
+    "when": "Next week",
+    "what": "They now avoid you too."
+   }
+  ],
+  "C": [
+   {
+    "when": "That evening",
+    "what": "Each one feels heard. They agree on one next step."
+   },
+   {
+    "when": "A month later",
+    "what": "They present the plan together."
+   }
+  ]
+ },
+ "14.0": {
+  "A": [
+   {
+    "when": "Right away",
+    "what": "Your manager smiles. Your team does not."
+   },
+   {
+    "when": "Next project",
+    "what": "The team gives exactly what is asked, nothing more."
+   }
+  ],
+  "B": [
+   {
+    "when": "Right away",
+    "what": "Three faces light up when you say their names."
+   },
+   {
+    "when": "Next project",
+    "what": "The team works harder than ever, for you and with you."
+   }
+  ],
+  "C": [
+   {
+    "when": "Right away",
+    "what": "The moment passes."
+   },
+   {
+    "when": "That evening",
+    "what": "A team member wonders if you noticed their work at all."
+   }
+  ]
+ },
+ "15.0": {
+  "A": [
+   {
+    "when": "This year",
+    "what": "The event is a success, and you are exhausted."
+   },
+   {
+    "when": "Next year",
+    "what": "You are ill the week before. The event is cancelled."
+   }
+  ],
+  "B": [
+   {
+    "when": "This year",
+    "what": "The event is a success, with three new leaders beside you."
+   },
+   {
+    "when": "Next year",
+    "what": "They run it; you sit in the audience and smile."
+   }
+  ],
+  "C": [
+   {
+    "when": "This year",
+    "what": "Nobody steps forward."
+   },
+   {
+    "when": "Next year",
+    "what": "The event is forgotten."
+   }
+  ]
+ },
+ "16.0": {
+  "A": [
+   {
+    "when": "Three months later",
+    "what": "They miss two key meetings, then blame you."
+   },
+   {
+    "when": "Six months later",
+    "what": "You have spent your year, and they have left."
+   }
+  ],
+  "B": [
+   {
+    "when": "Three months later",
+    "what": "The faithful one leads a small group. The talented one notices, and starts arriving on time."
+   },
+   {
+    "when": "A year later",
+    "what": "Both are growing, and you have two leaders, not one."
+   }
+  ],
+  "C": [
+   {
+    "when": "A year later",
+    "what": "Nobody has grown, including you."
+   }
+  ]
+ },
+ "17.0": {
+  "A": [
+   {
+    "when": "Right away",
+    "what": "The project moves again."
+   },
+   {
+    "when": "Tomorrow",
+    "what": "They are back at your door with the next problem."
+   }
+  ],
+  "B": [
+   {
+    "when": "Right away",
+    "what": "By the third question, they see the answer themselves."
+   },
+   {
+    "when": "A month later",
+    "what": "They solve problems before you hear about them."
+   }
+  ],
+  "C": [
+   {
+    "when": "This week",
+    "what": "You finish the project, late at night."
+   },
+   {
+    "when": "Next project",
+    "what": "They bring it straight back to you."
+   }
+  ]
+ },
+ "18.0": {
+  "A": [
+   {
+    "when": "Tonight",
+    "what": "You fix it until 10 pm."
+   },
+   {
+    "when": "Next report",
+    "what": "The same mistakes, again."
+   }
+  ],
+  "B": [
+   {
+    "when": "Right away",
+    "what": "The group goes silent. They feel humiliated in front of everyone."
+   },
+   {
+    "when": "Next week",
+    "what": "They avoid you, and two others become afraid to submit work."
+   }
+  ],
+  "C": [
+   {
+    "when": "Next morning",
+    "what": "They thank you; they did not know the right format."
+   },
+   {
+    "when": "Next report",
+    "what": "Clean, on time, and better than yours used to be."
+   }
+  ]
+ },
+ "19.0": {
+  "A": [
+   {
+    "when": "Right away",
+    "what": "They thank you politely."
+   },
+   {
+    "when": "Years later",
+    "what": "They tell someone else: 'Nobody had time for me.'"
+   }
+  ],
+  "B": [
+   {
+    "when": "Six months later",
+    "what": "They lead the youth group's first project."
+   },
+   {
+    "when": "A year later",
+    "what": "They start mentoring someone younger."
+   }
+  ],
+  "C": [
+   {
+    "when": "A month later",
+    "what": "They stop asking."
+   },
+   {
+    "when": "Years later",
+    "what": "They remember the promise, and not much else about you."
+   }
+  ]
+ },
+ "20.0": {
+  "A": [
+   {
+    "when": "Right away",
+    "what": "The decision is reversed. Their face falls."
+   },
+   {
+    "when": "A month later",
+    "what": "They bring every small decision to you."
+   }
+  ],
+  "B": [
+   {
+    "when": "Next week",
+    "what": "They learned more from their choice than from any lesson."
+   },
+   {
+    "when": "Three months later",
+    "what": "They make decisions you are proud of."
+   }
+  ],
+  "C": [
+   {
+    "when": "Next week",
+    "what": "They discover the change."
+   },
+   {
+    "when": "A month later",
+    "what": "They stop deciding anything."
+   }
+  ]
+ },
+ "21.0": {
+  "A": [
+   {
+    "when": "Your last week",
+    "what": "The group is in shock."
+   },
+   {
+    "when": "Three months later",
+    "what": "The group has stopped meeting."
+   }
+  ],
+  "B": [
+   {
+    "when": "Six months later",
+    "what": "You leave, and the group meets the very next week."
+   },
+   {
+    "when": "A year later",
+    "what": "Your successor has trained someone too. The baobab has seeds."
+   }
+  ],
+  "C": [
+   {
+    "when": "Right away",
+    "what": "The group ends with you."
+   },
+   {
+    "when": "Years later",
+    "what": "People say: 'It was good while it lasted.'"
+   }
+  ]
+ }
+}

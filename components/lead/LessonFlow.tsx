@@ -7,6 +7,7 @@ import type { Strings } from '@/lib/lead/i18n';
 import AudioPlayer from './AudioPlayer';
 import QuizItem from './QuizItem';
 import { art, LEADERS_WORDS } from '@/lib/lead/art';
+import { NEXT_LABEL, whatNext } from '@/lib/lead/next';
 import type { Lang } from '@/lib/lead/i18n';
 import { Button, Card, GOLD, PATH_COLORS, Rich } from './ui';
 
@@ -135,7 +136,7 @@ export default function LessonFlow({
         )}
 
         {step.kind === 'scenario' && (
-          <ScenarioStep key={step.i} lesson={lesson} i={step.i} s={s} color={color} onDone={(first) => next(first ? 10 : 0)} />
+          <ScenarioStep key={step.i} lesson={lesson} i={step.i} s={s} lang={lang} color={color} onDone={(first) => next(first ? 10 : 0)} />
         )}
 
         {step.kind === 'quiz' && (
@@ -244,12 +245,14 @@ function ScenarioStep({
   lesson,
   i,
   s,
+  lang,
   color,
   onDone,
 }: {
   lesson: Lesson;
   i: number;
   s: Strings;
+  lang: Lang;
   color: string;
   onDone: (firstTry: boolean) => void;
 }) {
@@ -295,6 +298,7 @@ function ScenarioStep({
           {last.feedback.replace(/\s*\+10 XP\s*$/, '')}
         </p>
       )}
+      {last && <NextTimeline key={last.key} beats={whatNext(lang, lesson.day, i, last.key)} good={!!last.correct} label={NEXT_LABEL[lang]} />}
       <div className="mt-auto pt-8">
         {solved ? (
           <Button color="#16A34A" onClick={() => onDone(picked.length === 1)}>
@@ -305,5 +309,29 @@ function ScenarioStep({
         )}
       </div>
     </>
+  );
+}
+
+function NextTimeline({ beats, good, label }: { beats: { when: string; what: string }[]; good: boolean; label: string }) {
+  if (!beats.length) return null;
+  const dot = good ? '#16A34A' : '#DC2626';
+  return (
+    <div className="mt-3 rounded-2xl border-2 border-[#F1E6DC] bg-white p-4" data-testid="next-timeline">
+      <div className="mb-3 text-xs font-extrabold uppercase tracking-wider text-[#8A7B70]">{label}</div>
+      <ol className="relative ml-2 border-l-2 border-dashed border-[#F1E6DC]">
+        {beats.map((b, n) => (
+          <li
+            key={n}
+            className="relative mb-3 pl-5 last:mb-0 motion-safe:animate-[e2lfade_.4s_ease-out_both]"
+            style={{ animationDelay: `${n * 0.35}s` }}
+          >
+            <span className="absolute -left-[7px] top-1.5 h-3 w-3 rounded-full" style={{ background: dot }} />
+            <div className="text-xs font-extrabold" style={{ color: dot }}>{b.when}</div>
+            <div className="font-semibold leading-snug">{b.what}</div>
+          </li>
+        ))}
+      </ol>
+      <style>{`@keyframes e2lfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}`}</style>
+    </div>
   );
 }
