@@ -88,58 +88,59 @@ export function Card({ children, className = '' }: { children: ReactNode; classN
 }
 
 /** The baobab mark used across the app. */
-// Baobab silhouette: swollen trunk, short stubby branches, wide flat crown.
-const BAOBAB_CROWN =
-  'M8 25c-3.2-.4-4.6-3.8-2.4-6 .3-3.3 3.8-5 6.6-3.6 1.6-3.4 6-4.4 8.8-2 2-3 6.6-3.5 9.2-1 2.6-2.5 7.2-2 9.2 1 2.8-2.4 7.2-1.4 8.8 2 2.8-1.4 6.3.3 6.6 3.6 2.2 2.2.8 5.6-2.4 6-1.6 2.6-5.2 3.2-7.4 1.4-2.2 1.8-5.6 1.6-7.4-.4-2 2-5.4 2-7.4 0-1.8 2-5.2 2.2-7.4.4-2.2 1.8-5.8 1.2-7.4-1.4z';
-const BAOBAB_TRUNK =
-  'M25 27.5c2 1.4 3.8 2.4 4.6 4.2l.6-4.6c.2-.9 1.4-1.1 1.8-.1.6 1.6 1 3.4 1.2 4.6.3-1.4.8-3 1.5-4.4.4-.9 1.6-.6 1.7.3l.4 4.3c.9-1.7 2.7-2.8 4.6-4.1.8-.5 1.6.4 1.1 1.2-1.5 2.4-3.1 4.6-3.6 7.4-.6 3.6.1 9.2 1.6 14.6.3 1.1-.5 2.1-1.6 2.1H27.6c-1.1 0-1.9-1-1.6-2.1 1.5-5.4 2.2-11 1.6-14.6-.5-2.8-2.1-5-3.6-7.4-.5-.8.3-1.7 1-1.3z';
+// "Rising Baobab" mark from the V3 design: baobab inside an open sunrise ring.
+const CROWN =
+  'M8 31 C10 25 17 23 23 25 C25 19 33 16 39 18 C43 12 56 12 60 18 C66 16 74 19 77 25 C83 23 90 25 92 31 C86 33 80 32 76 31 C70 33 64 31 60 30 C54 32 46 32 40 30 C34 32 28 33 23 31 C16 33 11 33 8 31 Z';
+const BRANCHES: [string, number][] = [
+  ['M44 42 C40 36 32 34 20 33', 4.6],
+  ['M46 41 C43 34 38 29 30 25', 4],
+  ['M50 40 C49 33 48 28 47 22', 4],
+  ['M54 41 C57 34 62 29 70 25', 4],
+  ['M56 42 C60 36 68 34 80 33', 4.6],
+];
+const TRUNK = 'M38 80 C35 70 35 60 38 52 C40 47 42 44 43 40 L57 40 C58 44 60 47 62 52 C65 60 65 70 62 80 Z';
 
-export function Baobab({ size = 40, color = '#F97316' }: { size?: number; color?: string }) {
+export function Baobab({
+  size = 40,
+  ring = '#F76707',
+  crown = '#2B8A3E',
+  trunk = '#5C3317',
+  label,
+}: {
+  size?: number;
+  ring?: string;
+  crown?: string;
+  trunk?: string;
+  label?: string;
+}) {
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden>
-      <circle cx="32" cy="32" r="31" fill={color} />
-      <path d={BAOBAB_CROWN} fill="#fff" transform="translate(0 2)" />
-      <path d={BAOBAB_TRUNK} fill="#fff" transform="translate(0 2)" />
+    <svg width={size} height={size} viewBox="0 0 100 100" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+      <circle cx="50" cy="50" r="46" fill="none" stroke={ring} strokeWidth="4.2" strokeLinecap="round" strokeDasharray="248 41" transform="rotate(70 50 50)" />
+      <g transform="translate(10,6) scale(0.8)">
+        <path d={CROWN} fill={crown} />
+        {BRANCHES.map(([d, w]) => (
+          <path key={d} d={d} stroke={trunk} strokeWidth={w} strokeLinecap="round" fill="none" />
+        ))}
+        <path d={TRUNK} fill={trunk} />
+      </g>
     </svg>
   );
 }
 
-/** Large painted-style baobab at sunrise, for the landing page. */
-export function BaobabScene({ className = '' }: { className?: string }) {
+/** The weaver bird guide from the V3 design. */
+export function WeaverBird({ size = 56 }: { size?: number }) {
   return (
-    <svg viewBox="0 0 360 260" className={className} role="img" aria-label="Baobab tree at sunrise">
-      <defs>
-        <linearGradient id="e2l-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#FFE8D1" />
-          <stop offset="1" stopColor="#FFF8F1" />
-        </linearGradient>
-        <linearGradient id="e2l-trunk" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#9A5B34" />
-          <stop offset=".55" stopColor="#B8743F" />
-          <stop offset="1" stopColor="#7E4626" />
-        </linearGradient>
-      </defs>
-      <rect width="360" height="260" rx="28" fill="url(#e2l-sky)" />
-      <circle cx="292" cy="78" r="40" fill="#FDBA74" />
-      <circle cx="292" cy="78" r="26" fill="#FB923C" />
-      {/* hills */}
-      <path d="M0 210c50-26 110-30 170-14s120 12 190-12v76H0z" fill="#FCD9A8" />
-      <path d="M0 226c70-18 140-14 200 0s110 8 160-6v40H0z" fill="#F5B700" opacity=".55" />
-      {/* the tree, scaled up from the logo shapes */}
-      <g transform="translate(77 50) scale(3.2)">
-        <path d={BAOBAB_TRUNK} fill="url(#e2l-trunk)" />
-        <path d={BAOBAB_CROWN} fill="#2F9E44" />
-        <path d={BAOBAB_CROWN} fill="#51CF66" transform="translate(4 -1.5) scale(.86)" opacity=".7" />
-      </g>
-      <ellipse cx="180" cy="219" rx="78" ry="7" fill="#7E4626" opacity=".2" />
-      {/* small people under the tree: leading together */}
-      <g fill="#2B211C">
-        <circle cx="112" cy="207" r="5" /><rect x="107.5" y="213" width="10" height="19" rx="5" />
-        <circle cx="250" cy="205" r="5" fill="#0E9F8E" /><rect x="245.5" y="211" width="10" height="21" rx="5" fill="#0E9F8E" />
-        <circle cx="267" cy="212" r="4" fill="#7C3AED" /><rect x="263.5" y="217" width="8" height="15" rx="4" fill="#7C3AED" />
-      </g>
-      {/* birds */}
-      <path d="M60 60q6-6 12 0q6-6 12 0M92 44q5-5 10 0q5-5 10 0" stroke="#2B211C" strokeWidth="2" fill="none" strokeLinecap="round" />
+    <svg width={size} height={Math.round((size * 40) / 56)} viewBox="-30 -22 56 40" aria-hidden>
+      <path d="M12 4 L22 11 L13 9 Z" fill="#E67700" />
+      <ellipse cx="0" cy="0" rx="14" ry="11" fill="#FAB005" />
+      <path d="M-4 -2 Q6 -10 14 2 Q6 6 -4 -2Z" fill="#E67700" />
+      <circle cx="-11" cy="-9" r="8" fill="#FAB005" />
+      <path d="M-19 -12 Q-12 -18 -6 -10 Q-10 -4 -18 -6 Z" fill="#2D1B0E" />
+      <circle cx="-12" cy="-10" r="2.2" fill="#FFFFFF" />
+      <circle cx="-12.5" cy="-10" r="1.1" fill="#000000" />
+      <path d="M-19 -8 L-27 -6 L-19 -4 Z" fill="#E8590C" />
+      <path d="M-3 10 v5 M3 10 v5" stroke="#E8590C" strokeWidth="1.6" />
     </svg>
   );
 }
+

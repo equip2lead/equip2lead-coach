@@ -95,7 +95,7 @@ export default function LeadHome() {
         style={{ background: PATH_COLORS[pathIdx], boxShadow: `0 5px 0 ${shade(PATH_COLORS[pathIdx])}` }}
       >
         <div className="pointer-events-none absolute -right-6 -top-6 opacity-20">
-          <Baobab size={140} color="#fff" />
+          <Baobab size={140} ring="#fff" crown="#fff" trunk="#fff" />
         </div>
         <div className="text-sm font-bold uppercase tracking-wider opacity-90">
           {allDone ? s.allDays : `${s.today} · ${s.day} ${day} ${s.of} 21`}

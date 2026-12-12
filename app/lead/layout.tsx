@@ -16,11 +16,16 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-// The coaching platform is dark; the free app is bright orange and white.
+// The coaching platform is dark; the free app is bright orange and white (V3 design: Nunito).
 export default function LeadLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-[#FFF8F1] text-[#2B211C]">
-      <div className="mx-auto min-h-screen max-w-md bg-[#FFF8F1]">{children}</div>
+    <div className="min-h-screen bg-[#FFF8F1] text-[#2B211C]" style={{ fontFamily: 'Nunito, system-ui, sans-serif' }}>
+      {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap"
+      />
+      {children}
     </div>
   );
 }
