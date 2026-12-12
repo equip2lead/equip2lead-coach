@@ -59,6 +59,7 @@ export function flag(code: string) {
 
 const STRINGS = {
   en: {
+    leadersWords: "Leaders' words",
     yourBaobab: 'Your baobab',
     stages: ['Seed', 'Sprout', 'Sapling', 'Young tree', 'Baobab'],
     baobabNote: 'It grows with every day you lead. Miss a day and it waits for you.',
@@ -123,6 +124,7 @@ const STRINGS = {
     allDays: 'All 21 days',
   },
   fr: {
+    leadersWords: 'Paroles de leaders',
     yourBaobab: 'Votre baobab',
     stages: ['Graine', 'Pousse', 'Jeune plant', 'Jeune arbre', 'Baobab'],
     baobabNote: 'Il grandit chaque jour où vous dirigez. Si vous manquez un jour, il vous attend.',
@@ -187,6 +189,7 @@ const STRINGS = {
     allDays: 'Les 21 jours',
   },
   es: {
+    leadersWords: 'Palabras de líderes',
     yourBaobab: 'Su baobab',
     stages: ['Semilla', 'Brote', 'Plantón', 'Árbol joven', 'Baobab'],
     baobabNote: 'Crece cada día que usted lidera. Si falta un día, le espera.',

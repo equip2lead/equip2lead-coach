@@ -3,11 +3,12 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { audioSrc } from '@/lib/lead/audio';
+import { art } from '@/lib/lead/art';
 import LessonFlow, { type LessonResult } from '@/components/lead/LessonFlow';
 import { Baobab, Button, GOLD, PATH_COLORS } from '@/components/lead/ui';
 import { fillAnswers, loadPath, pathOf, type Lesson } from '@/lib/lead/content';
 import { t } from '@/lib/lead/i18n';
-import { dayStatus, loadState, saveDayToAccount, saveState, streak, type LeadState } from '@/lib/lead/progress';
+import { baobabStage, dayStatus, loadState, saveDayToAccount, saveState, streak, type LeadState } from '@/lib/lead/progress';
 
 export default function DayPage({ params }: { params: { day: string } }) {
   const day = Number(params.day);
@@ -62,9 +63,8 @@ export default function DayPage({ params }: { params: { day: string } }) {
     const wa = `https://wa.me/?text=${encodeURIComponent(`${s.shareText(day)} ${shareUrl}`)}`;
     return (
       <div className="flex min-h-screen flex-col items-center px-6 pb-8 pt-16 text-center">
-        <div className="text-6xl" aria-hidden>
-          {endOfPath ? '🏅' : '🎉'}
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={art.complete(baobabStage(state))} alt="" className="-mt-8 w-full max-w-sm rounded-3xl" />
         <h1 className="mt-4 text-3xl font-extrabold" style={{ color }}>
           {endOfPath ? s.pathComplete : s.dayComplete}
         </h1>
@@ -104,6 +104,7 @@ export default function DayPage({ params }: { params: { day: string } }) {
       s={s}
       distractors={distractors}
       audio={audioSrc(day, state.lang)}
+      lang={state.lang}
       onFinish={(r) => {
         const already = state.done[day];
         const record = {

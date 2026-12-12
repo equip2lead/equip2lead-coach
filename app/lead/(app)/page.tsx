@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import Onboarding from '@/components/lead/Onboarding';
 import { Baobab, Button, Card, GOLD, GrowingBaobab, PATH_COLORS, Rich, WeaverBird, shade } from '@/components/lead/ui';
+import { art, LAND_NAMES } from '@/lib/lead/art';
 import { loadPath, type Lesson } from '@/lib/lead/content';
 import { LANGS, flag, t, type Lang } from '@/lib/lead/i18n';
 import {
@@ -191,14 +192,21 @@ export default function LeadHome() {
       {/* The three paths */}
       {[0, 1, 2].map((p) => (
         <section key={p} className="mb-8">
-          <div className="mb-3 flex items-center gap-3">
-            <span
-              className="flex h-8 w-8 items-center justify-center rounded-full text-sm font-extrabold text-white"
-              style={{ background: PATH_COLORS[p] }}
-            >
-              {p + 1}
-            </span>
-            <h2 className="text-lg font-extrabold">{s.paths[p]}</h2>
+          <div className="relative mb-3 overflow-hidden rounded-3xl" style={{ borderBottom: `5px solid ${PATH_COLORS[p]}` }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={art.land(p + 1)} alt="" className="aspect-[740/300] w-full object-cover object-bottom" loading="lazy" />
+            <div className="absolute left-3 top-3 flex items-center gap-2 rounded-2xl bg-white/90 px-3 py-1.5">
+              <span
+                className="flex h-7 w-7 items-center justify-center rounded-full text-sm font-extrabold text-white"
+                style={{ background: PATH_COLORS[p] }}
+              >
+                {p + 1}
+              </span>
+              <span className="leading-tight">
+                <span className="block text-[15px] font-extrabold">{s.paths[p]}</span>
+                <span className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6B5A4E]">{LAND_NAMES[state.lang ?? "en"][p]}</span>
+              </span>
+            </div>
           </div>
           <ol className="space-y-2">
             {Array.from({ length: 7 }, (_, i) => p * 7 + i + 1).map((d) => {

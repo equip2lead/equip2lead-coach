@@ -6,6 +6,8 @@ import type { Lesson } from '@/lib/lead/content';
 import type { Strings } from '@/lib/lead/i18n';
 import AudioPlayer from './AudioPlayer';
 import QuizItem from './QuizItem';
+import { art, LEADERS_WORDS } from '@/lib/lead/art';
+import type { Lang } from '@/lib/lead/i18n';
 import { Button, Card, GOLD, PATH_COLORS, Rich } from './ui';
 
 export type LessonResult = { xp: number; note: string; reflection: string };
@@ -23,12 +25,14 @@ export default function LessonFlow({
   s,
   distractors,
   audio,
+  lang,
   onFinish,
 }: {
   lesson: Lesson;
   s: Strings;
   distractors: string[];
   audio?: string | null;
+  lang: Lang;
   onFinish: (r: LessonResult) => void;
 }) {
   const color = PATH_COLORS[Math.ceil(lesson.day / 7) - 1];
@@ -76,6 +80,12 @@ export default function LessonFlow({
       <div className="flex flex-1 flex-col">
         {step.kind === 'insight' && (
           <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={art.land(Math.ceil(lesson.day / 7))}
+              alt=""
+              className="mb-4 aspect-[740/380] w-full rounded-3xl object-cover"
+            />
             <h1 className="mb-4 text-2xl font-extrabold leading-tight">{lesson.title}</h1>
             {audio ? (
               <AudioPlayer src={audio} color={color} label={s.listen} />
@@ -141,6 +151,8 @@ export default function LessonFlow({
 
         {step.kind === 'action' && (
           <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={art.action} alt="" className="mb-4 aspect-[600/260] w-full rounded-3xl object-cover" />
             <h2 className="mb-4 text-2xl font-extrabold">{s.actionTitle}</h2>
             <Card>
               <p className="text-[17px] font-semibold leading-relaxed">
@@ -167,6 +179,8 @@ export default function LessonFlow({
 
         {step.kind === 'reflection' && (
           <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={art.reflection} alt="" className="mb-4 aspect-[600/260] w-full rounded-3xl object-cover" />
             <h2 className="mb-4 text-2xl font-extrabold">{s.reflectionTitle}</h2>
             <p className="mb-4 text-xl font-bold leading-snug">{lesson.reflection}</p>
             <textarea
@@ -190,13 +204,24 @@ export default function LessonFlow({
             <h2 className="mb-6 text-center text-sm font-extrabold uppercase tracking-wider" style={{ color }}>
               {s.proverbTitle}
             </h2>
-            <div className="flex flex-1 items-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={art.proverb} alt="" className="mb-4 aspect-[600/260] w-full rounded-3xl object-cover" />
+            <div className="flex flex-1 flex-col justify-center gap-4">
               <blockquote
                 className="w-full rounded-3xl p-7 text-center font-serif text-2xl leading-snug text-white"
                 style={{ background: color }}
               >
                 {lesson.proverb}
               </blockquote>
+              {LEADERS_WORDS[lesson.day] && (
+                <figure className="m-0 rounded-3xl bg-[#FFF4E6] p-5">
+                  <div className="text-xs font-extrabold uppercase tracking-wider text-[#F76707]">{s.leadersWords}</div>
+                  <blockquote className="m-0 mt-2 text-lg font-extrabold leading-snug">
+                    “{LEADERS_WORDS[lesson.day].text[lang]}”
+                  </blockquote>
+                  <figcaption className="mt-2 text-sm font-extrabold text-[#6B5A4E]">{LEADERS_WORDS[lesson.day].who}</figcaption>
+                </figure>
+              )}
             </div>
             <div className="mt-auto pt-8">
               <Button color={GOLD} onClick={() => onFinish({ xp: xp + 20, note, reflection })}>
@@ -235,7 +260,11 @@ function ScenarioStep({
   return (
     <>
       {sc.title && <div className="mb-2 text-sm font-bold text-[#8A7B70]">{sc.title}</div>}
-      <h2 className="mb-2 text-sm font-extrabold uppercase tracking-wider text-[#8A7B70]">{s.whatWouldYouDo}</h2>
+      <div className="mb-2 flex items-center gap-3">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={art.zuri(solved ? 'cheer' : picked.length ? 'worried' : 'think')} alt="" width={72} height={58} />
+        <h2 className="text-sm font-extrabold uppercase tracking-wider text-[#8A7B70]">{s.whatWouldYouDo}</h2>
+      </div>
       <p className="mb-5 text-xl font-bold leading-snug">{sc.prompt}</p>
       <div className="space-y-3">
         {sc.options.map((o) => {
