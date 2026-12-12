@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import type { Lesson } from '@/lib/lead/content';
 import type { Strings } from '@/lib/lead/i18n';
+import AudioPlayer from './AudioPlayer';
 import QuizItem from './QuizItem';
 import { Button, Card, GOLD, PATH_COLORS, Rich } from './ui';
 
@@ -21,11 +22,13 @@ export default function LessonFlow({
   lesson,
   s,
   distractors,
+  audio,
   onFinish,
 }: {
   lesson: Lesson;
   s: Strings;
   distractors: string[];
+  audio?: string | null;
   onFinish: (r: LessonResult) => void;
 }) {
   const color = PATH_COLORS[Math.ceil(lesson.day / 7) - 1];
@@ -74,22 +77,23 @@ export default function LessonFlow({
         {step.kind === 'insight' && (
           <>
             <h1 className="mb-4 text-2xl font-extrabold leading-tight">{lesson.title}</h1>
-            <button
-              disabled
-              className="mb-5 flex items-center gap-3 rounded-2xl border-2 border-dashed border-[#EADFD5] bg-white px-4 py-3 text-left text-sm font-semibold text-[#8A7B70]"
-            >
-              <span
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white"
-                style={{ background: color }}
-                aria-hidden
-              >
-                ▶
-              </span>
-              <span>
-                <span className="block font-bold text-[#2B211C]">{s.listen}</span>
-                {s.audioSoon}
-              </span>
-            </button>
+            {audio ? (
+              <AudioPlayer src={audio} color={color} label={s.listen} />
+            ) : (
+              <div className="mb-5 flex items-center gap-3 rounded-2xl border-2 border-dashed border-[#EADFD5] bg-white px-4 py-3 text-left text-sm font-semibold text-[#8A7B70]">
+                <span
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white opacity-60"
+                  style={{ background: color }}
+                  aria-hidden
+                >
+                  ▶
+                </span>
+                <span>
+                  <span className="block font-bold text-[#2B211C]">{s.listen}</span>
+                  {s.audioSoon}
+                </span>
+              </div>
+            )}
             <div className="space-y-4 text-[17px] leading-relaxed text-[#4A3F38]">
               {lesson.insight.map((p, i) => (
                 <p key={i}>

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { audioSrc } from '@/lib/lead/audio';
 import LessonFlow, { type LessonResult } from '@/components/lead/LessonFlow';
 import { Baobab, Button, GOLD, PATH_COLORS } from '@/components/lead/ui';
 import { fillAnswers, loadPath, pathOf, type Lesson } from '@/lib/lead/content';
@@ -22,6 +23,7 @@ export default function DayPage({ params }: { params: { day: string } }) {
       window.location.replace('/lead');
       return;
     }
+    if (new URLSearchParams(window.location.search).get('preview') === '1') sessionStorage.setItem('e2l-preview', '1');
     const preview = sessionStorage.getItem('e2l-preview') === '1';
     const st = dayStatus(s, day, preview);
     if (!(day >= 1 && day <= 21) || st === 'locked' || st === 'tomorrow') {
@@ -101,6 +103,7 @@ export default function DayPage({ params }: { params: { day: string } }) {
       lesson={lesson}
       s={s}
       distractors={distractors}
+      audio={audioSrc(day, state.lang)}
       onFinish={(r) => {
         const already = state.done[day];
         const record = {
