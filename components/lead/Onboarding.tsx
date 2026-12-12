@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { COUNTRIES, LANGS, flag, t, type Lang } from '@/lib/lead/i18n';
+import { LANGS, t, type Lang } from '@/lib/lead/i18n';
+import CountryPicker from './CountryPicker';
 import { Baobab, Button } from './ui';
 
 export default function Onboarding({
@@ -57,20 +58,7 @@ export default function Onboarding({
       {step === 1 && (
         <section className="flex flex-1 flex-col">
           <h1 className="mb-5 text-2xl font-extrabold">{s.chooseCountry}</h1>
-          <div className="grid max-h-[55vh] grid-cols-1 gap-2 overflow-y-auto pr-1">
-            {COUNTRIES.map((c) => (
-              <button
-                key={c.code}
-                onClick={() => setCountry(c.code)}
-                className={`flex items-center gap-3 rounded-2xl border-2 bg-white px-4 py-3 text-left font-semibold transition ${
-                  country === c.code ? 'border-[#F97316] bg-[#FFF1E6]' : 'border-[#F1E6DC]'
-                }`}
-              >
-                <span className="text-2xl leading-none">{flag(c.code)}</span>
-                <span>{c.name}</span>
-              </button>
-            ))}
-          </div>
+          <CountryPicker lang={lang} s={s} value={country} onChange={setCountry} />
           <div className="mt-auto space-y-2 pt-6">
             <Button onClick={() => setStep(2)} disabled={!country}>
               {s.next}

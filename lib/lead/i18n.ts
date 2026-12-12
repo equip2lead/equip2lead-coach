@@ -8,43 +8,48 @@ export const LANGS: { code: Lang; label: string; hello: string }[] = [
 
 // Countries shown first: the launch markets, then French- and Spanish-speaking
 // Africa, then the diaspora. Codes are ISO 3166-1 alpha-2.
-export const COUNTRIES: { code: string; name: string }[] = [
-  { code: 'CM', name: 'Cameroon / Cameroun' },
-  { code: 'NG', name: 'Nigeria' },
-  { code: 'GH', name: 'Ghana' },
-  { code: 'CI', name: "Côte d'Ivoire" },
-  { code: 'SN', name: 'Sénégal' },
-  { code: 'CD', name: 'RD Congo' },
-  { code: 'CG', name: 'Congo' },
-  { code: 'GA', name: 'Gabon' },
-  { code: 'TD', name: 'Tchad' },
-  { code: 'CF', name: 'Centrafrique' },
-  { code: 'GQ', name: 'Guinea Ecuatorial' },
-  { code: 'BJ', name: 'Bénin' },
-  { code: 'TG', name: 'Togo' },
-  { code: 'BF', name: 'Burkina Faso' },
-  { code: 'ML', name: 'Mali' },
-  { code: 'GN', name: 'Guinée' },
-  { code: 'RW', name: 'Rwanda' },
-  { code: 'BI', name: 'Burundi' },
-  { code: 'KE', name: 'Kenya' },
-  { code: 'UG', name: 'Uganda' },
-  { code: 'TZ', name: 'Tanzania' },
-  { code: 'ET', name: 'Ethiopia' },
-  { code: 'ZA', name: 'South Africa' },
-  { code: 'ZM', name: 'Zambia' },
-  { code: 'ZW', name: 'Zimbabwe' },
-  { code: 'BW', name: 'Botswana' },
-  { code: 'LR', name: 'Liberia' },
-  { code: 'SL', name: 'Sierra Leone' },
-  { code: 'US', name: 'United States' },
-  { code: 'GB', name: 'United Kingdom' },
-  { code: 'FR', name: 'France' },
-  { code: 'BE', name: 'Belgique' },
-  { code: 'CA', name: 'Canada' },
-  { code: 'ES', name: 'España' },
-  { code: 'MX', name: 'México' },
+// Every country in the world (ISO codes). Names are shown in the person's
+// language by the phone itself, so nothing here needs translating.
+export const COUNTRY_CODES: string[] = [
+  'AD', 'AE', 'AF', 'AG', 'AI', 'AL', 'AM', 'AO', 'AR', 'AS', 'AT', 'AU', 'AW', 'AX',
+  'AZ', 'BA', 'BB', 'BD', 'BE', 'BF', 'BG', 'BH', 'BI', 'BJ', 'BL', 'BM', 'BN', 'BO',
+  'BQ', 'BR', 'BS', 'BT', 'BW', 'BY', 'BZ', 'CA', 'CC', 'CD', 'CF', 'CG', 'CH', 'CI',
+  'CK', 'CL', 'CM', 'CN', 'CO', 'CR', 'CU', 'CV', 'CW', 'CX', 'CY', 'CZ', 'DE', 'DJ',
+  'DK', 'DM', 'DO', 'DZ', 'EC', 'EE', 'EG', 'EH', 'ER', 'ES', 'ET', 'FI', 'FJ', 'FK',
+  'FM', 'FO', 'FR', 'GA', 'GB', 'GD', 'GE', 'GF', 'GG', 'GH', 'GI', 'GL', 'GM', 'GN',
+  'GP', 'GQ', 'GR', 'GS', 'GT', 'GU', 'GW', 'GY', 'HK', 'HN', 'HR', 'HT', 'HU', 'ID',
+  'IE', 'IL', 'IM', 'IN', 'IO', 'IQ', 'IR', 'IS', 'IT', 'JE', 'JM', 'JO', 'JP', 'KE',
+  'KG', 'KH', 'KI', 'KM', 'KN', 'KP', 'KR', 'KW', 'KY', 'KZ', 'LA', 'LB', 'LC', 'LI',
+  'LK', 'LR', 'LS', 'LT', 'LU', 'LV', 'LY', 'MA', 'MC', 'MD', 'ME', 'MF', 'MG', 'MH',
+  'MK', 'ML', 'MM', 'MN', 'MO', 'MP', 'MQ', 'MR', 'MS', 'MT', 'MU', 'MV', 'MW', 'MX',
+  'MY', 'MZ', 'NA', 'NC', 'NE', 'NF', 'NG', 'NI', 'NL', 'NO', 'NP', 'NR', 'NU', 'NZ',
+  'OM', 'PA', 'PE', 'PF', 'PG', 'PH', 'PK', 'PL', 'PM', 'PN', 'PR', 'PS', 'PT', 'PW',
+  'PY', 'QA', 'RE', 'RO', 'RS', 'RU', 'RW', 'SA', 'SB', 'SC', 'SD', 'SE', 'SG', 'SH',
+  'SI', 'SJ', 'SK', 'SL', 'SM', 'SN', 'SO', 'SR', 'SS', 'ST', 'SV', 'SX', 'SY', 'SZ',
+  'TC', 'TD', 'TG', 'TH', 'TJ', 'TK', 'TL', 'TM', 'TN', 'TO', 'TR', 'TT', 'TV', 'TW',
+  'TZ', 'UA', 'UG', 'US', 'UY', 'UZ', 'VA', 'VC', 'VE', 'VG', 'VI', 'VN', 'VU', 'WF',
+  'WS', 'XK', 'YE', 'YT', 'ZA', 'ZM', 'ZW',
 ];
+
+// Shown at the top of the list before the person types anything.
+export const SUGGESTED_COUNTRIES = ['CM', 'NG', 'CI', 'GA', 'CD', 'GQ', 'SN', 'GH', 'US', 'FR', 'GB', 'CA'];
+
+const nameCache = new Map<string, Intl.DisplayNames | null>();
+export function countryName(code: string, lang: Lang): string {
+  if (!nameCache.has(lang)) {
+    try {
+      nameCache.set(lang, new Intl.DisplayNames([lang], { type: 'region' }));
+    } catch {
+      nameCache.set(lang, null);
+    }
+  }
+  return nameCache.get(lang)?.of(code) || code;
+}
+
+/** Lower-case, without accents, so "cote" finds "Côte d'Ivoire". */
+export function plain(text: string) {
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
 
 export function flag(code: string) {
   return code
@@ -57,6 +62,10 @@ const STRINGS = {
     appName: 'Lead in 21',
     chooseLang: 'Choose your language',
     chooseCountry: 'Where are you leading from?',
+    searchCountry: 'Search your country',
+    suggested: 'Suggested',
+    allCountries: 'All countries',
+    noCountry: 'No country found',
     yourName: 'What should we call you?',
     namePlaceholder: 'Your first name',
     start: 'Start my journey',
@@ -110,6 +119,10 @@ const STRINGS = {
     appName: 'Diriger en 21',
     chooseLang: 'Choisissez votre langue',
     chooseCountry: "D'où dirigez-vous ?",
+    searchCountry: 'Cherchez votre pays',
+    suggested: 'Suggestions',
+    allCountries: 'Tous les pays',
+    noCountry: 'Aucun pays trouvé',
     yourName: 'Comment vous appeler ?',
     namePlaceholder: 'Votre prénom',
     start: 'Commencer mon parcours',
@@ -163,6 +176,10 @@ const STRINGS = {
     appName: 'Liderar en 21',
     chooseLang: 'Elija su idioma',
     chooseCountry: '¿Desde dónde lidera?',
+    searchCountry: 'Busque su país',
+    suggested: 'Sugeridos',
+    allCountries: 'Todos los países',
+    noCountry: 'Ningún país encontrado',
     yourName: '¿Cómo quiere que lo llamemos?',
     namePlaceholder: 'Su nombre',
     start: 'Empezar mi recorrido',
