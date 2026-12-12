@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import Onboarding from '@/components/lead/Onboarding';
 import { Baobab, Button, Card, GOLD, GrowingBaobab, PATH_COLORS, Rich, WeaverBird, shade } from '@/components/lead/ui';
 import { art, LAND_NAMES } from '@/lib/lead/art';
+import { ta } from '@/lib/lead/i18n-app';
 import { loadPath, type Lesson } from '@/lib/lead/content';
 import { LANGS, flag, t, type Lang } from '@/lib/lead/i18n';
 import {
@@ -97,17 +98,14 @@ export default function LeadHome() {
     <main className="px-5 pb-16 pt-5">
       <style>{`@keyframes lead-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}.lead-bob{animation:lead-bob 3.2s ease-in-out infinite}@keyframes lead-bubble{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-5px)}}.lead-bubble{animation:lead-bubble 1.6s ease-in-out infinite}@keyframes lead-pulse{0%{box-shadow:0 6px 0 rgba(0,0,0,.18),0 0 0 0 rgba(247,103,7,.35)}100%{box-shadow:0 6px 0 rgba(0,0,0,.18),0 0 0 16px rgba(247,103,7,0)}}.lead-pulse{animation:lead-pulse 1.8s ease-out infinite}@media (prefers-reduced-motion:reduce){.lead-bob,.lead-bubble,.lead-pulse{animation:none}}`}</style>
       {/* Top bar: who, streak, XP */}
-      <header className="mb-6 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Baobab size={36} />
-          <div className="leading-tight">
-            <div className="text-sm font-semibold text-[#8A7B70]">
-              {state.country ? flag(state.country) : ''} {state.name || s.appName}
-            </div>
-            <div className="whitespace-nowrap text-base font-extrabold">{s.appName}</div>
-          </div>
+      <header className="mb-6 flex items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <Baobab size={34} />
+          <span className="truncate text-[15px] font-extrabold" title={state.name}>
+            {state.country ? flag(state.country) : ''} {(state.name || '').split(' ')[0]}
+          </span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5">
           <span className="flex items-center gap-1 rounded-full bg-white px-2.5 py-1 shadow-[0_2px_0_#EFE6DD]" title={`${s.yourBaobab} · ${s.stages[baobabStage(state)]}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={art.baobab(baobabStage(state))} alt="" className="h-6 w-6" />
@@ -253,30 +251,19 @@ export default function LeadHome() {
         );
       })}
 
-      {/* Account and language */}
-      <Card className="mb-4">
-        {signedIn ? (
-          <p className="text-sm font-semibold text-[#0E9F8E]">✓ {s.signedIn}</p>
-        ) : (
-          <Link href="/auth?redirect=/lead" className="block text-sm font-bold text-[#F97316]">
-            {s.saveProgress} →
-          </Link>
-        )}
-      </Card>
-      <div className="flex items-center justify-center gap-2 text-sm">
-        <span className="font-semibold text-[#8A7B70]">{s.changeLang}:</span>
-        {LANGS.map((l) => (
-          <button
-            key={l.code}
-            onClick={() => setLang(l.code)}
-            className={`rounded-full px-3 py-1 font-bold ${
-              state.lang === l.code ? 'bg-[#F97316] text-white' : 'bg-white text-[#2B211C]'
-            }`}
-          >
-            {l.code.toUpperCase()}
-          </button>
-        ))}
-      </div>
+      {/* Save progress (only when not signed in) */}
+      {!signedIn && (
+        <Link
+          href="/lead/signin"
+          className="mb-4 flex items-center gap-3 rounded-2xl border-2 border-[#EFE6DD] bg-white px-4 py-3"
+          style={{ boxShadow: '0 4px 0 #EFE6DD' }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={art.zuri()} alt="" className="h-12 w-[52px] object-contain" />
+          <span className="flex-1 text-[15px] font-extrabold leading-snug">{ta(state.lang).saveTitle}</span>
+          <span className="text-xl font-black text-[#F76707]">›</span>
+        </Link>
+      )}
     </main>
   );
 }

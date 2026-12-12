@@ -440,7 +440,12 @@ export default function Landing() {
             <Baobab size={32} />
             <span>{L.by}</span>
           </div>
-          <span>English · Français · Español</span>
+          <span className="flex flex-wrap items-center gap-4">
+            <Link href="/lead/partners" className="underline underline-offset-4">
+              {({ en: 'For organisations', fr: 'Pour les organisations', es: 'Para organizaciones' } as const)[lang]}
+            </Link>
+            <span>English · Français · Español</span>
+          </span>
         </div>
       </footer>
     </main>

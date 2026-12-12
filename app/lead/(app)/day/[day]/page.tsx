@@ -9,6 +9,8 @@ import { Baobab, Button, GOLD, PATH_COLORS } from '@/components/lead/ui';
 import { fillAnswers, loadPath, pathOf, type Lesson } from '@/lib/lead/content';
 import { t } from '@/lib/lead/i18n';
 import { baobabStage, dayStatus, loadState, saveDayToAccount, saveState, streak, type LeadState } from '@/lib/lead/progress';
+import { ta } from '@/lib/lead/i18n-app';
+import { createClient } from '@/lib/supabase/client';
 
 export default function DayPage({ params }: { params: { day: string } }) {
   const day = Number(params.day);
@@ -17,6 +19,7 @@ export default function DayPage({ params }: { params: { day: string } }) {
   const [distractors, setDistractors] = useState<string[]>([]);
   const [result, setResult] = useState<LessonResult | null>(null);
   const [blocked, setBlocked] = useState(false);
+  const [signedIn, setSignedIn] = useState(true);
 
   useEffect(() => {
     const s = loadState();
@@ -31,6 +34,10 @@ export default function DayPage({ params }: { params: { day: string } }) {
       setBlocked(true);
     }
     setState(s);
+    createClient()
+      .auth.getSession()
+      .then(({ data }) => setSignedIn(!!data.session))
+      .catch(() => {});
     loadPath(pathOf(day), s.lang).then((lessons) => {
       setLesson(lessons.find((l) => l.day === day) ?? null);
       setDistractors(fillAnswers(lessons));
@@ -82,6 +89,15 @@ export default function DayPage({ params }: { params: { day: string } }) {
           </div>
         </div>
         <div className="mt-auto w-full space-y-3 pt-10">
+          {!signedIn && (
+            <a
+              href="/lead/signin?next=/lead"
+              className="block w-full rounded-2xl px-5 py-4 font-extrabold text-white"
+              style={{ background: '#F76707', boxShadow: '0 4px 0 #C2540A' }}
+            >
+              {ta(state.lang).saveTitle}
+            </a>
+          )}
           <a
             href={wa}
             target="_blank"
