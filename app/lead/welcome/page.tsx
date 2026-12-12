@@ -62,6 +62,36 @@ function StepIcon({ i, color }: { i: number; color: string }) {
   );
 }
 
+// Store buttons: plain buttons until the app is published, then swap in the
+// official Google Play and App Store badges with the real links.
+function StoreButtons({ L, center = false }: { L: (typeof LANDING)['en']; center?: boolean }) {
+  const stores = [
+    { name: 'Google Play', top: L.soon },
+    { name: 'App Store', top: L.soon },
+  ];
+  return (
+    <div className={`flex flex-wrap gap-2.5 ${center ? 'justify-center' : ''}`}>
+      {stores.map((s) => (
+        <span
+          key={s.name}
+          aria-disabled="true"
+          className="flex min-h-[52px] min-w-[160px] items-center gap-2.5 rounded-xl px-4 text-white"
+          style={{ background: '#2D1B0E' }}
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <rect x="6" y="2" width="12" height="20" rx="2.5" />
+            <path d="M11 18h2" />
+          </svg>
+          <span className="flex flex-col leading-tight">
+            <span className="text-[10px] font-extrabold uppercase tracking-wider opacity-80">{s.top}</span>
+            <span className="text-[17px] font-black">{s.name}</span>
+          </span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export default function Landing() {
   const [lang, setLang] = useState<Lang>('en');
   const [state, setState] = useState<LeadState | null>(null);
@@ -205,6 +235,19 @@ export default function Landing() {
               </span>
             )}
           </div>
+          {!started && (
+            <Link href="/auth?redirect=/lead" className="text-center text-[15px] font-black lg:text-left" style={{ color: C.button }}>
+              {L.haveAccount}
+            </Link>
+          )}
+          <div className="mt-1 flex flex-col gap-2">
+            <span className="text-center text-[13px] font-black uppercase tracking-wider lg:text-left" style={{ color: C.muted }}>
+              {L.getApp}
+            </span>
+            <div className="flex justify-center lg:justify-start">
+              <StoreButtons L={L} />
+            </div>
+          </div>
           <div className="mt-2 hidden flex-col gap-2.5 lg:flex">
             <span className="text-[13px] font-black uppercase tracking-wider" style={{ color: C.muted }}>
               {L.community}
@@ -305,9 +348,13 @@ export default function Landing() {
           <div className="w-full lg:w-auto">
             <Cta big full />
           </div>
-          <span className="text-sm font-extrabold" style={{ color: C.muted }}>
-            {L.stores}
-          </span>
+          <div className="mt-4 flex flex-col items-center gap-3">
+            <span className="text-lg font-black">{L.anywhere}</span>
+            <StoreButtons L={L} center />
+            <span className="text-sm font-extrabold" style={{ color: C.muted }}>
+              {L.webNow}
+            </span>
+          </div>
         </div>
       </section>
 
