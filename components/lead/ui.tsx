@@ -144,3 +144,43 @@ export function WeaverBird({ size = 56 }: { size?: number }) {
   );
 }
 
+
+/** The learner's baobab at one of five stages: 0 seed, 1 sprout, 2 sapling, 3 young tree, 4 baobab. */
+export function GrowingBaobab({ stage, size = 120 }: { stage: number; size?: number }) {
+  const ground = <ellipse cx="60" cy="104" rx="40" ry="7" fill="#8B5A2B" opacity=".3" />;
+  let tree: ReactNode = null;
+  if (stage <= 0) tree = <ellipse cx="60" cy="99" rx="8" ry="5.5" fill="#8B5A2B" />;
+  else if (stage === 1)
+    tree = (
+      <>
+        <path d="M60 104 V80" stroke="#2B8A3E" strokeWidth="3.4" />
+        <path d="M60 86 Q46 76 41 86 Q51 93 60 86Z M60 80 Q73 68 79 78 Q69 88 60 80Z" fill="#51CF66" />
+      </>
+    );
+  else if (stage === 2)
+    tree = (
+      <>
+        <path d="M56 104 Q57 80 60 58 Q63 80 64 104Z" fill="#8B5A2B" />
+        <path d="M60 64 Q40 48 31 60 Q45 70 60 64Z M60 58 Q78 40 90 52 Q76 64 60 58Z M60 56 Q55 36 64 33 Q67 47 60 56Z" fill="#40C057" />
+      </>
+    );
+  else {
+    const s = stage === 3 ? 0.68 : 1.05;
+    tree = (
+      <g transform={`translate(${60 - 50 * s},${104 - 80 * s}) scale(${s})`}>
+        <path d={CROWN} fill="#2B8A3E" />
+        <path d={CROWN} fill="#51CF66" opacity=".55" transform="translate(6 -2) scale(.88)" />
+        {BRANCHES.map(([d, w]) => (
+          <path key={d} d={d} stroke="#8B5A2B" strokeWidth={w} strokeLinecap="round" fill="none" />
+        ))}
+        <path d={TRUNK} fill="#8B5A2B" />
+      </g>
+    );
+  }
+  return (
+    <svg width={size} height={size} viewBox="0 0 120 110" aria-hidden>
+      {ground}
+      {tree}
+    </svg>
+  );
+}

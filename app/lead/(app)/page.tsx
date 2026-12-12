@@ -3,11 +3,16 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import Onboarding from '@/components/lead/Onboarding';
-import { Baobab, Button, Card, GOLD, PATH_COLORS, shade } from '@/components/lead/ui';
+import { Baobab, Button, Card, GOLD, GrowingBaobab, PATH_COLORS, Rich, WeaverBird, shade } from '@/components/lead/ui';
 import { loadPath, type Lesson } from '@/lib/lead/content';
 import { LANGS, flag, t, type Lang } from '@/lib/lead/i18n';
 import {
+  ACTED_XP,
+  baobabStage,
+  checkInDay,
   currentDay,
+  localDate,
+  saveDayToAccount,
   dayStatus,
   loadState,
   saveState,
@@ -22,6 +27,7 @@ export default function LeadHome() {
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [signedIn, setSignedIn] = useState(false);
   const [preview, setPreview] = useState(false);
+  const [thanks, setThanks] = useState(false);
 
   useEffect(() => {
     const s = loadState();
@@ -63,6 +69,22 @@ export default function LeadHome() {
   const allDone = Object.keys(state.done).length >= 21;
   const pathIdx = Math.ceil(day / 7) - 1;
 
+  const checkDay = checkInDay(state);
+  const checkLesson = checkDay ? lessons.find((l) => l.day === checkDay) : undefined;
+
+  const answerCheckIn = (did: boolean) => {
+    if (!checkDay) return;
+    const r = state.done[checkDay];
+    const rec = did ? { ...r, acted: new Date().toISOString() } : { ...r, nudged: localDate() };
+    const next = { ...state, done: { ...state.done, [checkDay]: rec } };
+    saveState(next);
+    setState(next);
+    if (did) {
+      setThanks(true);
+      saveDayToAccount(checkDay, rec);
+    }
+  };
+
   const setLang = (lang: Lang) => {
     const next = { ...state, lang };
     saveState(next);
@@ -88,6 +110,55 @@ export default function LeadHome() {
           <Stat icon="⭐" value={totalXp(state)} label={s.xp} color={GOLD} />
         </div>
       </header>
+
+      {/* Yesterday's action: did you do it? */}
+      {checkDay && checkLesson && (
+        <section className="mb-4 rounded-3xl border-2 border-[#F1E6DC] bg-white p-4">
+          <div className="flex items-start gap-3">
+            <span className="shrink-0">
+              <WeaverBird size={52} />
+            </span>
+            <div className="min-w-0">
+              <p className="text-sm font-extrabold text-[#8A7B70]">{s.checkinQ(checkDay)}</p>
+              <p className="mt-1 text-[15px] font-bold leading-snug">
+                <Rich text={checkLesson.action} />
+              </p>
+            </div>
+          </div>
+          <div className="mt-3 flex gap-2">
+            <button
+              onClick={() => answerCheckIn(true)}
+              className="flex-1 rounded-2xl px-4 py-3 text-base font-extrabold text-white"
+              style={{ background: '#12B886', boxShadow: '0 4px 0 #0B7A5E' }}
+            >
+              {s.didItYes} · +{ACTED_XP} XP
+            </button>
+            <button
+              onClick={() => answerCheckIn(false)}
+              className="rounded-2xl border-2 border-[#F1E6DC] px-4 py-3 text-base font-extrabold text-[#8A7B70]"
+            >
+              {s.notYet}
+            </button>
+          </div>
+        </section>
+      )}
+      {thanks && (
+        <p className="mb-4 rounded-2xl bg-[#E6FCF5] px-4 py-3 text-sm font-extrabold text-[#0B7A5E]">{s.actedThanks}</p>
+      )}
+
+      {/* Your baobab */}
+      <section className="mb-4 flex items-center gap-3 rounded-3xl bg-[#FFE8CC] px-4 py-3">
+        <GrowingBaobab stage={baobabStage(state)} size={96} />
+        <div>
+          <div className="text-xs font-extrabold uppercase tracking-wider text-[#0B7A5E]">
+            {s.yourBaobab} · {s.stages[baobabStage(state)]}
+          </div>
+          <div className="text-lg font-extrabold leading-tight">
+            {Object.keys(state.done).length} / 21
+          </div>
+          <p className="mt-0.5 text-[13px] font-bold leading-snug text-[#6B5A4E]">{s.baobabNote}</p>
+        </div>
+      </section>
 
       {/* Today's lesson */}
       <section

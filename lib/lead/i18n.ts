@@ -59,6 +59,13 @@ export function flag(code: string) {
 
 const STRINGS = {
   en: {
+    yourBaobab: 'Your baobab',
+    stages: ['Seed', 'Sprout', 'Sapling', 'Young tree', 'Baobab'],
+    baobabNote: 'It grows with every day you lead. Miss a day and it waits for you.',
+    checkinQ: (d: number) => `Day ${d}: you planned this action. Did you do it?`,
+    didItYes: 'Yes, I did',
+    notYet: 'Not yet',
+    actedThanks: 'Well done! Leaders are made by what they do.',
     appName: 'Lead in 21',
     chooseLang: 'Choose your language',
     chooseCountry: 'Where are you leading from?',
@@ -116,6 +123,13 @@ const STRINGS = {
     allDays: 'All 21 days',
   },
   fr: {
+    yourBaobab: 'Votre baobab',
+    stages: ['Graine', 'Pousse', 'Jeune plant', 'Jeune arbre', 'Baobab'],
+    baobabNote: 'Il grandit chaque jour où vous dirigez. Si vous manquez un jour, il vous attend.',
+    checkinQ: (d: number) => `Jour ${d} : vous aviez prévu cette action. L'avez-vous faite ?`,
+    didItYes: "Oui, je l'ai fait",
+    notYet: 'Pas encore',
+    actedThanks: 'Bravo ! On devient leader par ce que l’on fait.',
     appName: 'Diriger en 21',
     chooseLang: 'Choisissez votre langue',
     chooseCountry: "D'où dirigez-vous ?",
@@ -173,6 +187,13 @@ const STRINGS = {
     allDays: 'Les 21 jours',
   },
   es: {
+    yourBaobab: 'Su baobab',
+    stages: ['Semilla', 'Brote', 'Plantón', 'Árbol joven', 'Baobab'],
+    baobabNote: 'Crece cada día que usted lidera. Si falta un día, le espera.',
+    checkinQ: (d: number) => `Día ${d}: usted planeó esta acción. ¿La hizo?`,
+    didItYes: 'Sí, la hice',
+    notYet: 'Todavía no',
+    actedThanks: '¡Bien hecho! Un líder se forma por lo que hace.',
     appName: 'Liderar en 21',
     chooseLang: 'Elija su idioma',
     chooseCountry: '¿Desde dónde lidera?',

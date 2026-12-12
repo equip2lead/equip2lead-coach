@@ -4,7 +4,18 @@ import { createClient } from '@/lib/supabase/client';
 import type { Lang } from './i18n';
 import { TOTAL_DAYS } from './content';
 
-export type DayRecord = { at: string; xp: number; note?: string; reflection?: string };
+export type DayRecord = {
+  at: string;
+  xp: number;
+  note?: string;
+  reflection?: string;
+  /** When they told Zuri, the next day, that they did the action. */
+  acted?: string;
+  /** Local date they answered "not yet", so we ask again another day. */
+  nudged?: string;
+};
+
+export const ACTED_XP = 20;
 
 export type LeadState = {
   lang: Lang | null;
@@ -43,7 +54,7 @@ export function localDate(d: Date = new Date()) {
 }
 
 export function totalXp(s: LeadState) {
-  return Object.values(s.done).reduce((n, r) => n + (r.xp || 0), 0);
+  return Object.values(s.done).reduce((n, r) => n + (r.xp || 0) + (r.acted ? ACTED_XP : 0), 0);
 }
 
 /** Days in a row with at least one lesson, counting back from today (or yesterday). */
@@ -71,6 +82,29 @@ export function dayStatus(s: LeadState, day: number, preview = false, now = new 
   const prev = s.done[day - 1];
   if (!prev) return 'locked';
   return localDate(new Date(prev.at)) < localDate(now) ? 'open' : 'tomorrow';
+}
+
+/** How far the baobab has grown: 0 seed, 1 sprout, 2 sapling, 3 young tree, 4 baobab. */
+export function baobabStage(s: LeadState) {
+  const n = Object.keys(s.done).length;
+  if (n === 0) return 0;
+  if (n <= 3) return 1;
+  if (n <= 7) return 2;
+  if (n <= 14) return 3;
+  return 4;
+}
+
+/** The last finished day, on an earlier date, whose action we have not asked about yet today. */
+export function checkInDay(s: LeadState, now = new Date()): number | null {
+  const today = localDate(now);
+  const days = Object.keys(s.done).map(Number).sort((a, b) => b - a);
+  for (const d of days) {
+    const r = s.done[d];
+    if (localDate(new Date(r.at)) >= today) continue;
+    if (r.acted || r.nudged === today) return null;
+    return d;
+  }
+  return null;
 }
 
 export function currentDay(s: LeadState) {
@@ -105,6 +139,7 @@ export async function syncWithAccount(s: LeadState): Promise<{ state: LeadState;
       xp: r.xp,
       action_note: r.note || null,
       reflection: r.reflection || null,
+      acted_at: r.acted || null,
     }));
     if (rows.length) {
       await supabase.from('lead_progress').upsert(rows, { onConflict: 'user_id,day', ignoreDuplicates: true });
@@ -112,12 +147,20 @@ export async function syncWithAccount(s: LeadState): Promise<{ state: LeadState;
 
     const { data: remote } = await supabase
       .from('lead_progress')
-      .select('day, completed_at, xp, action_note, reflection')
+      .select('day, completed_at, xp, action_note, reflection, acted_at')
       .eq('user_id', user.id);
     const merged: LeadState = { ...s, done: { ...s.done } };
     for (const r of remote ?? []) {
       if (!merged.done[r.day]) {
-        merged.done[r.day] = { at: r.completed_at, xp: r.xp, note: r.action_note ?? undefined, reflection: r.reflection ?? undefined };
+        merged.done[r.day] = {
+          at: r.completed_at,
+          xp: r.xp,
+          note: r.action_note ?? undefined,
+          reflection: r.reflection ?? undefined,
+          acted: r.acted_at ?? undefined,
+        };
+      } else if (r.acted_at && !merged.done[r.day].acted) {
+        merged.done[r.day] = { ...merged.done[r.day], acted: r.acted_at };
       }
     }
     saveState(merged);
@@ -140,6 +183,7 @@ export async function saveDayToAccount(day: number, r: DayRecord) {
         xp: r.xp,
         action_note: r.note || null,
         reflection: r.reflection || null,
+        acted_at: r.acted || null,
       },
       { onConflict: 'user_id,day' }
     );

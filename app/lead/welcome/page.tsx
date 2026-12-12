@@ -214,12 +214,17 @@ export default function Landing() {
         </div>
 
         <div className="flex flex-col gap-4 px-1 lg:order-1 lg:gap-5 lg:px-0">
-          <span className="self-start rounded-full px-3 py-1.5 text-xs font-black tracking-wide lg:text-sm" style={{ background: '#FFE8CC', color: C.button }}>
-            {L.badge.toUpperCase()}
-          </span>
+          <div className="flex flex-wrap gap-2">
+            <span className="rounded-full px-3 py-1.5 text-xs font-black uppercase tracking-wider text-white lg:text-sm" style={{ background: C.ink }}>
+              {L.kicker}
+            </span>
+            <span className="rounded-full bg-[#D3F9D8] px-3 py-1.5 text-xs font-black uppercase tracking-wider text-[#2B8A3E] lg:text-sm">
+              {L.free}
+            </span>
+          </div>
           <h1 className="m-0 text-[31px] font-black leading-[1.1] tracking-tight lg:text-[60px] lg:leading-[1.05]">{L.title}</h1>
           <p className="m-0 max-w-[540px] text-[17px] font-bold leading-relaxed lg:text-[21px]" style={{ color: C.muted }}>
-            {L.sub}
+            {L.subV4}
           </p>
           {started && <p className="m-0 font-extrabold">{L.welcomeBack(state?.name || '')}</p>}
           <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-4">
@@ -310,6 +315,29 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* leaders' words */}
+      <section id="words" className="px-5 pb-10 lg:px-10 lg:pb-[72px]">
+        <div className="mx-auto flex max-w-[1160px] flex-col gap-4 lg:gap-6">
+          <div>
+            <span className="text-xs font-black uppercase tracking-wider lg:text-sm" style={{ color: C.orange }}>
+              {L.wordsLabel}
+            </span>
+            <h2 className="m-0 mt-1 text-[22px] font-black leading-tight lg:text-[40px]">{L.wordsTitle}</h2>
+          </div>
+          <div className="grid gap-3 lg:grid-cols-2 lg:gap-[18px]">
+            {L.quotes.map(([q, who]) => (
+              <figure key={who} className="m-0 flex flex-col gap-2 rounded-[20px] border-2 bg-white p-4 lg:gap-3 lg:rounded-3xl lg:p-6" style={{ borderColor: C.line, borderBottomWidth: 5 }}>
+                <svg width="30" height="22" viewBox="0 0 34 26" aria-hidden>
+                  <path d="M0 26 V14 Q0 2 12 0 L13 5 Q6 7 6 13 H13 V26Z M20 26 V14 Q20 2 32 0 L33 5 Q26 7 26 13 H33 V26Z" fill={C.orange} />
+                </svg>
+                <blockquote className="m-0 text-[17px] font-extrabold leading-snug lg:text-xl">{q}</blockquote>
+                <figcaption className="text-sm font-black lg:text-[15px]">{who}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* proverb band */}
       <section className="px-5 pb-10 lg:px-10 lg:pb-[72px]">
         <div className="mx-auto flex max-w-[1160px] items-center gap-4 rounded-3xl p-5 text-white lg:gap-9 lg:rounded-[32px] lg:px-14 lg:py-12" style={{ background: C.green }}>
@@ -341,9 +369,9 @@ export default function Landing() {
           <span className="hidden lg:block">
             <Baobab size={88} />
           </span>
-          <h2 className="m-0 text-[22px] font-black lg:text-[42px] lg:leading-tight">{L.finalTitle}</h2>
+          <h2 className="m-0 text-[22px] font-black lg:text-[42px] lg:leading-tight">{L.finalV4}</h2>
           <p className="m-0 text-base font-bold lg:text-[19px]" style={{ color: C.muted }}>
-            {L.forAll}
+            {L.forAllV4}
           </p>
           <div className="w-full lg:w-auto">
             <Cta big full />
