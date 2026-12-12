@@ -1,16 +1,16 @@
 import type { Lang } from './i18n';
 
-// Placeholder illustrations (V4 design). The illustrator's finished art
-// replaces these files one for one; nothing else in the app needs to change.
+// V5 illustration library (approved master style). Characters and small items are SVG;
+// worlds, lesson scenes and celebration screens are WebP for fast loading on phones.
 const BASE = '/lead/art';
 export const art = {
-  land: (path: number) => `${BASE}/land-${path}.svg`,
+  land: (path: number) => `${BASE}/land-${path}.webp`,
   zuri: (mood: 'happy' | 'cheer' | 'think' | 'worried' | 'proud') => `${BASE}/zuri-${mood}.svg`,
   baobab: (stage: number) => `${BASE}/baobab-${stage}.svg`,
-  complete: (stage: number) => `${BASE}/complete-${stage}.svg`,
-  action: `${BASE}/action.svg`,
-  reflection: `${BASE}/reflection.svg`,
-  proverb: `${BASE}/proverb.svg`,
+  complete: (stage: number) => `${BASE}/complete-${stage}.webp`,
+  action: `${BASE}/action.webp`,
+  reflection: `${BASE}/reflection.webp`,
+  proverb: `${BASE}/proverb.webp`,
 };
 
 export const LAND_NAMES: Record<Lang, string[]> = {
