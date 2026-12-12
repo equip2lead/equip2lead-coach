@@ -43,7 +43,7 @@ export default function Landing() {
     <Link
       href="/lead"
       className="block w-full rounded-2xl px-6 py-4 text-center text-lg font-extrabold text-white transition-transform active:translate-y-[3px] active:shadow-none"
-      style={{ background: '#F97316', boxShadow: `0 4px 0 ${shade('#F97316', -0.25)}` }}
+      style={{ background: '#F97316', boxShadow: `0 4px 0 ${shade('#F97316')}` }}
     >
       {started ? L.cont(day) : L.start} →
     </Link>
@@ -94,7 +94,7 @@ export default function Landing() {
             <div
               key={name}
               className="flex items-center gap-4 rounded-3xl p-4 text-white"
-              style={{ background: PATH_COLORS[i], boxShadow: `0 4px 0 ${shade(PATH_COLORS[i], -0.25)}` }}
+              style={{ background: PATH_COLORS[i], boxShadow: `0 4px 0 ${shade(PATH_COLORS[i])}` }}
             >
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/25 text-2xl font-extrabold">
                 {i + 1}
