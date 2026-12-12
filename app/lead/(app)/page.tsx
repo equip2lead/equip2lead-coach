@@ -94,7 +94,8 @@ export default function LeadHome() {
   };
 
   return (
-    <main className="px-5 pb-16 pt-6">
+    <main className="px-5 pb-16 pt-5">
+      <style>{`@keyframes lead-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}.lead-bob{animation:lead-bob 3.2s ease-in-out infinite}@keyframes lead-bubble{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-5px)}}.lead-bubble{animation:lead-bubble 1.6s ease-in-out infinite}@keyframes lead-pulse{0%{box-shadow:0 6px 0 rgba(0,0,0,.18),0 0 0 0 rgba(247,103,7,.35)}100%{box-shadow:0 6px 0 rgba(0,0,0,.18),0 0 0 16px rgba(247,103,7,0)}}.lead-pulse{animation:lead-pulse 1.8s ease-out infinite}@media (prefers-reduced-motion:reduce){.lead-bob,.lead-bubble,.lead-pulse{animation:none}}`}</style>
       {/* Top bar: who, streak, XP */}
       <header className="mb-6 flex items-center justify-between">
         <div className="flex items-center gap-2">
@@ -103,10 +104,15 @@ export default function LeadHome() {
             <div className="text-sm font-semibold text-[#8A7B70]">
               {state.country ? flag(state.country) : ''} {state.name || s.appName}
             </div>
-            <div className="text-base font-extrabold">{s.appName}</div>
+            <div className="whitespace-nowrap text-base font-extrabold">{s.appName}</div>
           </div>
         </div>
         <div className="flex items-center gap-2">
+          <span className="flex items-center gap-1 rounded-full bg-white px-2.5 py-1 shadow-[0_2px_0_#EFE6DD]" title={`${s.yourBaobab} · ${s.stages[baobabStage(state)]}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={art.baobab(baobabStage(state))} alt="" className="h-6 w-6" />
+            <span className="text-sm font-extrabold text-[#2F9E44]">{Object.keys(state.done).length}/21</span>
+          </span>
           <Stat icon="🔥" value={streak(state)} label={s.streak} color="#F97316" />
           <Stat icon="⭐" value={totalXp(state)} label={s.xp} color={GOLD} />
         </div>
@@ -117,7 +123,8 @@ export default function LeadHome() {
         <section className="mb-4 rounded-3xl border-2 border-[#F1E6DC] bg-white p-4">
           <div className="flex items-start gap-3">
             <span className="shrink-0">
-              <WeaverBird size={52} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={art.zuri('think')} alt="" className="h-[52px] w-[58px]" />
             </span>
             <div className="min-w-0">
               <p className="text-sm font-extrabold text-[#8A7B70]">{s.checkinQ(checkDay)}</p>
@@ -147,112 +154,104 @@ export default function LeadHome() {
         <p className="mb-4 rounded-2xl bg-[#E6FCF5] px-4 py-3 text-sm font-extrabold text-[#0B7A5E]">{s.actedThanks}</p>
       )}
 
-      {/* Your baobab */}
-      <section className="mb-4 flex items-center gap-3 rounded-3xl bg-[#FFE8CC] px-4 py-3">
-        <GrowingBaobab stage={baobabStage(state)} size={96} />
-        <div>
-          <div className="text-xs font-extrabold uppercase tracking-wider text-[#0B7A5E]">
-            {s.yourBaobab} · {s.stages[baobabStage(state)]}
-          </div>
-          <div className="text-lg font-extrabold leading-tight">
-            {Object.keys(state.done).length} / 21
-          </div>
-          <p className="mt-0.5 text-[13px] font-bold leading-snug text-[#6B5A4E]">{s.baobabNote}</p>
-        </div>
-      </section>
+      {/* Already done today */}
+      {todayStatus === 'tomorrow' && !allDone && (
+        <p className="mb-6 rounded-2xl bg-[#FFF4E6] px-4 py-3 text-center text-sm font-extrabold text-[#C2540A]">{s.tomorrow}</p>
+      )}
 
-      {/* Today's lesson */}
-      <section
-        className="relative mb-8 overflow-hidden rounded-3xl p-6 text-white"
-        style={{ background: PATH_COLORS[pathIdx], boxShadow: `0 5px 0 ${shade(PATH_COLORS[pathIdx])}` }}
-      >
-        <div className="pointer-events-none absolute -right-6 -top-6 opacity-20">
-          <Baobab size={140} ring="#fff" crown="#fff" trunk="#fff" />
-        </div>
-        <div className="text-sm font-bold uppercase tracking-wider opacity-90">
-          {allDone ? s.allDays : `${s.today} · ${s.day} ${day} ${s.of} 21`}
-        </div>
-        <div className="mt-1 text-sm font-semibold opacity-90">{s.paths[pathIdx]}</div>
-        <h1 className="mt-3 text-2xl font-extrabold leading-tight">{today?.title ?? '…'}</h1>
-        <div className="mt-5">
-          {todayStatus === 'tomorrow' ? (
-            <p className="rounded-2xl bg-white/20 p-4 text-sm font-semibold">{s.tomorrow}</p>
-          ) : (
-            <Link
-              href={`/lead/day/${day}`}
-              className="block w-full rounded-2xl bg-white px-5 py-4 text-center text-base font-extrabold"
-              style={{ color: PATH_COLORS[pathIdx], boxShadow: '0 4px 0 rgba(0,0,0,0.15)' }}
+      {/* The three paths, as one winding road */}
+      {[0, 1, 2].map((p) => {
+        const color = PATH_COLORS[p];
+        const days = Array.from({ length: 7 }, (_, i) => p * 7 + i + 1);
+        const pathDone = days.every((d) => state.done[d]);
+        const mascot = [
+          { src: '/lead/art/zuri/zuri-happy.svg', side: 'left' },
+          { src: '/lead/art/cast/kwame-speak.svg', side: 'left' },
+          { src: '/lead/art/cast/tunde-listen.svg', side: 'left' },
+        ][p];
+        return (
+          <section key={p} className="mb-10">
+            <div
+              className="flex items-center justify-between gap-3 rounded-2xl px-5 py-4 text-white"
+              style={{ background: color, boxShadow: `0 4px 0 ${shade(color)}` }}
             >
-              {state.done[day] ? s.review : s.startLesson}
-            </Link>
-          )}
-        </div>
-      </section>
-
-      {/* The three paths */}
-      {[0, 1, 2].map((p) => (
-        <section key={p} className="mb-8">
-          <div className="relative mb-3 overflow-hidden rounded-3xl" style={{ borderBottom: `5px solid ${PATH_COLORS[p]}` }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={art.land(p + 1)} alt="" className="aspect-[740/300] w-full object-cover object-bottom" loading="lazy" />
-            <div className="absolute left-3 top-3 flex items-center gap-2 rounded-2xl bg-white/90 px-3 py-1.5">
-              <span
-                className="flex h-7 w-7 items-center justify-center rounded-full text-sm font-extrabold text-white"
-                style={{ background: PATH_COLORS[p] }}
-              >
-                {p + 1}
-              </span>
-              <span className="leading-tight">
-                <span className="block text-[15px] font-extrabold">{s.paths[p]}</span>
-                <span className="block text-[11px] font-extrabold uppercase tracking-wider text-[#6B5A4E]">{LAND_NAMES[state.lang ?? "en"][p]}</span>
-              </span>
-            </div>
-          </div>
-          <ol className="space-y-2">
-            {Array.from({ length: 7 }, (_, i) => p * 7 + i + 1).map((d) => {
-              const st = dayStatus(state, d, preview);
-              const lesson = lessons.find((l) => l.day === d);
-              const color = PATH_COLORS[p];
-              const open = st === 'open' || st === 'done';
-              const inner = (
-                <div
-                  className={`flex items-center gap-3 rounded-2xl border-2 bg-white px-4 py-3 ${
-                    open ? '' : 'opacity-50'
-                  }`}
-                  style={{ borderColor: st === 'open' ? color : '#F1E6DC' }}
-                >
-                  <span
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-extrabold"
-                    style={
-                      st === 'done'
-                        ? { background: color, color: '#fff' }
-                        : { background: st === 'open' ? '#FFF1E6' : '#F5EFE9', color }
-                    }
-                  >
-                    {st === 'done' ? '✓' : open ? d : '🔒'}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-xs font-bold uppercase tracking-wide text-[#8A7B70]">
-                      {s.day} {d}
-                    </span>
-                    <span className="block truncate font-bold">{lesson?.title ?? ''}</span>
-                  </span>
+              <div className="min-w-0">
+                <div className="text-[12px] font-extrabold uppercase tracking-wider opacity-85">
+                  {s.day} {p * 7 + 1}–{p * 7 + 7} · {LAND_NAMES[state.lang ?? 'en'][p]}
                 </div>
-              );
-              return (
-                <li key={d}>
-                  {open ? <Link href={`/lead/day/${d}`}>{inner}</Link> : inner}
+                <div className="text-xl font-extrabold leading-tight">{s.paths[p]}</div>
+              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={art.land(p + 1)} alt="" className="h-14 w-20 shrink-0 rounded-xl border-2 border-white/60 object-cover" loading="lazy" />
+            </div>
+
+            <div className="relative mt-8">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={mascot.src}
+                alt=""
+                className="lead-bob pointer-events-none absolute left-1 top-24 w-[104px]"
+                loading="lazy"
+              />
+              <ol className="flex flex-col items-center gap-5">
+                {days.map((d, i) => {
+                  const st = dayStatus(state, d, preview);
+                  const open = st === 'open' || st === 'done';
+                  const isToday = d === day && st === 'open';
+                  const off = [0, 52, 78, 52, 0, -52, -78][i];
+                  const lesson = lessons.find((l) => l.day === d);
+                  const bg = st === 'done' ? color : isToday ? color : open ? color : '#E5E0DA';
+                  const node = (
+                    <span
+                      className={`relative flex h-[68px] w-[72px] items-center justify-center rounded-full ${isToday ? 'lead-pulse' : ''}`}
+                      style={{ background: bg, boxShadow: `0 6px 0 ${open ? shade(color) : '#C9C2BA'}` }}
+                      title={`${s.day} ${d} · ${lesson?.title ?? ''}`}
+                    >
+                      {st === 'done' ? (
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                      ) : open ? (
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" /></svg>
+                      ) : (
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="#AFA69C" aria-hidden><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z" /></svg>
+                      )}
+                    </span>
+                  );
+                  return (
+                    <li key={d} className={`relative ${isToday ? 'mt-9' : ''}`} style={{ transform: `translateX(${off}px)` }}>
+                      {isToday && (
+                        <span
+                          className="lead-bubble absolute -top-12 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-xl border-2 bg-white px-3 py-1.5 text-sm font-extrabold uppercase tracking-wider"
+                          style={{ borderColor: '#EFE6DD', color }}
+                        >
+                          {s.startLesson}
+                          <span className="absolute -bottom-[7px] left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-b-2 border-r-2 bg-white" style={{ borderColor: '#EFE6DD' }} />
+                        </span>
+                      )}
+                      {open ? (
+                        <Link href={`/lead/day/${d}`} aria-label={`${s.day} ${d}: ${lesson?.title ?? ''}`}>
+                          {node}
+                        </Link>
+                      ) : (
+                        node
+                      )}
+                    </li>
+                  );
+                })}
+                <li className="mt-1">
+                  <span
+                    className="flex h-[64px] w-[64px] items-center justify-center rounded-2xl"
+                    style={{ background: pathDone ? '#FCC419' : '#F1ECE6', boxShadow: `0 5px 0 ${pathDone ? '#D9A400' : '#DDD5CC'}` }}
+                    title={s.badges[p]}
+                  >
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill={pathDone ? '#fff' : '#BDB3A8'} aria-hidden><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V17h3v3H8v-3h3v-2.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3zm0 4H6v1a2 2 0 0 0 1 1.7zm10 0v2.7A2 2 0 0 0 18 8V7z" /></svg>
+                  </span>
                 </li>
-              );
-            })}
-          </ol>
-          <div className="mt-3 flex items-center gap-2 rounded-2xl bg-white/60 px-4 py-2 text-sm font-bold text-[#8A7B70]">
-            <span>🏅</span>
-            <span>{s.badges[p]}</span>
-            {[1, 2, 3, 4, 5, 6, 7].every((i) => state.done[p * 7 + i]) && <span className="ml-auto">✓</span>}
-          </div>
-        </section>
-      ))}
+              </ol>
+              <p className="mt-3 text-center text-[13px] font-extrabold uppercase tracking-wider text-[#A89A8E]">{s.badges[p]}</p>
+            </div>
+          </section>
+        );
+      })}
 
       {/* Account and language */}
       <Card className="mb-4">
