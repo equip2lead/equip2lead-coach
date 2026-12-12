@@ -18,7 +18,11 @@ export async function middleware(request: NextRequest) {
     }
     const path = url.pathname;
     if (path === '/') {
-      url.pathname = '/lead';
+      url.pathname = '/lead/welcome'; // landing page
+      return NextResponse.rewrite(url);
+    }
+    if (path === '/start') {
+      url.pathname = '/lead'; // the app itself
       return NextResponse.rewrite(url);
     }
     if (path === '/dashboard') {

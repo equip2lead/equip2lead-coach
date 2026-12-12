@@ -11,7 +11,14 @@ export default function Onboarding({
   onDone: (v: { lang: Lang; country: string; name: string }) => void;
 }) {
   const [step, setStep] = useState(0);
-  const [lang, setLang] = useState<Lang>('en');
+  // Start with the language picked on the landing page, if any.
+  const [lang, setLang] = useState<Lang>(() => {
+    try {
+      const l = localStorage.getItem('e2l-landing-lang');
+      if (l === 'en' || l === 'fr' || l === 'es') return l;
+    } catch {}
+    return 'en';
+  });
   const [country, setCountry] = useState('');
   const [name, setName] = useState('');
   const s = t(lang);

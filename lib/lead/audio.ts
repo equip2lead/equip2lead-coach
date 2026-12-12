@@ -4,7 +4,7 @@ import type { Lang } from './i18n';
 // File name pattern: E2L_P{path}_D{day}_{EN|FR|ES}.mp3
 const AVAILABLE: Record<Lang, number[]> = {
   en: [1, 2, 3, 4, 5, 6, 7],
-  fr: [],
+  fr: [1, 2, 3, 4, 5, 6, 7],
   es: [],
 };
 
