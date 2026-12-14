@@ -1,7 +1,7 @@
 {
   "name": "Lead in 21 · Equip2Lead",
   "short_name": "Lead in 21",
-  "description": "Free leadership lessons, five minutes a day, for 21 days.",
+  "description": "Everyone can lead. Free leadership lessons, five minutes a day, for 21 days. In English and French.",
   "id": "/lead",
   "start_url": "/lead",
   "scope": "/",
@@ -10,8 +10,78 @@
   "background_color": "#FFFFFF",
   "theme_color": "#F76707",
   "icons": [
-    { "src": "/lead/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/lead/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/lead/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "/lead/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/lead/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/lead/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "lang": "en",
+  "dir": "ltr",
+  "categories": [
+    "education",
+    "self-improvement",
+    "productivity"
+  ],
+  "prefer_related_applications": false,
+  "screenshots": [
+    {
+      "src": "/lead/shots/m_1_home.webp",
+      "sizes": "1080x1920",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Your path, day by day"
+    },
+    {
+      "src": "/lead/shots/m_3_decision.webp",
+      "sizes": "1080x1920",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Real leadership decisions"
+    },
+    {
+      "src": "/lead/shots/m_5_done.webp",
+      "sizes": "1080x1920",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Grow your baobab"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Today's lesson",
+      "short_name": "Lesson",
+      "url": "/lead",
+      "icons": [
+        {
+          "src": "/lead/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Learn from leaders",
+      "short_name": "Leaders",
+      "url": "/lead/leaders",
+      "icons": [
+        {
+          "src": "/lead/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }

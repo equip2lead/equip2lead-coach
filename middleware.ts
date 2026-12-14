@@ -4,7 +4,7 @@ import { updateSession } from '@/lib/supabase-middleware';
 // equip2lead.app is the free "Lead in 21" app. On that address people only
 // ever see the app (/lead) plus sign-in; coaching-site pages send them home.
 const APP_HOSTS = ['equip2lead.app', 'www.equip2lead.app'];
-const APP_ALLOWED = ['/lead', '/auth', '/api', '/_next', '/favicon', '/robots.txt'];
+const APP_ALLOWED = ['/lead', '/auth', '/api', '/_next', '/favicon', '/robots.txt', '/.well-known'];
 
 export async function middleware(request: NextRequest) {
   const host = (request.headers.get('host') || '').toLowerCase().split(':')[0];
