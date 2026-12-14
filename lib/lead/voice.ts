@@ -64,4 +64,4 @@ export function playZuri(key: VoiceKey, lang?: Lang | null) {
 }
 
 /** Zuri's longer spoken hello (landing page), by language. */
-export const ZURI_HELLO: Partial<Record<Lang, string>> = { en: `${BASE}/zuri_hello_EN.mp3` };
+export const ZURI_HELLO: Partial<Record<Lang, string>> = { en: `${BASE}/zuri_hello_EN.mp3`, fr: `${BASE}/zuri_hello_FR.mp3` };
