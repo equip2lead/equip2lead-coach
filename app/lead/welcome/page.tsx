@@ -537,6 +537,9 @@ export default function Landing() {
             <Link href="/lead/privacy" className="underline underline-offset-4">
               {({ en: 'Privacy', fr: 'Confidentialité', es: 'Privacidad' } as const)[lang]}
             </Link>
+            <Link href="/lead/terms" className="underline underline-offset-4">
+              {({ en: 'Terms', fr: 'Conditions', es: 'Condiciones' } as const)[lang]}
+            </Link>
             <span>English · Français · Español</span>
           </span>
         </div>

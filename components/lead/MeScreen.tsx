@@ -491,6 +491,9 @@ export default function MeScreen({ mode }: { mode: 'me' | 'settings' }) {
         <Link href="/lead/privacy" className="underline underline-offset-4">
           {s.privacy}
         </Link>
+        <Link href="/lead/terms" className="underline underline-offset-4">
+          {s.terms}
+        </Link>
         {isAdmin && (
           <Link href="/lead/admin" className="text-[#F76707] underline underline-offset-4">
             Admin
