@@ -248,23 +248,21 @@ export default function Landing() {
       <img src={src} alt="" className="h-full w-full object-cover object-top pt-6 lg:pt-8" />
     </div>
   );
-  // Two real screens: the learning path behind, a real decision with its consequence in front.
+  // Three real screens: listen (left), the celebration when a path is done (front), a real decision (right).
   const PhoneVisual = (
     <div className="relative h-[380px] lg:h-[600px]">
-      <div className="absolute inset-x-[2%] inset-y-[5%] rounded-[36px]" style={{ background: 'linear-gradient(140deg, #FFF3E3 0%, #FFE2C2 100%)' }} />
-      <Phone src={`/lead/shots/home-${shotLang}.webp`} className="left-[8%] top-[9%] h-[80%]" style={{ transform: 'rotate(-7deg)' }} />
-      <Phone src={`/lead/shots/scenario-${shotLang}.webp`} className="right-[8%] top-[3%] z-10 h-[92%]" style={{ transform: 'rotate(3deg)' }} />
-      <div className="absolute left-[1%] top-[3%] z-20 flex items-center gap-2 rounded-2xl bg-white px-3 py-2 shadow-[0_12px_28px_rgba(45,27,14,0.18)] lg:px-4 lg:py-3">
-        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#2F9E44] text-white lg:h-9 lg:w-9">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+      <div className="absolute inset-x-[2%] inset-y-[6%] rounded-[36px]" style={{ background: 'radial-gradient(circle at 50% 45%, #FFE3C4 0%, #FFF1E2 60%, #FFF8F0 100%)' }} />
+      <Phone src={`/lead/shots/insight-${shotLang}.webp`} className="left-[3%] top-[13%] h-[72%]" style={{ transform: 'rotate(-9deg)' }} />
+      <Phone src={`/lead/shots/scenario-${shotLang}.webp`} className="right-[3%] top-[13%] h-[72%]" style={{ transform: 'rotate(9deg)' }} />
+      <Phone src={`/lead/shots/done-${shotLang}.webp`} className="left-1/2 top-[2%] z-10 h-[92%] -translate-x-1/2" />
+      <div className="absolute left-0 top-[6%] z-20 flex items-center gap-2 rounded-2xl bg-white px-3 py-2 text-[12px] font-black shadow-[0_12px_28px_rgba(45,27,14,0.18)] lg:px-4 lg:py-2.5 lg:text-[15px]">
+        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#12B886] text-white lg:h-9 lg:w-9" aria-hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
         </span>
-        <div className="leading-tight">
-          <div className="text-[12px] font-black lg:text-[15px]">{L.shotDone}</div>
-          <div className="mt-0.5 inline-block rounded-full px-2 py-px text-[10px] font-black lg:text-[11px]" style={{ background: '#FFE8A3', color: C.ink }}>{L.shotPath}</div>
-        </div>
+        {L.chipListen}
       </div>
-      <div className="absolute bottom-[3%] left-[3%] z-20 rounded-2xl px-3 py-2 text-[12px] font-black text-white shadow-[0_12px_28px_rgba(45,27,14,0.25)] lg:px-4 lg:py-2.5 lg:text-[15px]" style={{ background: C.ink }}>
-        🔥 {L.shotStreak}
+      <div className="absolute bottom-[5%] right-0 z-20 flex items-center gap-2 rounded-2xl px-3 py-2 text-[12px] font-black text-white shadow-[0_12px_28px_rgba(45,27,14,0.25)] lg:px-4 lg:py-2.5 lg:text-[15px]" style={{ background: C.ink }}>
+        <span aria-hidden>🤔</span> {L.chipDecide}
       </div>
     </div>
   );
