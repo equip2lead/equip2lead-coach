@@ -1,16 +1,22 @@
 import type { Metadata, Viewport } from 'next';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://equip2lead.app'),
   title: 'Lead in 21 · Equip2Lead',
-  description: 'Five minutes a day for 21 days to grow as a leader. Free, in English, French and Spanish.',
+  description: 'Everyone can lead. Five minutes a day for 21 days to grow as a leader. 100% free, in English and French (Spanish coming soon).',
   manifest: '/lead/manifest.webmanifest',
   icons: { icon: '/lead/icon-192.png', apple: '/lead/apple-touch-icon.png' },
   appleWebApp: { capable: true, title: 'Lead in 21', statusBarStyle: 'default' },
+  // The picture people see when the link is shared on WhatsApp, Facebook, LinkedIn…
   openGraph: {
-    title: 'Lead in 21 · Equip2Lead',
-    description: 'Five minutes a day for 21 days to grow as a leader.',
+    title: 'Everyone can lead · Lead in 21',
+    description: '21 days · 5 minutes a day · 100% free. Tout le monde peut diriger.',
+    url: 'https://equip2lead.app',
+    siteName: 'Equip2Lead',
     type: 'website',
+    images: [{ url: '/lead/og-en.jpg', width: 1200, height: 630, alt: 'Everyone can lead. Equip2Lead' }],
   },
+  twitter: { card: 'summary_large_image', images: ['/lead/og-en.jpg'] },
 };
 
 export const viewport: Viewport = {
