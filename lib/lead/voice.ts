@@ -19,7 +19,7 @@ export type VoiceKey =
   | 'alldone'; // Day 21
 
 export const VOICE: Record<Lang, Partial<Record<VoiceKey, number>>> = {
-  en: {},
+  en: { welcome: 1, start: 3, correct: 4, tryagain: 3, sayit: 2, daydone: 3, streak3: 1, streak7: 1, pathdone: 1 },
   fr: {},
   es: {},
 };
@@ -62,3 +62,6 @@ export function playZuri(key: VoiceKey, lang?: Lang | null) {
     current.play().catch(() => {});
   } catch {}
 }
+
+/** Zuri's longer spoken hello (landing page), by language. */
+export const ZURI_HELLO: Partial<Record<Lang, string>> = { en: `${BASE}/zuri_hello_EN.mp3` };

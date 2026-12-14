@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { Baobab } from '@/components/lead/ui';
 import { LANGS, SOON, flag, langReady, type Lang } from '@/lib/lead/i18n';
 import InstallButton from '@/components/lead/InstallButton';
+import HearZuri from '@/components/lead/HearZuri';
 import HeroCarousel, { type HeroSlide } from '@/components/lead/HeroCarousel';
 import { LANDING } from '@/lib/lead/landing';
 import { currentDay, loadState, type LeadState } from '@/lib/lead/progress';
@@ -209,6 +210,9 @@ export default function Landing() {
       <div className="absolute inset-0 flex items-center justify-center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/lead/art/zuri-fly.webp" alt="Zuri the weaver bird flying" className="e2l-fly w-[74%] max-w-[470px] object-contain" />
+      </div>
+      <div className="absolute bottom-4 left-1/2 z-10 -translate-x-1/2 lg:bottom-10">
+        <HearZuri lang={lang} />
       </div>
     </div>
   );
@@ -435,12 +439,14 @@ export default function Landing() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/lead/art/zuri.webp" alt="Zuri" className="h-24 w-auto" loading="lazy" />
               <figcaption className="text-[13px] font-extrabold" style={{ color: C.muted }}>{L.zuriNote}</figcaption>
+              <HearZuri lang={lang} />
             </figure>
           </div>
           <p className="m-0 hidden items-center gap-3 text-base font-extrabold lg:flex" style={{ color: C.muted }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/lead/art/zuri.webp" alt="Zuri" className="h-14 w-auto" loading="lazy" />
             {L.zuriNote}
+            <HearZuri lang={lang} className="ml-2" />
           </p>
         </div>
       </section>

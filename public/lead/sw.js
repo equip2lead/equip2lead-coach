@@ -1,6 +1,6 @@
 // Lead in 21 service worker: offline lessons + daily reminder notifications.
 // Pages: network first, saved copy when offline. Pictures, audio and app code: saved copy first.
-const VERSION = 'lead-v3';
+const VERSION = 'lead-v4';
 const STATIC = `${VERSION}-static`;
 const AUDIO = `${VERSION}-audio`;
 const PAGES = `${VERSION}-pages`;
@@ -27,7 +27,7 @@ const isStatic = (u) =>
     (u.pathname.startsWith('/_next/static/') || /^\/lead\/(art|shots|icon|badge|apple-touch|og-|baobab)/.test(u.pathname) || /\.(webp|png|jpg|svg|woff2?)$/.test(u.pathname))) ||
   u.hostname === 'fonts.googleapis.com' ||
   u.hostname === 'fonts.gstatic.com';
-const isAudio = (u) => u.origin === self.location.origin && u.pathname.startsWith('/lead/audio/');
+const isAudio = (u) => u.origin === self.location.origin && (u.pathname.startsWith('/lead/audio/') || u.pathname.startsWith('/lead/voice/'));
 const isAppPage = (u) => u.origin === self.location.origin && (u.pathname === '/' || u.pathname.startsWith('/lead') || u.pathname === '/start');
 
 async function cacheFirst(req, name) {
