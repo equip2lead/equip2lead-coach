@@ -7,6 +7,7 @@ import { LANGS, SOON, flag, langReady, type Lang } from '@/lib/lead/i18n';
 import HeroCarousel, { type HeroSlide } from '@/components/lead/HeroCarousel';
 import { LANDING } from '@/lib/lead/landing';
 import { currentDay, loadState, type LeadState } from '@/lib/lead/progress';
+import { createClient } from '@/lib/supabase/client';
 
 // Main landing: the V4 design on a white background, with a swiping 3-slide hero (Dec 2026).
 // Frozen copies: /lead/welcome-v4-white (single hero),
@@ -99,15 +100,22 @@ function StoreButtons({ L, center = false }: { L: (typeof LANDING)['en']; center
 export default function Landing() {
   const [lang, setLang] = useState<Lang>('en');
   const [state, setState] = useState<LeadState | null>(null);
+  // Only greet people by name and offer "Continue Day N" once they are signed in.
+  // A shared or borrowed phone must not show someone else's name on the public page.
+  const [signedIn, setSignedIn] = useState(false);
 
   useEffect(() => {
     const s = loadState();
     setState(s);
     setLang(s.lang && langReady(s.lang) ? s.lang : guessLang());
+    createClient()
+      .auth.getSession()
+      .then(({ data }) => setSignedIn(!!data.session))
+      .catch(() => {});
   }, []);
 
   const L = LANDING[lang];
-  const started = !!state?.lang;
+  const started = signedIn && !!state?.lang;
   const day = state ? currentDay(state) : 1;
 
   const chooseLang = (l: Lang) => {
@@ -230,24 +238,32 @@ export default function Landing() {
   );
 
   const shotLang = lang === 'fr' ? 'fr' : 'en';
+  const Phone = ({ src, className, style }: { src: string; className: string; style?: React.CSSProperties }) => (
+    <div
+      className={`absolute overflow-hidden rounded-[30px] border-[7px] border-[#1E1A17] bg-white shadow-[0_24px_48px_rgba(45,27,14,0.28)] lg:rounded-[44px] lg:border-[10px] ${className}`}
+      style={{ aspectRatio: '390 / 800', ...style }}
+    >
+      <div className="absolute left-1/2 top-1.5 z-10 h-4 w-[34%] -translate-x-1/2 rounded-full bg-[#1E1A17] lg:top-2 lg:h-5" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt="" className="h-full w-full object-cover object-top pt-6 lg:pt-8" />
+    </div>
+  );
+  // Two real screens: the learning path behind, a real decision with its consequence in front.
   const PhoneVisual = (
-    <div className="relative flex h-[380px] items-center justify-center lg:h-[600px]">
-      <div className="absolute inset-x-[4%] inset-y-[6%] rounded-[36px]" style={{ background: 'linear-gradient(140deg, #FFF3E3 0%, #FFE2C2 100%)' }} />
-      <div className="relative h-[94%] overflow-hidden rounded-[40px] border-[9px] border-[#1E1A17] bg-white shadow-[0_24px_48px_rgba(45,27,14,0.28)] lg:rounded-[52px] lg:border-[12px]" style={{ aspectRatio: '390 / 800' }}>
-        <div className="absolute left-1/2 top-2 z-10 h-5 w-[34%] -translate-x-1/2 rounded-full bg-[#1E1A17]" />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/lead/shots/home-${shotLang}.webp`} alt="" className="h-full w-full object-cover object-top pt-7 lg:pt-9" />
-      </div>
-      <div className="absolute right-[2%] top-[14%] flex items-center gap-2.5 rounded-2xl bg-white px-3.5 py-2.5 shadow-[0_12px_28px_rgba(45,27,14,0.18)] lg:right-[4%] lg:px-4 lg:py-3">
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2F9E44] text-white lg:h-10 lg:w-10">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+    <div className="relative h-[380px] lg:h-[600px]">
+      <div className="absolute inset-x-[2%] inset-y-[5%] rounded-[36px]" style={{ background: 'linear-gradient(140deg, #FFF3E3 0%, #FFE2C2 100%)' }} />
+      <Phone src={`/lead/shots/home-${shotLang}.webp`} className="left-[8%] top-[9%] h-[80%]" style={{ transform: 'rotate(-7deg)' }} />
+      <Phone src={`/lead/shots/scenario-${shotLang}.webp`} className="right-[8%] top-[3%] z-10 h-[92%]" style={{ transform: 'rotate(3deg)' }} />
+      <div className="absolute left-[1%] top-[3%] z-20 flex items-center gap-2 rounded-2xl bg-white px-3 py-2 shadow-[0_12px_28px_rgba(45,27,14,0.18)] lg:px-4 lg:py-3">
+        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#2F9E44] text-white lg:h-9 lg:w-9">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
         </span>
         <div className="leading-tight">
-          <div className="text-[13px] font-black lg:text-[15px]">{L.shotDone}</div>
-          <div className="mt-0.5 inline-block rounded-full px-2 py-px text-[11px] font-black" style={{ background: '#FFE8A3', color: C.ink }}>{L.shotPath}</div>
+          <div className="text-[12px] font-black lg:text-[15px]">{L.shotDone}</div>
+          <div className="mt-0.5 inline-block rounded-full px-2 py-px text-[10px] font-black lg:text-[11px]" style={{ background: '#FFE8A3', color: C.ink }}>{L.shotPath}</div>
         </div>
       </div>
-      <div className="absolute bottom-[12%] left-[2%] rounded-2xl px-3.5 py-2.5 text-[13px] font-black text-white shadow-[0_12px_28px_rgba(45,27,14,0.25)] lg:left-[4%] lg:text-[15px]" style={{ background: C.ink }}>
+      <div className="absolute bottom-[3%] left-[3%] z-20 rounded-2xl px-3 py-2 text-[12px] font-black text-white shadow-[0_12px_28px_rgba(45,27,14,0.25)] lg:px-4 lg:py-2.5 lg:text-[15px]" style={{ background: C.ink }}>
         🔥 {L.shotStreak}
       </div>
     </div>
@@ -337,7 +353,7 @@ export default function Landing() {
             )}
           </div>
           {!started && (
-            <Link href="/auth?redirect=/lead" className="text-center text-[15px] font-black lg:text-left" style={{ color: C.button }}>
+            <Link href="/lead/signin?next=/lead" className="text-center text-[15px] font-black lg:text-left" style={{ color: C.button }}>
               {L.haveAccount}
             </Link>
           )}

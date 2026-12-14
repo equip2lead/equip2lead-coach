@@ -226,6 +226,18 @@ export default function MePage() {
         </div>
       </Card>
 
+      {/* My journey */}
+      <Link href="/lead/journey" className="block">
+        <Card className="flex items-center gap-4">
+          <span className="text-3xl" aria-hidden>📖</span>
+          <div className="flex-1">
+            <h2 className="text-lg font-black">{s.journey}</h2>
+            <p className="text-[13px] font-bold text-[#8A7B70]">{s.journeyOf(Object.keys(state.done).length)}</p>
+          </div>
+          <span className="text-2xl font-black text-[#F76707]" aria-hidden>›</span>
+        </Card>
+      </Link>
+
       {/* Certificate */}
       <Card className="flex items-center gap-4">
         <span className="text-3xl" aria-hidden>

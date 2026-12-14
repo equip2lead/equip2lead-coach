@@ -56,13 +56,24 @@ export default function LessonFlow({
     setN((i) => Math.min(i + 1, steps.length - 1));
     window.scrollTo({ top: 0 });
   };
+  const prev = () => {
+    setN((i) => Math.max(i - 1, 0));
+    window.scrollTo({ top: 0 });
+  };
 
   return (
     <div className="flex min-h-screen flex-col px-5 pb-8 pt-4">
       {/* progress bar */}
       <div className="mb-5 flex items-center gap-3">
-        <Link href="/lead" aria-label={s.back} className="text-2xl font-bold text-[#B9AA9D]">
-          ×
+        <Link
+          href="/lead"
+          aria-label={s.backHome}
+          title={s.backHome}
+          className="-ml-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#8A7B70] active:bg-[#F4EEE8]"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden>
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
         </Link>
         <div className="h-4 flex-1 overflow-hidden rounded-full bg-[#F1E6DC]">
           <div
@@ -75,8 +86,19 @@ export default function LessonFlow({
         </span>
       </div>
 
-      <div className="mb-1 text-xs font-extrabold uppercase tracking-wider" style={{ color }}>
-        {s.day} {lesson.day} · {stepLabel(step, s)}
+      <div className="mb-1 flex min-h-[32px] items-center justify-between gap-2">
+        <span className="text-xs font-extrabold uppercase tracking-wider" style={{ color }}>
+          {s.day} {lesson.day} · {stepLabel(step, s)}
+        </span>
+        {n > 0 && (
+          <button
+            type="button"
+            onClick={prev}
+            className="-mr-2 flex min-h-[40px] items-center gap-1 rounded-full px-3 text-sm font-extrabold text-[#8A7B70] active:bg-[#F4EEE8]"
+          >
+            <span aria-hidden className="text-lg leading-none">‹</span> {s.prevStep}
+          </button>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col">
@@ -123,11 +145,7 @@ export default function LessonFlow({
                 </p>
               </Card>
             )}
-            {lesson.closing && (
-              <p className="mt-5 rounded-2xl p-4 text-[16px] font-semibold leading-relaxed" style={{ background: '#FFF1E6' }}>
-                <Rich text={lesson.closing} />
-              </p>
-            )}
+            {lesson.closing && <SeedCard text={lesson.closing} label={s.seed} color={color} />}
             <div className="mt-auto pt-8">
               <Button color={color} onClick={() => next()}>
                 {s.continue}
@@ -336,4 +354,36 @@ function NextTimeline({ beats, good, label }: { beats: { when: string; what: str
       <style>{`@keyframes e2lfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}`}</style>
     </div>
   );
+}
+
+// "Seed for today": the one thing to keep from the teaching, as a bold card.
+// The baobab grows from seeds; each day plants one.
+function SeedCard({ text, label, color }: { text: string; label: string; color: string }) {
+  return (
+    <div className="relative mt-8">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={art.zuri()} alt="" className="pointer-events-none absolute -top-9 right-2 z-10 h-[72px] w-[78px] object-contain drop-shadow-md" />
+      <div
+        className="relative overflow-hidden rounded-[28px] px-5 pb-6 pt-5 text-white"
+        style={{ background: `linear-gradient(150deg, ${color} 0%, ${shadeHex(color, -28)} 100%)`, boxShadow: `0 6px 0 ${shadeHex(color, -45)}` }}
+      >
+        <svg className="pointer-events-none absolute -bottom-6 -right-4 h-36 w-36 opacity-15" viewBox="0 0 24 24" fill="#fff" aria-hidden>
+          <path d="M12 22c-.6 0-1-.4-1-1v-6.2C7.6 14.3 5 11.5 5 8c0-.6.4-1 1-1 3 0 5.4 1.8 6 4.4C12.6 8.8 15 7 18 7c.6 0 1 .4 1 1 0 3.5-2.6 6.3-6 6.8V21c0 .6-.4 1-1 1z" />
+        </svg>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-[12px] font-black uppercase tracking-wider">
+          <span aria-hidden>🌱</span> {label}
+        </span>
+        <p className="relative mt-3 text-[20px] font-extrabold leading-snug [&_strong]:text-[#FFE8A3]">
+          <Rich text={text} />
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function shadeHex(hex: string, pct: number) {
+  const n = parseInt(hex.slice(1), 16);
+  const f = (c: number) => Math.max(0, Math.min(255, Math.round(c + (pct / 100) * (pct < 0 ? c : 255 - c))));
+  const r = f(n >> 16), g = f((n >> 8) & 255), b = f(n & 255);
+  return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, '0')}`;
 }

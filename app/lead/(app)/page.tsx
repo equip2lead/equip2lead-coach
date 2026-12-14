@@ -106,15 +106,25 @@ export default function LeadHome() {
           </span>
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
-          <span className="flex items-center gap-1 rounded-full bg-white px-2.5 py-1 shadow-[0_2px_0_#EFE6DD]" title={`${s.yourBaobab} · ${s.stages[baobabStage(state)]}`}>
+          <Link href="/lead/journey" className="flex items-center gap-1 rounded-full bg-white px-2.5 py-1 shadow-[0_2px_0_#EFE6DD]" title={`${s.yourBaobab} · ${s.stages[baobabStage(state)]}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={art.baobab(baobabStage(state))} alt="" className="h-6 w-6" />
             <span className="text-sm font-extrabold text-[#2F9E44]">{Object.keys(state.done).length}/21</span>
-          </span>
+          </Link>
           <Stat icon="🔥" value={streak(state)} label={s.streak} color="#F97316" />
           <Stat icon="⭐" value={totalXp(state)} label={s.xp} color={GOLD} />
         </div>
       </header>
+      {Object.keys(state.done).length > 0 && (
+        <Link
+          href="/lead/journey"
+          className="mb-5 flex items-center gap-3 rounded-2xl border-2 border-[#EFE6DD] bg-white px-4 py-3 font-extrabold shadow-[0_3px_0_#EFE6DD]"
+        >
+          <span className="text-xl" aria-hidden>📖</span>
+          <span className="flex-1">{ta(state.lang!).journey}</span>
+          <span className="text-sm font-black text-[#8A7B70]">{ta(state.lang!).journeyOf(Object.keys(state.done).length)} ›</span>
+        </Link>
+      )}
 
       {/* Yesterday's action: did you do it? */}
       {checkDay && checkLesson && (
