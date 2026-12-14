@@ -20,7 +20,7 @@ export type VoiceKey =
 
 export const VOICE: Record<Lang, Partial<Record<VoiceKey, number>>> = {
   en: { welcome: 1, start: 3, correct: 4, tryagain: 3, sayit: 2, daydone: 3, streak3: 1, streak7: 1, pathdone: 1, alldone: 1 },
-  fr: { welcome: 1, start: 3, correct: 4, tryagain: 3, sayit: 2, daydone: 3, streak3: 1, streak7: 1, pathdone: 1 },
+  fr: { welcome: 1, start: 3, correct: 4, tryagain: 3, sayit: 2, daydone: 3, streak3: 1, streak7: 1, pathdone: 1, alldone: 1 },
   es: {},
 };
 
