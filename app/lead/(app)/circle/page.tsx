@@ -44,6 +44,11 @@ export default function CirclePage() {
   useEffect(() => {
     const s = loadState();
     if (!s.lang) {
+      // New person opening an invite link: keep the code, set up first, then come back here.
+      const j0 = new URLSearchParams(window.location.search).get('join');
+      try {
+        if (j0) localStorage.setItem('e2l-join', j0.toUpperCase().slice(0, 6));
+      } catch {}
       window.location.replace('/lead');
       return;
     }

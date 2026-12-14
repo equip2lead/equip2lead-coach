@@ -69,6 +69,13 @@ export default function LeadHome() {
           setState(next);
           syncWithAccount(next);
           trackEvent('onboard', { lang, country });
+          try {
+            const j = localStorage.getItem('e2l-join');
+            if (j) {
+              localStorage.removeItem('e2l-join');
+              window.location.href = `/lead/circle?join=${j}`;
+            }
+          } catch {}
           playZuri('welcome', lang);
         }}
       />
