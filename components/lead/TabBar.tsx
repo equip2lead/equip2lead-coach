@@ -58,8 +58,32 @@ export default function TabBar() {
   ];
   return (
     <>
-      <div className="h-20" aria-hidden />
-      <nav className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-[#EFE6DD] bg-white pb-[env(safe-area-inset-bottom)]">
+      {/* Computer: a left sidebar, like Duolingo on the web */}
+      <aside className="fixed left-0 top-0 z-30 hidden h-full w-60 flex-col border-r-2 border-[#EFE6DD] bg-white px-4 py-6 lg:flex xl:w-64">
+        <Link href="/" className="mb-8 flex items-center gap-2 px-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/lead/icon-192.png" alt="" className="h-9 w-9 rounded-xl" />
+          <span className="text-xl font-black tracking-tight text-[#2D1B0E]">
+            Equip<span style={{ color: ORANGE }}>2</span>Lead
+          </span>
+        </Link>
+        <nav className="flex flex-col gap-1.5" aria-label="Main">
+          {tabs.map((t) => (
+            <Link
+              key={t.href}
+              href={t.href}
+              aria-current={t.on ? 'page' : undefined}
+              className="flex items-center gap-4 rounded-2xl border-2 px-3 py-2.5 text-[15px] font-extrabold uppercase tracking-wider"
+              style={t.on ? { borderColor: '#FFD8B5', background: '#FFF4E6', color: ORANGE } : { borderColor: 'transparent', color: '#8A7B70' }}
+            >
+              <Icon name={t.icon} on={t.on} />
+              {t.label}
+            </Link>
+          ))}
+        </nav>
+      </aside>
+      <div className="h-20 lg:hidden" aria-hidden />
+      <nav className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-[#EFE6DD] bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
         <div className="mx-auto flex max-w-md">
           {tabs.map((t) => (
             <Link

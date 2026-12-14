@@ -20,7 +20,7 @@ export default function DayPage({ params }: { params: { day: string } }) {
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [distractors, setDistractors] = useState<string[]>([]);
   const [result, setResult] = useState<LessonResult | null>(null);
-  const [blocked, setBlocked] = useState(false);
+  const [blocked, setBlocked] = useState<false | 'locked' | 'tomorrow'>(false);
   const [signedIn, setSignedIn] = useState(true);
 
   useEffect(() => {
@@ -33,7 +33,7 @@ export default function DayPage({ params }: { params: { day: string } }) {
     const preview = sessionStorage.getItem('e2l-preview') === '1';
     const st = dayStatus(s, day, preview);
     if (!(day >= 1 && day <= 21) || st === 'locked' || st === 'tomorrow') {
-      setBlocked(true);
+      setBlocked(st === 'tomorrow' ? 'tomorrow' : 'locked');
     } else {
       trackEvent('day_start', { day, lang: s.lang, country: s.country });
     }
@@ -56,7 +56,7 @@ export default function DayPage({ params }: { params: { day: string } }) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
         <Baobab size={72} />
-        <p className="mt-6 text-lg font-bold">{s.tomorrow}</p>
+        <p className="mt-6 text-lg font-bold">{blocked === 'tomorrow' ? s.tomorrow : s.lockedFirst(Math.max(1, Math.min(21, day) - 1))}</p>
         <div className="mt-8 w-full">
           <Link href="/lead" className="block rounded-2xl bg-[#F97316] px-5 py-4 font-extrabold text-white">
             {s.backHome}

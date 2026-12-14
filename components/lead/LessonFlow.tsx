@@ -48,6 +48,7 @@ export default function LessonFlow({
     { kind: 'reflection' },
     { kind: 'proverb' },
   ];
+  const [leaving, setLeaving] = useState(false);
   const [n, setN] = useState(0);
   const [xp, setXp] = useState(0);
   const [note, setNote] = useState('');
@@ -67,8 +68,9 @@ export default function LessonFlow({
     <div className="flex min-h-screen flex-col px-5 pb-8 pt-4">
       {/* progress bar */}
       <div className="mb-5 flex items-center gap-3">
-        <Link
-          href="/lead"
+        <button
+          type="button"
+          onClick={() => (n === 0 ? (window.location.href = '/lead') : setLeaving(true))}
           aria-label={s.backHome}
           title={s.backHome}
           className="-ml-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#8A7B70] active:bg-[#F4EEE8]"
@@ -76,7 +78,31 @@ export default function LessonFlow({
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden>
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
-        </Link>
+        </button>
+        {leaving && (
+          <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center" onClick={() => setLeaving(false)}>
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={s.leaveTitle}
+              className="w-full max-w-md rounded-t-3xl bg-white p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center sm:rounded-3xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={art.zuri()} alt="" className="mx-auto h-24 w-24 object-contain" />
+              <h2 className="mt-2 text-xl font-extrabold">{s.leaveTitle}</h2>
+              <p className="mt-1 font-bold text-[#8A7B70]">{s.leaveBody}</p>
+              <div className="mt-6 space-y-2">
+                <Button color={color} onClick={() => setLeaving(false)}>
+                  {s.leaveStay}
+                </Button>
+                <Link href="/lead" className="block py-3 font-extrabold uppercase tracking-wider text-[#E03131]">
+                  {s.leaveGo}
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
         <div className="h-4 flex-1 overflow-hidden rounded-full bg-[#F1E6DC]">
           <div
             className="h-full rounded-full transition-all duration-500"
@@ -235,12 +261,7 @@ export default function LessonFlow({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={art.proverb} alt="" className="mb-4 aspect-[600/260] w-full rounded-3xl object-cover" />
             <div className="flex flex-1 flex-col justify-center gap-4">
-              <blockquote
-                className="w-full rounded-3xl p-7 text-center font-serif text-2xl leading-snug text-white"
-                style={{ background: color }}
-              >
-                {lesson.proverb}
-              </blockquote>
+              <ProverbCard text={lesson.proverb} color={color} />
               {LEADERS_WORDS[lesson.day] && (
                 <figure className="m-0 rounded-3xl bg-[#FFF4E6] p-5">
                   <div className="text-xs font-extrabold uppercase tracking-wider text-[#F76707]">{s.leadersWords}</div>
@@ -399,4 +420,17 @@ function shadeHex(hex: string, pct: number) {
   const f = (c: number) => Math.max(0, Math.min(255, Math.round(c + (pct / 100) * (pct < 0 ? c : 255 - c))));
   const r = f(n >> 16), g = f((n >> 8) & 255), b = f(n & 255);
   return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, '0')}`;
+}
+
+// The proverb on its own, large; its origin ("Ethiopian proverb") as a small caption below.
+function ProverbCard({ text, color }: { text: string; color: string }) {
+  const m = text.match(/^(.*?)\s*\(([^()]{3,60})\)\s*\.?$/);
+  const quote = (m ? m[1] : text).trim();
+  const origin = m ? m[2] : null;
+  return (
+    <figure className="m-0 w-full rounded-3xl p-7 text-center text-white" style={{ background: color }}>
+      <blockquote className="m-0 font-serif text-2xl leading-snug">{quote}</blockquote>
+      {origin && <figcaption className="mt-3 text-sm font-extrabold uppercase tracking-wider text-white/80">{origin}</figcaption>}
+    </figure>
+  );
 }

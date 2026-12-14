@@ -192,7 +192,11 @@ export default function MePage() {
       {/* Profile */}
       <header className="flex items-center gap-4">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={art.baobab(baobabStage(state))} alt="" className="h-20 w-20 rounded-full bg-[#FFF4E6] object-contain p-1" />
+        <img
+          src={baobabStage(state) === 0 ? art.zuri() : art.baobab(baobabStage(state))}
+          alt=""
+          className="h-20 w-20 rounded-full bg-[#FFF4E6] object-contain p-1"
+        />
         <div className="min-w-0">
           <h1 className="truncate text-2xl font-black">{state.name || s.me}</h1>
           <p className="text-[15px] font-bold text-[#8A7B70]">
@@ -217,6 +221,18 @@ export default function MePage() {
         ))}
       </div>
 
+      {/* My journey */}
+      <Link href="/lead/journey" className="block">
+        <Card className="flex items-center gap-4">
+          <span className="text-3xl" aria-hidden>📖</span>
+          <div className="flex-1">
+            <h2 className="text-lg font-black">{s.journey}</h2>
+            <p className="text-[13px] font-bold text-[#8A7B70]">{s.journeyOf(Object.keys(state.done).length)}</p>
+          </div>
+          <span className="text-2xl font-black text-[#F76707]" aria-hidden>›</span>
+        </Card>
+      </Link>
+
       {/* Badges */}
       <Card>
         <h2 className="mb-4 text-lg font-black">{s.badgesTitle}</h2>
@@ -231,18 +247,6 @@ export default function MePage() {
           ))}
         </div>
       </Card>
-
-      {/* My journey */}
-      <Link href="/lead/journey" className="block">
-        <Card className="flex items-center gap-4">
-          <span className="text-3xl" aria-hidden>📖</span>
-          <div className="flex-1">
-            <h2 className="text-lg font-black">{s.journey}</h2>
-            <p className="text-[13px] font-bold text-[#8A7B70]">{s.journeyOf(Object.keys(state.done).length)}</p>
-          </div>
-          <span className="text-2xl font-black text-[#F76707]" aria-hidden>›</span>
-        </Card>
-      </Link>
 
       {/* Certificate */}
       <Card className="flex items-center gap-4">

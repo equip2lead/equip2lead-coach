@@ -32,6 +32,7 @@ export default function LeadHome() {
   const [signedIn, setSignedIn] = useState(false);
   const [preview, setPreview] = useState(false);
   const [thanks, setThanks] = useState(false);
+  const [hint, setHint] = useState<{ d: number; text: string } | null>(null);
 
   useEffect(() => {
     const s = loadState();
@@ -229,7 +230,7 @@ export default function LeadHome() {
                     </span>
                   );
                   return (
-                    <li key={d} className={`relative ${isToday ? 'mt-9' : ''}`} style={{ transform: `translateX(${off}px)` }}>
+                    <li key={d} className={`relative ${isToday ? 'mt-9' : ''} ${hint?.d === d ? 'z-30' : ''}`} style={{ transform: `translateX(${off}px)` }}>
                       {isToday && (
                         <span
                           className="lead-bubble absolute -top-12 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-xl border-2 bg-white px-3 py-1.5 text-sm font-extrabold uppercase tracking-wider"
@@ -244,7 +245,25 @@ export default function LeadHome() {
                           {node}
                         </Link>
                       ) : (
-                        node
+                        <button
+                          type="button"
+                          aria-label={`${s.day} ${d}: ${st === 'tomorrow' ? s.tomorrow : s.lockedFirst(d - 1)}`}
+                          onClick={() => {
+                            setHint({ d, text: st === 'tomorrow' ? s.tomorrow : s.lockedFirst(d - 1) });
+                            window.setTimeout(() => setHint((h) => (h?.d === d ? null : h)), 2800);
+                          }}
+                        >
+                          {node}
+                        </button>
+                      )}
+                      {hint?.d === d && (
+                        <span
+                          role="status"
+                          className="absolute left-1/2 top-full z-20 mt-3 w-56 -translate-x-1/2 rounded-2xl bg-[#2D1B0E] px-4 py-3 text-center text-sm font-extrabold leading-snug text-white shadow-lg"
+                        >
+                          {`${s.day} ${d} · ${lesson?.title ?? ''}`}
+                          <span className="mt-1 block font-bold text-[#FFE8A3]">{hint.text}</span>
+                        </span>
                       )}
                     </li>
                   );
