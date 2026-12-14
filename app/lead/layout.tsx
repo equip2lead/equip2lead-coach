@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Analytics } from '@vercel/analytics/next';
+import Offline from '@/components/lead/Offline';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://equip2lead.app'),
@@ -37,6 +38,7 @@ export default function LeadLayout({ children }: { children: React.ReactNode }) 
       />
       {children}
       <Analytics />
+      <Offline />
     </div>
   );
 }

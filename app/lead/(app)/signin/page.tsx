@@ -127,9 +127,6 @@ export default function SignIn() {
           {mode === 'signin' && <button onClick={() => (setMode('create'), setMsg(null))}>{s.newHere}</button>}
           {mode === 'signin' && <button onClick={() => (setMode('forgot'), setMsg(null))}>{s.forgotPin}</button>}
           {mode === 'forgot' && <button onClick={() => (setMode('signin'), setMsg(null))}>‹ {s.signIn}</button>}
-          <Link href="/auth?redirect=/lead/me" className="text-[#8A7B70]">
-            {s.useEmail}
-          </Link>
           <Link href="/lead/privacy" className="text-[13px] font-bold text-[#AFA69C] underline underline-offset-4">
             🔒 {s.privacyNote}
           </Link>

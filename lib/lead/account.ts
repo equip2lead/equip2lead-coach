@@ -108,7 +108,7 @@ export async function setBackupEmail(email: string): Promise<AuthResult> {
 export async function emailSignInLink(email: string) {
   const { error } = await createClient().auth.signInWithOtp({
     email: email.trim(),
-    options: { shouldCreateUser: false, emailRedirectTo: `${window.location.origin}/lead/me?newpin=1` },
+    options: { shouldCreateUser: false, emailRedirectTo: `${window.location.origin}/lead/settings?newpin=1` },
   });
   return !error;
 }

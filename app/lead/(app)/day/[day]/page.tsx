@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { trackEvent } from '@/lib/lead/track';
 import { playZuri } from '@/lib/lead/voice';
+import { makeShareCard, shareOrDownload } from '@/lib/lead/shareCard';
 import { audioSrc } from '@/lib/lead/audio';
 import { art } from '@/lib/lead/art';
 import LessonFlow, { type LessonResult } from '@/components/lead/LessonFlow';
@@ -20,6 +21,8 @@ export default function DayPage({ params }: { params: { day: string } }) {
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [distractors, setDistractors] = useState<string[]>([]);
   const [result, setResult] = useState<LessonResult | null>(null);
+  const [sharing, setSharing] = useState(false);
+  const [shareMsg, setShareMsg] = useState<string | null>(null);
   const [blocked, setBlocked] = useState<false | 'locked' | 'tomorrow'>(false);
   const [signedIn, setSignedIn] = useState(true);
 
@@ -70,7 +73,8 @@ export default function DayPage({ params }: { params: { day: string } }) {
 
   if (result) {
     const endOfPath = day % 7 === 0;
-    const shareUrl = typeof window !== 'undefined' ? `${window.location.origin}/lead` : '';
+    const shareUrl = typeof window !== 'undefined' ? `${window.location.origin}/` : '';
+    const invite = `https://wa.me/?text=${encodeURIComponent(`${s.inviteText} ${shareUrl}`)}`;
     const wa = `https://wa.me/?text=${encodeURIComponent(`${s.shareText(day)} ${shareUrl}`)}`;
     return (
       <div className="flex min-h-screen flex-col items-center px-6 pb-8 pt-16 text-center">
@@ -109,6 +113,39 @@ export default function DayPage({ params }: { params: { day: string } }) {
             className="block w-full rounded-2xl bg-[#25D366] px-5 py-4 font-extrabold text-white shadow-[0_4px_0_#1DA851]"
           >
             {s.share}
+          </a>
+          <button
+            type="button"
+            disabled={sharing}
+            onClick={async () => {
+              setSharing(true);
+              setShareMsg(null);
+              const blob = await makeShareCard({
+                lang: state.lang!,
+                day,
+                daysDone: Object.keys(state.done).length,
+                streak: streak(state),
+                name: (state.name || '').split(' ')[0],
+                stage: baobabStage(state),
+                color,
+              }).catch(() => null);
+              setSharing(false);
+              if (!blob) return;
+              const r = await shareOrDownload(blob, `lead-in-21-day-${day}.png`, `${s.shareText(day)} ${shareUrl}`);
+              if (r === 'downloaded') setShareMsg(s.shareMade);
+            }}
+            className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-[#EFE6DD] bg-white px-5 py-4 font-extrabold text-[#2D1B0E] shadow-[0_4px_0_#EFE6DD] disabled:opacity-60"
+          >
+            <span aria-hidden>🖼️</span> {sharing ? '…' : s.shareImage}
+          </button>
+          {shareMsg && <p className="text-sm font-extrabold text-[#0B7A5E]">{shareMsg}</p>}
+          <a
+            href={signedIn ? '/lead/circle' : invite}
+            target={signedIn ? undefined : '_blank'}
+            rel="noopener noreferrer"
+            className="block w-full py-2 text-center text-[15px] font-extrabold text-[#F76707] underline underline-offset-4"
+          >
+            👥 {s.invite}
           </a>
           <Button variant="outline" onClick={() => (window.location.href = '/lead')}>
             {s.backHome}

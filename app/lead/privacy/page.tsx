@@ -37,7 +37,7 @@ const TEXT: Record<Lang, { title: string; intro: string; updated: string; back: 
       },
       {
         h: 'Daily reminders',
-        p: 'If you turn reminders on, we keep the notification address your phone gives us, the hour you chose and your time zone. Turn them off at any time on the Me page.',
+        p: 'If you turn reminders on, we keep the notification address your phone gives us, the hour you chose and your time zone. Turn them off at any time in Settings (⚙ on the Me page).',
       },
       {
         h: 'Circles',
@@ -66,7 +66,7 @@ const TEXT: Record<Lang, { title: string; intro: string; updated: string; back: 
       {
         h: 'Your choices',
         list: [
-          'Sign out at any time on the Me page.',
+          'Sign out at any time in Settings (⚙ on the Me page).',
           `To see or delete everything we keep about you, write to ${CONTACT} from your backup email, or send us your WhatsApp number. We delete it within 30 days.`,
         ],
       },
@@ -99,7 +99,7 @@ const TEXT: Record<Lang, { title: string; intro: string; updated: string; back: 
       },
       {
         h: 'Rappels quotidiens',
-        p: 'Si vous activez les rappels, nous gardons l’adresse de notification fournie par votre téléphone, l’heure choisie et votre fuseau horaire. Désactivez-les à tout moment sur la page Moi.',
+        p: 'Si vous activez les rappels, nous gardons l’adresse de notification fournie par votre téléphone, l’heure choisie et votre fuseau horaire. Désactivez-les à tout moment dans Réglages (⚙ sur la page Moi).',
       },
       {
         h: 'Cercles',
@@ -128,7 +128,7 @@ const TEXT: Record<Lang, { title: string; intro: string; updated: string; back: 
       {
         h: 'Vos choix',
         list: [
-          'Déconnectez-vous à tout moment sur la page Moi.',
+          'Déconnectez-vous à tout moment dans Réglages (⚙ sur la page Moi).',
           `Pour voir ou supprimer tout ce que nous gardons sur vous, écrivez à ${CONTACT} depuis votre e-mail de secours, ou envoyez-nous votre numéro WhatsApp. Nous supprimons tout sous 30 jours.`,
         ],
       },

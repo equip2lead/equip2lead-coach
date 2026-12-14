@@ -7,6 +7,8 @@ import { Baobab, Button, Card, GOLD, GrowingBaobab, PATH_COLORS, Rich, WeaverBir
 import { art, LAND_NAMES } from '@/lib/lead/art';
 import { ta } from '@/lib/lead/i18n-app';
 import { trackEvent } from '@/lib/lead/track';
+import { prefetchForOffline } from '@/components/lead/Offline';
+import { audioSrc } from '@/lib/lead/audio';
 import { playZuri } from '@/lib/lead/voice';
 import { loadPath, type Lesson } from '@/lib/lead/content';
 import { LANGS, flag, t, type Lang } from '@/lib/lead/i18n';
@@ -50,6 +52,10 @@ export default function LeadHome() {
     if (!state?.lang) return;
     const lang = state.lang;
     Promise.all([1, 2, 3].map((p) => loadPath(p, lang))).then((all) => setLessons(all.flat()));
+    // Save today's and the next lesson's audio and pictures, so they work without data later.
+    const d = currentDay(state);
+    prefetchForOffline([audioSrc(d, lang), audioSrc(Math.min(21, d + 1), lang), art.land(Math.ceil(d / 7)), art.action, art.reflection, art.proverb]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state?.lang]);
 
   if (!state) return null;
@@ -113,7 +119,7 @@ export default function LeadHome() {
         <div className="flex shrink-0 items-center gap-1.5">
           <Link href="/lead/journey" className="flex items-center gap-1 rounded-full bg-white px-2.5 py-1 shadow-[0_2px_0_#EFE6DD]" title={`${s.yourBaobab} · ${s.stages[baobabStage(state)]}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={art.baobab(baobabStage(state))} alt="" className="h-6 w-6" />
+            <img src={art.baobab(Math.max(1, baobabStage(state)))} alt="" className="h-6 w-6" />
             <span className="text-sm font-extrabold text-[#2F9E44]">{Object.keys(state.done).length}/21</span>
           </Link>
           <Stat icon="🔥" value={streak(state)} label={s.streak} color="#F97316" />
@@ -169,7 +175,24 @@ export default function LeadHome() {
 
       {/* Already done today */}
       {todayStatus === 'tomorrow' && !allDone && (
-        <p className="mb-6 rounded-2xl bg-[#FFF4E6] px-4 py-3 text-center text-sm font-extrabold text-[#C2540A]">{s.tomorrow}</p>
+        <section className="mb-6 rounded-3xl border-2 border-[#FFD8B5] bg-[#FFF8F0] p-4">
+          <div className="flex items-center gap-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={art.zuri()} alt="" className="h-14 w-14 shrink-0 object-contain" />
+            <div>
+              <p className="font-extrabold leading-snug text-[#2D1B0E]">{s.waitTitle}</p>
+              <p className="text-sm font-bold text-[#8A7B70]">{s.waitBody}</p>
+            </div>
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <Link href="/lead/leaders" className="flex min-h-[48px] items-center justify-center gap-2 rounded-2xl bg-[#F76707] px-3 text-center text-sm font-black text-white shadow-[0_3px_0_#C2540A]">
+              <span aria-hidden>▶</span> {s.waitWatch}
+            </Link>
+            <Link href="/lead/journey" className="flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border-2 border-[#EFE6DD] bg-white px-3 text-center text-sm font-black text-[#6B5A4E]">
+              <span aria-hidden>📖</span> {s.waitReview}
+            </Link>
+          </div>
+        </section>
       )}
 
       {/* The three paths, as one winding road */}

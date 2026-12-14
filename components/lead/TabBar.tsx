@@ -54,7 +54,7 @@ export default function TabBar() {
     { href: '/lead', label: s.tabHome, icon: 'home' as const, on: path === '/lead' },
     { href: '/lead/leaders', label: tv(lang).tab, icon: 'leaders' as const, on: path.startsWith('/lead/leaders') },
     { href: '/lead/circle', label: s.tabCircle, icon: 'circle' as const, on: path.startsWith('/lead/circle') },
-    { href: '/lead/me', label: s.tabMe, icon: 'me' as const, on: path.startsWith('/lead/me') || path.startsWith('/lead/signin') },
+    { href: '/lead/me', label: s.tabMe, icon: 'me' as const, on: path.startsWith('/lead/me') || path.startsWith('/lead/signin') || path.startsWith('/lead/settings') || path.startsWith('/lead/journey') },
   ];
   return (
     <>

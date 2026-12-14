@@ -57,15 +57,30 @@ export function totalXp(s: LeadState) {
   return Object.values(s.done).reduce((n, r) => n + (r.xp || 0) + (r.acted ? ACTED_XP : 0), 0);
 }
 
-/** Days in a row with at least one lesson, counting back from today (or yesterday). */
+/**
+ * Days in a row with at least one lesson, counting back from today (or yesterday).
+ * Streak repair: one missed day per 7 days is forgiven, so a single busy day doesn't break it.
+ * Two missed days in a row always end the streak.
+ */
 export function streak(s: LeadState, now = new Date()) {
   const dates = new Set(Object.values(s.done).map((r) => localDate(new Date(r.at))));
   const d = new Date(now);
   if (!dates.has(localDate(d))) d.setDate(d.getDate() - 1);
   let n = 0;
-  while (dates.has(localDate(d))) {
-    n++;
+  let step = 0;
+  let lastFreeze = -Infinity;
+  for (;;) {
+    if (dates.has(localDate(d))) {
+      n++;
+    } else {
+      const before = new Date(d);
+      before.setDate(before.getDate() - 1);
+      if (step - lastFreeze >= 7 && dates.has(localDate(before))) lastFreeze = step;
+      else break;
+    }
     d.setDate(d.getDate() - 1);
+    step++;
+    if (step > 400) break;
   }
   return n;
 }
