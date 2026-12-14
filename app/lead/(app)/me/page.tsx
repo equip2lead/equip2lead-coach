@@ -19,7 +19,7 @@ import {
   type BadgeId,
 } from '@/lib/lead/account';
 import { art } from '@/lib/lead/art';
-import { flag, LANGS, t as tBase, type Lang } from '@/lib/lead/i18n';
+import { flag, LANGS, SOON, t as tBase, type Lang } from '@/lib/lead/i18n';
 import { ta } from '@/lib/lead/i18n-app';
 import { baobabStage, loadState, saveState, streak, syncWithAccount, totalXp, type LeadState } from '@/lib/lead/progress';
 
@@ -382,11 +382,14 @@ export default function MePage() {
         {LANGS.map((l) => (
           <button
             key={l.code}
-            onClick={() => setLang(l.code)}
-            className="rounded-full px-3 py-1 font-black"
+            onClick={() => l.ready && setLang(l.code)}
+            disabled={!l.ready && state.lang !== l.code}
+            title={l.ready ? l.label : `${l.label}: ${SOON[state.lang ?? 'en']}`}
+            className="rounded-full px-3 py-1 font-black disabled:opacity-50"
             style={state.lang === l.code ? { background: ORANGE, color: '#fff' } : { color: '#2D1B0E', border: '2px solid #EFE6DD' }}
           >
             {l.code.toUpperCase()}
+            {!l.ready && <span className="ml-1 text-[10px] font-extrabold uppercase">· {SOON[state.lang ?? 'en']}</span>}
           </button>
         ))}
       </div>

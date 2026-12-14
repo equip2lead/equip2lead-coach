@@ -1,10 +1,14 @@
 export type Lang = 'en' | 'fr' | 'es';
 
-export const LANGS: { code: Lang; label: string; hello: string }[] = [
-  { code: 'en', label: 'English', hello: 'Hello' },
-  { code: 'fr', label: 'Français', hello: 'Bonjour' },
-  { code: 'es', label: 'Español', hello: 'Hola' },
+// `ready: false` shows the language as "coming soon" and it cannot be picked yet.
+// Spanish: lessons are written; switch to true once the Spanish audio is recorded.
+export const LANGS: { code: Lang; label: string; hello: string; ready: boolean }[] = [
+  { code: 'en', label: 'English', hello: 'Hello', ready: true },
+  { code: 'fr', label: 'Français', hello: 'Bonjour', ready: true },
+  { code: 'es', label: 'Español', hello: 'Hola', ready: false },
 ];
+export const langReady = (l: Lang) => LANGS.find((x) => x.code === l)?.ready ?? false;
+export const SOON: Record<Lang, string> = { en: 'Coming soon', fr: 'Bientôt', es: 'Próximamente' };
 
 // Countries shown first: the launch markets, then French- and Spanish-speaking
 // Africa, then the diaspora. Codes are ISO 3166-1 alpha-2.

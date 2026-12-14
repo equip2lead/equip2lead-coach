@@ -3,11 +3,13 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Baobab } from '@/components/lead/ui';
-import { LANGS, flag, type Lang } from '@/lib/lead/i18n';
+import { LANGS, SOON, flag, langReady, type Lang } from '@/lib/lead/i18n';
+import HeroCarousel, { type HeroSlide } from '@/components/lead/HeroCarousel';
 import { LANDING } from '@/lib/lead/landing';
 import { currentDay, loadState, type LeadState } from '@/lib/lead/progress';
 
-// Main landing: the V4 design on a white background (chosen over the simpler V5).
+// Main landing: the V4 design on a white background, with a swiping 3-slide hero (Dec 2026).
+// Frozen copies: /lead/welcome-v4-white (single hero),
 // Frozen copies: /lead/welcome-v4 (cream) and /lead/welcome-v5 (simple).
 // Colours from the V3 "Blended direction" design.
 const C = {
@@ -29,10 +31,10 @@ const LANG_KEY = 'e2l-landing-lang';
 function guessLang(): Lang {
   try {
     const saved = localStorage.getItem(LANG_KEY);
-    if (saved === 'en' || saved === 'fr' || saved === 'es') return saved;
+    if ((saved === 'en' || saved === 'fr' || saved === 'es') && langReady(saved)) return saved;
   } catch {}
   const nav = navigator.language.slice(0, 2);
-  return nav === 'fr' || nav === 'es' ? nav : 'en';
+  return (nav === 'fr' || nav === 'es') && langReady(nav) ? nav : 'en';
 }
 
 function StepIcon({ i, color }: { i: number; color: string }) {
@@ -101,7 +103,7 @@ export default function Landing() {
   useEffect(() => {
     const s = loadState();
     setState(s);
-    setLang(s.lang ?? guessLang());
+    setLang(s.lang && langReady(s.lang) ? s.lang : guessLang());
   }, []);
 
   const L = LANDING[lang];
@@ -132,12 +134,19 @@ export default function Landing() {
       {LANGS.map((l) => (
         <button
           key={l.code}
-          onClick={() => chooseLang(l.code)}
+          onClick={() => l.ready && chooseLang(l.code)}
+          disabled={!l.ready}
           aria-pressed={lang === l.code}
-          className="min-h-[36px] min-w-[44px] rounded-full text-[13px] font-black"
-          style={lang === l.code ? { background: C.orange, color: '#fff' } : { color: C.muted }}
+          title={l.ready ? l.label : `${l.label}: ${SOON[lang]}`}
+          className="relative min-h-[36px] min-w-[44px] rounded-full text-[13px] font-black disabled:cursor-not-allowed"
+          style={lang === l.code ? { background: C.orange, color: '#fff' } : { color: l.ready ? C.muted : '#C9BDB2' }}
         >
           {l.code.toUpperCase()}
+          {!l.ready && (
+            <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-1.5 py-px text-[9px] font-black uppercase leading-tight text-white" style={{ background: C.gold, color: C.ink }}>
+              {SOON[lang]}
+            </span>
+          )}
         </button>
       ))}
     </div>
@@ -169,8 +178,121 @@ export default function Landing() {
     </div>
   );
 
+  const TreeVisual = (
+        <div className="relative h-[380px] lg:h-[600px]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/lead/baobab-sunrise.webp"
+            alt="Baobab tree at sunrise"
+            className="absolute inset-0 h-full w-full rounded-[28px] object-cover lg:left-10 lg:w-[calc(100%-40px)] lg:rounded-[36px]"
+            style={{ objectPosition: '50% 40%' }}
+          />
+          <div className="absolute bottom-3.5 left-3.5 right-3.5 lg:bottom-auto lg:left-0 lg:right-auto lg:top-14 lg:w-[290px]">{DayCard}</div>
+          <div className="absolute -right-4 bottom-11 hidden w-[340px] items-center gap-3 rounded-[20px] px-[18px] py-4 text-white shadow-[0_12px_32px_rgba(45,27,14,0.25)] lg:flex" style={{ background: C.ink }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/lead/art/zuri.webp" alt="" className="h-12 w-[52px] shrink-0 object-contain" />
+            <div>
+              <div className="text-[11px] font-black tracking-wider" style={{ color: C.gold }}>
+                {L.proverbLabel.toUpperCase()}
+              </div>
+              <div className="text-[15px] font-extrabold leading-snug">{L.proverb}</div>
+            </div>
+          </div>
+        </div>
+  );
+
+  const Badges = (
+    <div className="flex flex-wrap gap-2">
+      <span className="rounded-full px-3 py-1.5 text-xs font-black uppercase tracking-wider text-white lg:text-sm" style={{ background: C.ink }}>
+        {L.kicker}
+      </span>
+      <span className="rounded-full bg-[#D3F9D8] px-3 py-1.5 text-xs font-black uppercase tracking-wider text-[#2B8A3E] lg:text-sm">
+        {L.free}
+      </span>
+    </div>
+  );
+
+  const FlyVisual = (
+    <div className="relative h-[380px] overflow-hidden rounded-[28px] lg:h-[600px] lg:overflow-visible">
+      <div
+        className="absolute left-1/2 top-1/2 aspect-square w-[92%] max-w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        style={{ background: 'radial-gradient(circle at 55% 45%, #FFE6D2 0%, #FFF3EA 50%, rgba(255,255,255,0) 71%)' }}
+      />
+      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet" aria-hidden>
+        <path d="M70 470 C 40 360, 140 330, 230 380" fill="none" stroke="#F8D77A" strokeWidth="10" strokeLinecap="round" opacity="0.55" />
+        <path d="M95 520 C 70 430, 150 400, 215 430" fill="none" stroke="#FBE7AE" strokeWidth="6" strokeLinecap="round" opacity="0.6" />
+      </svg>
+      <div className="absolute inset-0 flex items-center justify-center">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/lead/art/zuri-fly.webp" alt="Zuri the weaver bird flying" className="e2l-fly w-[74%] max-w-[470px] object-contain" />
+      </div>
+    </div>
+  );
+
+  const shotLang = lang === 'fr' ? 'fr' : 'en';
+  const PhoneVisual = (
+    <div className="relative flex h-[380px] items-center justify-center lg:h-[600px]">
+      <div className="absolute inset-x-[4%] inset-y-[6%] rounded-[36px]" style={{ background: 'linear-gradient(140deg, #FFF3E3 0%, #FFE2C2 100%)' }} />
+      <div className="relative h-[94%] overflow-hidden rounded-[40px] border-[9px] border-[#1E1A17] bg-white shadow-[0_24px_48px_rgba(45,27,14,0.28)] lg:rounded-[52px] lg:border-[12px]" style={{ aspectRatio: '390 / 800' }}>
+        <div className="absolute left-1/2 top-2 z-10 h-5 w-[34%] -translate-x-1/2 rounded-full bg-[#1E1A17]" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/lead/shots/home-${shotLang}.webp`} alt="" className="h-full w-full object-cover object-top pt-7 lg:pt-9" />
+      </div>
+      <div className="absolute right-[2%] top-[14%] flex items-center gap-2.5 rounded-2xl bg-white px-3.5 py-2.5 shadow-[0_12px_28px_rgba(45,27,14,0.18)] lg:right-[4%] lg:px-4 lg:py-3">
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2F9E44] text-white lg:h-10 lg:w-10">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+        </span>
+        <div className="leading-tight">
+          <div className="text-[13px] font-black lg:text-[15px]">{L.shotDone}</div>
+          <div className="mt-0.5 inline-block rounded-full px-2 py-px text-[11px] font-black" style={{ background: '#FFE8A3', color: C.ink }}>{L.shotPath}</div>
+        </div>
+      </div>
+      <div className="absolute bottom-[12%] left-[2%] rounded-2xl px-3.5 py-2.5 text-[13px] font-black text-white shadow-[0_12px_28px_rgba(45,27,14,0.25)] lg:left-[4%] lg:text-[15px]" style={{ background: C.ink }}>
+        🔥 {L.shotStreak}
+      </div>
+    </div>
+  );
+
+  const heroSlides: HeroSlide[] = L.hero.map((h, k) => {
+    const Title = k === 0 ? 'h1' : 'p';
+    return {
+      label: L.heroLabels[k],
+      visual: k === 0 ? FlyVisual : k === 1 ? TreeVisual : PhoneVisual,
+      text: (
+        <div className="flex flex-col gap-4 lg:gap-5">
+          {Badges}
+          <Title className="m-0 text-[31px] font-black leading-[1.1] tracking-tight lg:text-[58px] lg:leading-[1.05]">
+            {h.a} <span style={{ color: C.orange }}>{h.b}</span>
+          </Title>
+          <p className="m-0 max-w-[540px] text-[17px] font-bold leading-relaxed lg:text-[21px]" style={{ color: C.muted }}>
+            {h.sub}
+          </p>
+          {k === 2 && (
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center gap-4 text-[15px] font-black lg:text-[17px]">
+                {L.feats.map(([icon, word], j) => (
+                  <span key={word} className="flex items-center gap-4">
+                    {j > 0 && <span className="h-6 w-0.5 rounded bg-[#EFE6DD]" aria-hidden />}
+                    <span className="flex items-center gap-1.5"><span aria-hidden>{icon}</span>{word}</span>
+                  </span>
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center gap-2 text-sm font-extrabold" style={{ color: C.muted }}>
+                <span>{L.langsNow}</span>
+                <span className="rounded-full px-2.5 py-1 text-xs font-black uppercase tracking-wider" style={{ background: '#FFF4E6', color: C.orange }}>
+                  {L.esSoon}
+                </span>
+              </div>
+            </div>
+          )}
+        </div>
+      ),
+    };
+  });
+
   return (
-    <main style={{ background: '#FFFFFF', color: C.ink }}>
+    <main className="overflow-x-clip" style={{ background: '#FFFFFF', color: C.ink }}>
+      <style>{`@keyframes e2lFly{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}.e2l-fly{animation:e2lFly 4.5s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.e2l-fly{animation:none}}`}</style>
       {/* header */}
       <header className="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-5 py-4 lg:px-10 lg:py-6">
         <div className="flex items-center gap-2.5">
@@ -193,42 +315,13 @@ export default function Landing() {
         </nav>
       </header>
 
-      {/* hero: photo first on a phone, side by side on a computer */}
-      <section className="mx-auto grid max-w-[1240px] gap-6 px-4 pb-10 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14 lg:px-10 lg:pb-16 lg:pt-6">
-        <div className="relative h-[380px] lg:order-2 lg:h-[600px]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/lead/baobab-sunrise.webp"
-            alt="Baobab tree at sunrise"
-            className="absolute inset-0 h-full w-full rounded-[28px] object-cover lg:left-10 lg:w-[calc(100%-40px)] lg:rounded-[36px]"
-            style={{ objectPosition: '50% 40%' }}
-          />
-          <div className="absolute bottom-3.5 left-3.5 right-3.5 lg:bottom-auto lg:left-0 lg:right-auto lg:top-14 lg:w-[290px]">{DayCard}</div>
-          <div className="absolute -right-4 bottom-11 hidden w-[340px] items-center gap-3 rounded-[20px] px-[18px] py-4 text-white shadow-[0_12px_32px_rgba(45,27,14,0.25)] lg:flex" style={{ background: C.ink }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/lead/art/zuri.webp" alt="" className="h-12 w-[52px] shrink-0 object-contain" />
-            <div>
-              <div className="text-[11px] font-black tracking-wider" style={{ color: C.gold }}>
-                {L.proverbLabel.toUpperCase()}
-              </div>
-              <div className="text-[15px] font-extrabold leading-snug">{L.proverb}</div>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-4 px-1 lg:order-1 lg:gap-5 lg:px-0">
-          <div className="flex flex-wrap gap-2">
-            <span className="rounded-full px-3 py-1.5 text-xs font-black uppercase tracking-wider text-white lg:text-sm" style={{ background: C.ink }}>
-              {L.kicker}
-            </span>
-            <span className="rounded-full bg-[#D3F9D8] px-3 py-1.5 text-xs font-black uppercase tracking-wider text-[#2B8A3E] lg:text-sm">
-              {L.free}
-            </span>
-          </div>
-          <h1 className="m-0 text-[31px] font-black leading-[1.1] tracking-tight lg:text-[60px] lg:leading-[1.05]">{L.title}</h1>
-          <p className="m-0 max-w-[540px] text-[17px] font-bold leading-relaxed lg:text-[21px]" style={{ color: C.muted }}>
-            {L.subV4}
-          </p>
+      {/* hero: three slides that swipe (Zuri in flight · the tree · the app) */}
+      <HeroCarousel
+        slides={heroSlides}
+        accent={C.orange}
+        ariaLabel={L.heroAria}
+        below={
+          <>
           {started && <p className="m-0 font-extrabold">{L.welcomeBack(state?.name || '')}</p>}
           <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-4">
             <div className="lg:hidden">
@@ -262,8 +355,9 @@ export default function Landing() {
             </span>
             <div className="flex flex-wrap gap-2 text-[26px] leading-none">{NATIONS.map((n) => <span key={n}>{flag(n)}</span>)}</div>
           </div>
-        </div>
-      </section>
+          </>
+        }
+      />
 
       {/* paths */}
       <section id="paths" className="bg-white px-5 py-10 lg:px-10 lg:py-[72px]">

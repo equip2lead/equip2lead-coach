@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { LANGS, t, type Lang } from '@/lib/lead/i18n';
+import { LANGS, langReady, SOON, t, type Lang } from '@/lib/lead/i18n';
 import CountryPicker from './CountryPicker';
 import { Baobab, Button } from './ui';
 
@@ -15,7 +15,7 @@ export default function Onboarding({
   const [lang, setLang] = useState<Lang>(() => {
     try {
       const l = localStorage.getItem('e2l-landing-lang');
-      if (l === 'en' || l === 'fr' || l === 'es') return l;
+      if ((l === 'en' || l === 'fr' || l === 'es') && langReady(l)) return l;
     } catch {}
     return 'en';
   });
@@ -46,13 +46,19 @@ export default function Onboarding({
             {LANGS.map((l) => (
               <button
                 key={l.code}
-                onClick={() => setLang(l.code)}
-                className={`flex w-full items-center justify-between rounded-2xl border-2 bg-white px-5 py-4 text-left text-lg font-bold transition ${
+                onClick={() => l.ready && setLang(l.code)}
+                disabled={!l.ready}
+                aria-disabled={!l.ready}
+                className={`flex w-full items-center justify-between rounded-2xl border-2 bg-white px-5 py-4 text-left text-lg font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
                   lang === l.code ? 'border-[#F97316] shadow-[0_3px_0_#F97316]' : 'border-[#F1E6DC] shadow-[0_3px_0_#F1E6DC]'
                 }`}
               >
                 <span>{l.label}</span>
-                <span className="text-base font-semibold text-[#8A7B70]">{l.hello}!</span>
+                {l.ready ? (
+                  <span className="text-base font-semibold text-[#8A7B70]">{l.hello}!</span>
+                ) : (
+                  <span className="rounded-full bg-[#FFF4E6] px-3 py-1 text-xs font-black uppercase tracking-wider text-[#F76707]">{SOON[l.code]}</span>
+                )}
               </button>
             ))}
           </div>
