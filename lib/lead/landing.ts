@@ -2,6 +2,14 @@ import type { Lang } from './i18n';
 
 export const LANDING = {
   en: {
+    installApp: 'Install the app',
+    installSub: 'Free · no store needed',
+    storesSoon: 'Google Play and App Store: coming soon',
+    installTitle: 'Add Lead in 21 to your phone',
+    iosSteps: ['Tap the Share button at the bottom of Safari', 'Scroll and choose “Add to Home Screen”', 'Tap “Add”. The baobab icon appears on your phone.'],
+    otherSteps: ['Open your browser menu (⋮ or ⋯)', 'Choose “Install app” or “Add to Home screen”', 'The baobab icon appears on your phone.'],
+    installed: 'Installed. Open it from your home screen.',
+    close: 'Close',
     hero: [
       { a: 'Build your leadership,', b: 'one step at a time.', sub: 'Practical, bite-sized lessons to help you grow, lead others and make a greater impact.' },
       { a: 'Leadership is', b: "everyone's business.", sub: 'Become the leader your family, work, community and nation need. Five minutes a day.' },
@@ -78,6 +86,14 @@ export const LANDING = {
     by: 'A free app by Equip2Lead, the African Leadership Development Center.',
   },
   fr: {
+    installApp: 'Installer l’application',
+    installSub: 'Gratuit · sans passer par le store',
+    storesSoon: 'Google Play et App Store : bientôt',
+    installTitle: 'Ajoutez Diriger en 21 à votre téléphone',
+    iosSteps: ['Touchez le bouton Partager en bas de Safari', 'Faites défiler et choisissez « Sur l’écran d’accueil »', 'Touchez « Ajouter ». L’icône du baobab apparaît sur votre téléphone.'],
+    otherSteps: ['Ouvrez le menu du navigateur (⋮ ou ⋯)', 'Choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil »', 'L’icône du baobab apparaît sur votre téléphone.'],
+    installed: 'Installée. Ouvrez-la depuis votre écran d’accueil.',
+    close: 'Fermer',
     hero: [
       { a: 'Construisez votre leadership,', b: 'un pas à la fois.', sub: 'Des leçons courtes et pratiques pour grandir, diriger les autres et avoir plus d’impact.' },
       { a: 'Le leadership,', b: 'c’est l’affaire de tous.', sub: 'Devenez le leader dont votre famille, votre travail, votre communauté et votre nation ont besoin. Cinq minutes par jour.' },
@@ -154,6 +170,14 @@ export const LANDING = {
     by: 'Une application gratuite d’Equip2Lead, le Centre africain de développement du leadership.',
   },
   es: {
+    installApp: 'Instalar la app',
+    installSub: 'Gratis · sin tienda',
+    storesSoon: 'Google Play y App Store: próximamente',
+    installTitle: 'Añade Liderar en 21 a tu teléfono',
+    iosSteps: ['Toca el botón Compartir en Safari', 'Elige “Añadir a pantalla de inicio”', 'Toca “Añadir”.'],
+    otherSteps: ['Abre el menú del navegador (⋮ o ⋯)', 'Elige “Instalar aplicación” o “Añadir a pantalla de inicio”', 'El icono del baobab aparece en tu teléfono.'],
+    installed: 'Instalada. Ábrela desde tu pantalla de inicio.',
+    close: 'Cerrar',
     hero: [
       { a: 'Construye tu liderazgo,', b: 'paso a paso.', sub: 'Lecciones breves y prácticas para crecer, liderar a otros y tener más impacto.' },
       { a: 'El liderazgo es', b: 'asunto de todos.', sub: 'Conviértete en el líder que tu familia, tu trabajo, tu comunidad y tu nación necesitan. Cinco minutos al día.' },

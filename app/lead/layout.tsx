@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://equip2lead.app'),
@@ -35,6 +36,7 @@ export default function LeadLayout({ children }: { children: React.ReactNode }) 
         href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap"
       />
       {children}
+      <Analytics />
     </div>
   );
 }

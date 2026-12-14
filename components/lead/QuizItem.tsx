@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useEffect, useState } from 'react';
 import type { Quiz } from '@/lib/lead/content';
 import type { Strings } from '@/lib/lead/i18n';
 import { Button } from './ui';
@@ -16,6 +16,8 @@ function shuffle<T>(arr: T[]): T[] {
 
 const GREEN = '#16A34A';
 const RED = '#DC2626';
+
+import { playZuri } from '@/lib/lead/voice';
 
 /**
  * One quiz question. Calls onDone(firstTry) once the person has the right answer;
@@ -36,6 +38,12 @@ export default function QuizItem({
 }) {
   const [mistakes, setMistakes] = useState(0);
   const [solved, setSolved] = useState(false);
+  useEffect(() => {
+    if (solved) playZuri('correct');
+  }, [solved]);
+  useEffect(() => {
+    if (mistakes === 1) playZuri('tryagain');
+  }, [mistakes]);
 
   const finish = (
     <div className="mt-6">

@@ -144,6 +144,9 @@ export default function Partners() {
             >
               {busy ? '…' : s.pSend}
             </button>
+            <p className="text-center text-[13px] font-bold text-[#AFA69C]">
+              <Link href="/lead/privacy" className="underline underline-offset-4">🔒 {ta(lang).privacy}</Link>
+            </p>
           </form>
         )}
       </div>

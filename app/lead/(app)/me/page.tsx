@@ -19,6 +19,8 @@ import {
   type BadgeId,
 } from '@/lib/lead/account';
 import { art } from '@/lib/lead/art';
+import { createClient } from '@/lib/supabase/client';
+import { setVoiceOn, voiceOn, voiceReady } from '@/lib/lead/voice';
 import { flag, LANGS, SOON, t as tBase, type Lang } from '@/lib/lead/i18n';
 import { ta } from '@/lib/lead/i18n-app';
 import { baobabStage, loadState, saveState, streak, syncWithAccount, totalXp, type LeadState } from '@/lib/lead/progress';
@@ -85,6 +87,9 @@ type BIP = Event & { prompt: () => Promise<void>; userChoice: Promise<unknown> }
 export default function MePage() {
   const [state, setState] = useState<LeadState | null>(null);
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [voice, setVoice] = useState(true);
+  useEffect(() => setVoice(voiceOn()), []);
   const [info, setInfo] = useState<{ phone: string | null; email: string | null } | null>(null);
   const [remind, setRemind] = useState<{ on: boolean; hour: number }>({ on: false, hour: 19 });
   const [remindMsg, setRemindMsg] = useState<string | null>(null);
@@ -108,6 +113,7 @@ export default function MePage() {
     if (new URLSearchParams(window.location.search).get('newpin') === '1') setPinOpen(true);
     syncWithAccount(s).then(async ({ state: merged, signedIn }) => {
       setSignedIn(signedIn);
+      if (signedIn) createClient().rpc('is_admin').then(({ data }) => setIsAdmin(!!data), () => {});
       if (signedIn) {
         setState(merged);
         setInfo(await accountInfo());
@@ -253,6 +259,31 @@ export default function MePage() {
           </Link>
         )}
       </Card>
+
+      {/* Zuri's voice (shown once recordings exist for this language) */}
+      {voiceReady(state.lang) && (
+        <Card className="flex items-center gap-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/lead/art/zuri.webp" alt="" className="h-12 w-12 object-contain" />
+          <div className="flex-1">
+            <h2 className="text-lg font-black">{s.zuriVoice}</h2>
+            <p className="text-[13px] font-bold text-[#8A7B70]">{s.zuriVoiceBody}</p>
+          </div>
+          <button
+            role="switch"
+            aria-checked={voice}
+            aria-label={s.zuriVoice}
+            onClick={() => {
+              setVoiceOn(!voice);
+              setVoice(!voice);
+            }}
+            className="relative h-8 w-14 rounded-full transition-colors"
+            style={{ background: voice ? ORANGE : '#DDD5CC' }}
+          >
+            <span className="absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-all" style={{ left: voice ? 28 : 4 }} />
+          </button>
+        </Card>
+      )}
 
       {/* Reminders */}
       <Card>
@@ -406,9 +437,19 @@ export default function MePage() {
         ))}
       </div>
 
-      <Link href="/lead/partners" className="block text-center text-[14px] font-extrabold text-[#8A7B70] underline underline-offset-4">
-        {s.partners}
-      </Link>
+      <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-[14px] font-extrabold text-[#8A7B70]">
+        <Link href="/lead/partners" className="underline underline-offset-4">
+          {s.partners}
+        </Link>
+        <Link href="/lead/privacy" className="underline underline-offset-4">
+          {s.privacy}
+        </Link>
+        {isAdmin && (
+          <Link href="/lead/admin" className="text-[#F76707] underline underline-offset-4">
+            Admin
+          </Link>
+        )}
+      </div>
     </main>
   );
 }

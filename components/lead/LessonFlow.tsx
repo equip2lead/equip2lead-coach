@@ -8,6 +8,8 @@ import AudioPlayer from './AudioPlayer';
 import QuizItem from './QuizItem';
 import { art, LEADERS_WORDS } from '@/lib/lead/art';
 import DayVideo from '@/components/lead/DayVideo';
+import SayItOutLoud from '@/components/lead/SayItOutLoud';
+import { playZuri } from '@/lib/lead/voice';
 import { NEXT_LABEL, whatNext } from '@/lib/lead/next';
 import type { Lang } from '@/lib/lead/i18n';
 import { Button, Card, GOLD, PATH_COLORS, Rich } from './ui';
@@ -147,7 +149,13 @@ export default function LessonFlow({
             )}
             {lesson.closing && <SeedCard text={lesson.closing} label={s.seed} color={color} />}
             <div className="mt-auto pt-8">
-              <Button color={color} onClick={() => next()}>
+              <Button
+                color={color}
+                onClick={() => {
+                  playZuri('start', lang);
+                  next();
+                }}
+              >
                 {s.continue}
               </Button>
             </div>
@@ -242,6 +250,7 @@ export default function LessonFlow({
                   <figcaption className="mt-2 text-sm font-extrabold text-[#6B5A4E]">{LEADERS_WORDS[lesson.day].who}</figcaption>
                 </figure>
               )}
+              <SayItOutLoud text={(note.trim() || lesson.action).replace(/\*\*|__/g, '')} s={s} color={color} />
               <DayVideo day={lesson.day} lang={lang} />
             </div>
             <div className="mt-auto pt-8">
@@ -297,7 +306,11 @@ function ScenarioStep({
             <button
               key={o.key}
               disabled={solved || was}
-              onClick={() => setPicked((p) => [...p, o.key])}
+              onClick={() => {
+                if (o.correct) playZuri('correct', lang);
+                else if (picked.length === 0) playZuri('tryagain', lang);
+                setPicked((p) => [...p, o.key]);
+              }}
               className="w-full rounded-2xl border-2 bg-white px-4 py-3 text-left font-semibold transition"
               style={{ borderColor: border, boxShadow: `0 3px 0 ${border}` }}
             >

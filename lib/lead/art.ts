@@ -72,6 +72,22 @@ export const LEADERS_WORDS: Record<number, Quote> = {
       es: 'Aprendí que el valor no es la ausencia de miedo, sino el triunfo sobre él.',
     },
   },
+  8: {
+    who: 'John C. Maxwell (The 21 Irrefutable Laws of Leadership)',
+    text: {
+      en: 'Leaders touch a heart before they ask for a hand.',
+      fr: 'Les leaders touchent un cœur avant de demander une main.',
+      es: 'Los líderes tocan un corazón antes de pedir una mano.',
+    },
+  },
+  9: {
+    who: 'Ernest Hemingway (in Papa Hemingway, 1966)',
+    text: {
+      en: 'The way to learn whether a person is trustworthy is to trust him.',
+      fr: 'Pour savoir si une personne est digne de confiance, il faut lui faire confiance.',
+      es: 'La manera de saber si una persona es digna de confianza es confiar en ella.',
+    },
+  },
   10: {
     who: 'Stephen R. Covey',
     text: {
@@ -126,6 +142,14 @@ export const LEADERS_WORDS: Record<number, Quote> = {
       en: 'The leader of the past was a person who knew how to tell. The leader of the future will be a person who knows how to ask.',
       fr: 'Le leader d’hier savait dire. Le leader de demain saura demander.',
       es: 'El líder del pasado sabía decir. El líder del futuro sabrá preguntar.',
+    },
+  },
+  18: {
+    who: 'Ken Blanchard (The One Minute Manager)',
+    text: {
+      en: 'Feedback is the breakfast of champions.',
+      fr: 'Le feedback est le petit-déjeuner des champions.',
+      es: 'La retroalimentación es el desayuno de los campeones.',
     },
   },
   20: {

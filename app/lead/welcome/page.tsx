@@ -4,10 +4,12 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Baobab } from '@/components/lead/ui';
 import { LANGS, SOON, flag, langReady, type Lang } from '@/lib/lead/i18n';
+import InstallButton from '@/components/lead/InstallButton';
 import HeroCarousel, { type HeroSlide } from '@/components/lead/HeroCarousel';
 import { LANDING } from '@/lib/lead/landing';
 import { currentDay, loadState, type LeadState } from '@/lib/lead/progress';
 import { createClient } from '@/lib/supabase/client';
+import { trackEvent } from '@/lib/lead/track';
 
 // Main landing: the V4 design on a white background, with a swiping 3-slide hero (Dec 2026).
 // Frozen copies: /lead/welcome-v4-white (single hero),
@@ -69,33 +71,6 @@ function StepIcon({ i, color }: { i: number; color: string }) {
 
 // Store buttons: plain buttons until the app is published, then swap in the
 // official Google Play and App Store badges with the real links.
-function StoreButtons({ L, center = false }: { L: (typeof LANDING)['en']; center?: boolean }) {
-  const stores = [
-    { name: 'Google Play', top: L.soon },
-    { name: 'App Store', top: L.soon },
-  ];
-  return (
-    <div className={`flex flex-wrap gap-2.5 ${center ? 'justify-center' : ''}`}>
-      {stores.map((s) => (
-        <span
-          key={s.name}
-          aria-disabled="true"
-          className="flex min-h-[52px] min-w-[160px] items-center gap-2.5 rounded-xl px-4 text-white"
-          style={{ background: '#2D1B0E' }}
-        >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <rect x="6" y="2" width="12" height="20" rx="2.5" />
-            <path d="M11 18h2" />
-          </svg>
-          <span className="flex flex-col leading-tight">
-            <span className="text-[10px] font-extrabold uppercase tracking-wider opacity-80">{s.top}</span>
-            <span className="text-[17px] font-black">{s.name}</span>
-          </span>
-        </span>
-      ))}
-    </div>
-  );
-}
 
 export default function Landing() {
   const [lang, setLang] = useState<Lang>('en');
@@ -112,6 +87,7 @@ export default function Landing() {
       .auth.getSession()
       .then(({ data }) => setSignedIn(!!data.session))
       .catch(() => {});
+    trackEvent('land', { lang: s.lang ?? undefined, country: s.country });
   }, []);
 
   const L = LANDING[lang];
@@ -360,7 +336,7 @@ export default function Landing() {
               {L.getApp}
             </span>
             <div className="flex justify-center lg:justify-start">
-              <StoreButtons L={L} />
+              <InstallButton lang={lang} />
             </div>
           </div>
           <div className="mt-2 hidden flex-col gap-2.5 lg:flex">
@@ -534,7 +510,7 @@ export default function Landing() {
           </div>
           <div className="mt-4 flex flex-col items-center gap-3">
             <span className="text-lg font-black">{L.anywhere}</span>
-            <StoreButtons L={L} center />
+            <InstallButton lang={lang} center />
             <span className="text-sm font-extrabold" style={{ color: C.muted }}>
               {L.webNow}
             </span>
@@ -551,6 +527,9 @@ export default function Landing() {
           <span className="flex flex-wrap items-center gap-4">
             <Link href="/lead/partners" className="underline underline-offset-4">
               {({ en: 'For organisations', fr: 'Pour les organisations', es: 'Para organizaciones' } as const)[lang]}
+            </Link>
+            <Link href="/lead/privacy" className="underline underline-offset-4">
+              {({ en: 'Privacy', fr: 'Confidentialité', es: 'Privacidad' } as const)[lang]}
             </Link>
             <span>English · Français · Español</span>
           </span>

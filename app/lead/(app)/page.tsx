@@ -6,6 +6,8 @@ import Onboarding from '@/components/lead/Onboarding';
 import { Baobab, Button, Card, GOLD, GrowingBaobab, PATH_COLORS, Rich, WeaverBird, shade } from '@/components/lead/ui';
 import { art, LAND_NAMES } from '@/lib/lead/art';
 import { ta } from '@/lib/lead/i18n-app';
+import { trackEvent } from '@/lib/lead/track';
+import { playZuri } from '@/lib/lead/voice';
 import { loadPath, type Lesson } from '@/lib/lead/content';
 import { LANGS, flag, t, type Lang } from '@/lib/lead/i18n';
 import {
@@ -59,6 +61,8 @@ export default function LeadHome() {
           saveState(next);
           setState(next);
           syncWithAccount(next);
+          trackEvent('onboard', { lang, country });
+          playZuri('welcome', lang);
         }}
       />
     );

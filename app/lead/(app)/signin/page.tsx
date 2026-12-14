@@ -6,6 +6,7 @@ import { PhoneInput, PinBoxes } from '@/components/lead/AccountInputs';
 import { art } from '@/lib/lead/art';
 import { emailSignInLink, registerWithPhone, signInWithPhone, toE164 } from '@/lib/lead/account';
 import { ta } from '@/lib/lead/i18n-app';
+import { trackEvent } from '@/lib/lead/track';
 import { loadState, syncWithAccount, type LeadState } from '@/lib/lead/progress';
 
 type Mode = 'create' | 'signin' | 'forgot';
@@ -50,7 +51,10 @@ export default function SignIn() {
         ? await registerWithPhone({ phone: e164, pin, name: state.name, lang: state.lang ?? 'en', country: state.country })
         : await signInWithPhone(e164, pin);
     setBusy(false);
-    if (r.ok) return done();
+    if (r.ok) {
+      if (mode === 'create') trackEvent('signup', { lang: state.lang, country: state.country });
+      return done();
+    }
     const map: Record<string, string> = {
       exists: s.exists,
       not_found: s.notFound,
@@ -125,6 +129,9 @@ export default function SignIn() {
           {mode === 'forgot' && <button onClick={() => (setMode('signin'), setMsg(null))}>‹ {s.signIn}</button>}
           <Link href="/auth?redirect=/lead/me" className="text-[#8A7B70]">
             {s.useEmail}
+          </Link>
+          <Link href="/lead/privacy" className="text-[13px] font-bold text-[#AFA69C] underline underline-offset-4">
+            🔒 {s.privacyNote}
           </Link>
         </div>
       </div>

@@ -2,6 +2,8 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { trackEvent } from '@/lib/lead/track';
+import { playZuri } from '@/lib/lead/voice';
 import { audioSrc } from '@/lib/lead/audio';
 import { art } from '@/lib/lead/art';
 import LessonFlow, { type LessonResult } from '@/components/lead/LessonFlow';
@@ -32,6 +34,8 @@ export default function DayPage({ params }: { params: { day: string } }) {
     const st = dayStatus(s, day, preview);
     if (!(day >= 1 && day <= 21) || st === 'locked' || st === 'tomorrow') {
       setBlocked(true);
+    } else {
+      trackEvent('day_start', { day, lang: s.lang, country: s.country });
     }
     setState(s);
     createClient()
@@ -133,7 +137,10 @@ export default function DayPage({ params }: { params: { day: string } }) {
         saveState(next);
         setState(next);
         saveDayToAccount(day, record);
+        if (!already) trackEvent('day_done', { day, lang: state.lang, country: state.country });
         setResult({ ...r, xp: already ? 0 : r.xp });
+        const st = streak(next);
+        playZuri(day === 21 ? 'alldone' : day % 7 === 0 ? 'pathdone' : st === 7 ? 'streak7' : st === 3 ? 'streak3' : 'daydone', next.lang);
         window.scrollTo({ top: 0 });
       }}
     />
