@@ -21,6 +21,10 @@ export async function middleware(request: NextRequest) {
       url.pathname = '/lead/welcome'; // landing page
       return NextResponse.rewrite(url);
     }
+    if (path === '/manifest.webmanifest' || path === '/manifest.json') {
+      url.pathname = '/lead/manifest.webmanifest'; // store packagers look here first
+      return NextResponse.rewrite(url);
+    }
     if (path === '/start') {
       url.pathname = '/lead'; // the app itself
       return NextResponse.rewrite(url);
