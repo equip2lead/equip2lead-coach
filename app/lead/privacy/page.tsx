@@ -219,7 +219,7 @@ export default function Privacy() {
         </section>
       ))}
       <p className="mt-10 rounded-2xl bg-[#FFF4E6] p-4 font-bold">
-        {CONTACT} · <Link href="/lead/terms" className="underline">{lang === 'fr' ? 'Conditions d’utilisation' : lang === 'es' ? 'Condiciones de uso' : 'Terms of use'}</Link> · <Link href="/" className="underline">equip2lead.app</Link>
+        {CONTACT} · <Link href="/lead/terms" className="underline">{lang === 'fr' ? 'Conditions d’utilisation' : lang === 'es' ? 'Condiciones de uso' : 'Terms of use'}</Link> · <Link href="/lead/delete-account" className="underline">{lang === 'fr' ? 'Supprimer mon compte' : lang === 'es' ? 'Eliminar mi cuenta' : 'Delete my account'}</Link> · <Link href="/" className="underline">equip2lead.app</Link>
       </p>
     </main>
   );

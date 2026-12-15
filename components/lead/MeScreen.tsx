@@ -494,6 +494,11 @@ export default function MeScreen({ mode }: { mode: 'me' | 'settings' }) {
         <Link href="/lead/terms" className="underline underline-offset-4">
           {s.terms}
         </Link>
+        {mode === 'settings' && (
+          <Link href="/lead/delete-account" className="underline underline-offset-4">
+            {state.lang === 'fr' ? 'Supprimer mon compte' : state.lang === 'es' ? 'Eliminar mi cuenta' : 'Delete my account'}
+          </Link>
+        )}
         {isAdmin && (
           <Link href="/lead/admin" className="text-[#F76707] underline underline-offset-4">
             Admin
