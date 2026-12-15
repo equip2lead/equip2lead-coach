@@ -113,8 +113,18 @@ export async function emailSignInLink(email: string) {
   return !error;
 }
 
+/** Sign out and clear this phone's copy of the progress (it stays saved in the account),
+ *  so someone else can start fresh or sign in with another account on the same phone. */
 export async function signOut() {
   await createClient().auth.signOut();
+  try {
+    const raw = localStorage.getItem('e2l-lead-v1');
+    const lang = raw ? JSON.parse(raw).lang ?? null : null;
+    localStorage.setItem('e2l-lead-v1', JSON.stringify({ lang, country: null, name: '', done: {} }));
+    localStorage.removeItem('e2l-join');
+  } catch {
+    /* ignore */
+  }
 }
 
 // ------------------------------------------------------------ badges
