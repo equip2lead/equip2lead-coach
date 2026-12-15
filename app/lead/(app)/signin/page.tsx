@@ -14,6 +14,7 @@ type Mode = 'create' | 'signin' | 'forgot';
 export default function SignIn() {
   const [state, setState] = useState<LeadState | null>(null);
   const [mode, setMode] = useState<Mode>('create');
+  const [phoneCountry, setPhoneCountry] = useState<string | null>(null);
   const [phone, setPhone] = useState('');
   const [pin, setPin] = useState('');
   const [pin2, setPin2] = useState('');
@@ -41,7 +42,7 @@ export default function SignIn() {
 
   const submit = async () => {
     setMsg(null);
-    const e164 = toE164(phone, state.country);
+    const e164 = toE164(phone, phoneCountry ?? state.country);
     if (!e164) return setMsg({ text: s.badPhone });
     if (!/^\d{4}$/.test(pin)) return setMsg({ text: s.badPin });
     if (mode === 'create' && pin !== pin2) return setMsg({ text: s.pinMismatch });
@@ -90,7 +91,7 @@ export default function SignIn() {
       <div className="mt-6 space-y-5">
         {mode !== 'forgot' ? (
           <>
-            <PhoneInput country={state.country} value={phone} onChange={setPhone} label={s.phone} hint={s.phoneHint} />
+            <PhoneInput country={phoneCountry ?? state.country} onCountry={setPhoneCountry} value={phone} onChange={setPhone} label={s.phone} hint={s.phoneHint} />
             <PinBoxes value={pin} onChange={setPin} label={s.pin} />
             {mode === 'create' && <PinBoxes value={pin2} onChange={setPin2} label={s.pinAgain} />}
           </>

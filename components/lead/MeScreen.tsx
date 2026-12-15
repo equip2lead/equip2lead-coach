@@ -98,6 +98,7 @@ export default function MeScreen({ mode }: { mode: 'me' | 'settings' }) {
   const [pinOpen, setPinOpen] = useState(false);
   const [newPin, setNewPin] = useState('');
   const [newPhone, setNewPhone] = useState('');
+  const [phoneCountry, setPhoneCountry] = useState<string | null>(null);
   const [pinMsg, setPinMsg] = useState<{ t: string; ok?: boolean } | null>(null);
   const [install, setInstall] = useState<BIP | null>(null);
   const [standalone, setStandalone] = useState(false);
@@ -173,7 +174,7 @@ export default function MeScreen({ mode }: { mode: 'me' | 'settings' }) {
     if (!/^\d{4}$/.test(newPin)) return setPinMsg({ t: s.badPin });
     let e164: string | undefined;
     if (!info?.phone) {
-      const p = toE164(newPhone, state.country);
+      const p = toE164(newPhone, phoneCountry ?? state.country);
       if (!p) return setPinMsg({ t: s.badPhone });
       e164 = p;
     }
@@ -441,7 +442,7 @@ export default function MeScreen({ mode }: { mode: 'me' | 'settings' }) {
               </Btn>
             ) : (
               <div className="space-y-3 rounded-2xl bg-[#FFF8F0] p-4">
-                {!info?.phone && <PhoneInput country={state.country} value={newPhone} onChange={setNewPhone} label={s.phone} />}
+                {!info?.phone && <PhoneInput country={phoneCountry ?? state.country} onCountry={setPhoneCountry} value={newPhone} onChange={setNewPhone} label={s.phone} />}
                 <PinBoxes value={newPin} onChange={setNewPin} label={s.pin} />
                 <Btn onClick={savePin} disabled={busy}>
                   {s.save}

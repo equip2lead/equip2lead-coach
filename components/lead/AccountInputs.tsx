@@ -1,8 +1,9 @@
 'use client';
 
-import { useRef } from 'react';
+import { useMemo, useRef } from 'react';
+import { getCountries } from 'libphonenumber-js/min';
 import { dialCode } from '@/lib/lead/account';
-import { flag } from '@/lib/lead/i18n';
+import { flag, SUGGESTED_COUNTRIES } from '@/lib/lead/i18n';
 
 export function PinBoxes({ value, onChange, label, autoFocus }: { value: string; onChange: (v: string) => void; label: string; autoFocus?: boolean }) {
   const ref = useRef<HTMLInputElement>(null);
@@ -38,13 +39,53 @@ export function PinBoxes({ value, onChange, label, autoFocus }: { value: string;
   );
 }
 
-export function PhoneInput({ country, value, onChange, label, hint }: { country: string | null; value: string; onChange: (v: string) => void; label: string; hint?: string }) {
+/** Phone number with a tappable country code, so any number (any country) can be used on any phone. */
+export function PhoneInput({
+  country,
+  value,
+  onChange,
+  onCountry,
+  label,
+  hint,
+}: {
+  country: string | null;
+  value: string;
+  onChange: (v: string) => void;
+  onCountry?: (c: string) => void;
+  label: string;
+  hint?: string;
+}) {
+  const options = useMemo(() => {
+    let names: Intl.DisplayNames | null = null;
+    try {
+      names = new Intl.DisplayNames([typeof navigator !== 'undefined' ? navigator.language : 'en'], { type: 'region' });
+    } catch {}
+    const all = getCountries().map((c) => ({ c, n: names?.of(c) ?? c }));
+    all.sort((a, b) => a.n.localeCompare(b.n));
+    const top = SUGGESTED_COUNTRIES.map((c) => all.find((x) => x.c === c)).filter(Boolean) as { c: string; n: string }[];
+    return [...top, ...all.filter((x) => !SUGGESTED_COUNTRIES.includes(x.c))];
+  }, []);
   return (
     <label className="block">
       <span className="mb-1.5 block text-sm font-extrabold text-[#6B5A4E]">{label}</span>
       <div className="flex items-center overflow-hidden rounded-2xl border-2 border-[#EFE6DD] bg-white focus-within:border-[#F76707]">
-        <span className="flex items-center gap-1.5 border-r-2 border-[#EFE6DD] px-3 py-3.5 text-base font-extrabold">
+        <span className="relative flex items-center gap-1 border-r-2 border-[#EFE6DD] px-3 py-3.5 text-base font-extrabold">
           {country ? flag(country) : '🌍'} {dialCode(country) || '+'}
+          {onCountry && <span className="text-xs text-[#AFA69C]">▾</span>}
+          {onCountry && (
+            <select
+              aria-label="Country code"
+              value={country ?? ''}
+              onChange={(e) => onCountry(e.target.value)}
+              className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+            >
+              {options.map((o, i) => (
+                <option key={o.c + i} value={o.c}>
+                  {o.n} ({dialCode(o.c)})
+                </option>
+              ))}
+            </select>
+          )}
         </span>
         <input
           value={value}
