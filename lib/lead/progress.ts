@@ -96,7 +96,25 @@ export function dayStatus(s: LeadState, day: number, preview = false, now = new 
   if (preview || day === 1) return 'open';
   const prev = s.done[day - 1];
   if (!prev) return 'locked';
-  return localDate(new Date(prev.at)) < localDate(now) ? 'open' : 'tomorrow';
+  const today = localDate(now);
+  if (localDate(new Date(prev.at)) < today) return 'open';
+  // Bonus lesson: a second new lesson the same day, only once the person has done today's action.
+  const doneToday = Object.values(s.done).filter((r) => localDate(new Date(r.at)) === today).length;
+  if (doneToday < MAX_PER_DAY && prev.acted && localDate(new Date(prev.acted)) === today) return 'open';
+  return 'tomorrow';
+}
+
+/** At most this many new lessons per day (the second needs today's action done). */
+export const MAX_PER_DAY = 2;
+
+/** Today's finished lesson whose action has not been marked done yet (it can unlock a bonus lesson). */
+export function bonusDay(s: LeadState, now = new Date()): number | null {
+  const today = localDate(now);
+  const todays = Object.entries(s.done).filter(([, r]) => localDate(new Date(r.at)) === today);
+  if (todays.length >= MAX_PER_DAY) return null;
+  const last = todays.map(([d]) => Number(d)).sort((a, b) => b - a)[0];
+  if (!last || last >= TOTAL_DAYS || s.done[last].acted) return null;
+  return last;
 }
 
 /** How far the baobab has grown: 0 seed, 1 sprout, 2 sapling, 3 young tree, 4 baobab. */

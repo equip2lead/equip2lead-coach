@@ -73,7 +73,7 @@ export default function Partners() {
     <main className="min-h-screen bg-white px-5 pb-16 pt-6">
       <div className="mx-auto max-w-xl">
         <Link href="/lead/welcome" className="flex items-center gap-2 text-[18px] font-black" style={{ color: ORANGE }}>
-          <Baobab size={34} /> Lead in 21
+          <Baobab size={34} /> Equip2Lead
         </Link>
         <h1 className="mt-6 text-[30px] font-black leading-tight">{s.pTitle}</h1>
         <p className="mt-3 text-[16px] font-semibold leading-relaxed text-[#6B5A4E]">{s.pBody}</p>

@@ -122,7 +122,7 @@ self.addEventListener('push', (event) => {
   } catch (e) {
     data = { body: event.data ? event.data.text() : '' };
   }
-  const title = data.title || 'Lead in 21';
+  const title = data.title || 'Equip2Lead';
   event.waitUntil(
     self.registration.showNotification(title, {
       body: data.body || '',

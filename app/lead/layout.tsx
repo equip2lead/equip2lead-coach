@@ -4,14 +4,14 @@ import Offline from '@/components/lead/Offline';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://equip2lead.app'),
-  title: 'Lead in 21 · Equip2Lead',
+  title: 'Equip2Lead · Lead on the go',
   description: 'Everyone can lead. Five minutes a day for 21 days to grow as a leader. 100% free, in English and French (Spanish coming soon).',
   manifest: '/lead/manifest.webmanifest',
   icons: { icon: '/lead/icon-192.png', apple: '/lead/apple-touch-icon.png' },
-  appleWebApp: { capable: true, title: 'Lead in 21', statusBarStyle: 'default' },
+  appleWebApp: { capable: true, title: 'Equip2Lead', statusBarStyle: 'default' },
   // The picture people see when the link is shared on WhatsApp, Facebook, LinkedIn…
   openGraph: {
-    title: 'Everyone can lead · Lead in 21',
+    title: 'Everyone can lead · Equip2Lead',
     description: '21 days · 5 minutes a day · 100% free. Tout le monde peut diriger.',
     url: 'https://equip2lead.app',
     siteName: 'Equip2Lead',

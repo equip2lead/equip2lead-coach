@@ -17,7 +17,7 @@ const TEXT: Record<Lang, { title: string; intro: string; updated: string; back: 
   en: {
     title: 'Privacy',
     intro:
-      'Lead in 21 is a free leadership app by Equip2Lead (Dr. Denis Ekobena). We keep as little about you as we can, we never sell it, and there are no ads.',
+      'The Equip2Lead app is a free leadership app by Equip2Lead (Dr. Denis Ekobena). We keep as little about you as we can, we never sell it, and there are no ads.',
     updated: `Last updated: ${UPDATED}`,
     back: 'Back',
     sections: [
@@ -61,7 +61,7 @@ const TEXT: Record<Lang, { title: string; intro: string; updated: string; back: 
       },
       {
         h: 'Young people',
-        p: 'Lead in 21 is for every age. If you are under 13, ask a parent or guardian before creating an account.',
+        p: 'The app is for every age. If you are under 13, ask a parent or guardian before creating an account.',
       },
       {
         h: 'Your choices',
@@ -79,7 +79,7 @@ const TEXT: Record<Lang, { title: string; intro: string; updated: string; back: 
   fr: {
     title: 'Confidentialité',
     intro:
-      'Diriger en 21 est une application gratuite de leadership d’Equip2Lead (Dr Denis Ekobena). Nous gardons le moins possible d’informations sur vous, nous ne les vendons jamais et il n’y a pas de publicité.',
+      'L’application Equip2Lead est une application gratuite de leadership d’Equip2Lead (Dr Denis Ekobena). Nous gardons le moins possible d’informations sur vous, nous ne les vendons jamais et il n’y a pas de publicité.',
     updated: `Mise à jour : 14 décembre 2026`,
     back: 'Retour',
     sections: [
@@ -123,7 +123,7 @@ const TEXT: Record<Lang, { title: string; intro: string; updated: string; back: 
       },
       {
         h: 'Les jeunes',
-        p: 'Diriger en 21 est pour tous les âges. Si vous avez moins de 13 ans, demandez l’accord d’un parent ou tuteur avant de créer un compte.',
+        p: 'L’application est pour tous les âges. Si vous avez moins de 13 ans, demandez l’accord d’un parent ou tuteur avant de créer un compte.',
       },
       {
         h: 'Vos choix',
@@ -141,7 +141,7 @@ const TEXT: Record<Lang, { title: string; intro: string; updated: string; back: 
   es: {
     title: 'Privacidad',
     intro:
-      'Liderar en 21 es una aplicación gratuita de liderazgo de Equip2Lead (Dr. Denis Ekobena). Guardamos lo mínimo sobre ti, nunca lo vendemos y no hay publicidad.',
+      'La app Equip2Lead es una aplicación gratuita de liderazgo de Equip2Lead (Dr. Denis Ekobena). Guardamos lo mínimo sobre ti, nunca lo vendemos y no hay publicidad.',
     updated: `Actualizado: 14 de diciembre de 2026`,
     back: 'Volver',
     sections: [

@@ -43,7 +43,7 @@ const STATUS_COLOR: Record<App['status'], string> = { new: '#F76707', reviewing:
 
 export default function AdminHome() {
   return (
-    <AdminGate title="Lead in 21 · Admin" back="/lead/admin">
+    <AdminGate title="Equip2Lead app · Admin" back="/lead/admin">
       <Dashboard />
     </AdminGate>
   );
@@ -82,7 +82,7 @@ function Dashboard() {
 
   return (
     <div className="px-4 pb-10 pt-6">
-      <h1 className="text-2xl font-extrabold">Lead in 21 · Admin</h1>
+      <h1 className="text-2xl font-extrabold">Equip2Lead app · Admin</h1>
       <div className="mt-4 flex gap-2">
         {(['numbers', 'partners'] as const).map((t) => (
           <button
@@ -216,7 +216,7 @@ function Dashboard() {
                 {a.audience && <p className="mt-2 text-sm font-bold text-[#6B5A4E]">Audience: {a.audience}</p>}
               </div>
               <div className="mt-3 flex flex-wrap gap-3 text-sm font-black" style={{ color: ORANGE }}>
-                <a href={`mailto:${a.email}?subject=${encodeURIComponent('Lead in 21 · ' + a.plan_title)}`}>✉ {a.email}</a>
+                <a href={`mailto:${a.email}?subject=${encodeURIComponent('Equip2Lead · ' + a.plan_title)}`}>✉ {a.email}</a>
                 {a.phone && <a href={`https://wa.me/${a.phone.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer">WhatsApp {a.phone}</a>}
                 {a.website && <a href={a.website.startsWith('http') ? a.website : `https://${a.website}`} target="_blank" rel="noopener noreferrer">Website</a>}
               </div>

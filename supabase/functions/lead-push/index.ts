@@ -1,4 +1,4 @@
-// Lead in 21: hourly daily-reminder sender. Called by pg_cron with the private cron key.
+// Equip2Lead app: hourly daily-reminder sender. Called by pg_cron with the private cron key.
 // Sends one push per day to people whose chosen hour has come and who have not learned today.
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 import webpush from 'npm:web-push@3.6.7';
@@ -9,19 +9,19 @@ const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE
 
 const TEXT = {
   en: {
-    title: 'Lead in 21',
+    title: 'Equip2Lead',
     day: (d: number) => `Day ${d} is ready: five minutes to grow as a leader.`,
     streak: (d: number, n: number) => `Keep your ${n}-day streak going. Day ${d} is waiting for you.`,
     week: (days: number, acts: number, d: number) => `This week: ${days} ${days === 1 ? 'day' : 'days'} learned, ${acts} ${acts === 1 ? 'action' : 'actions'} done. Day ${d} is ready. Keep going!`,
   },
   fr: {
-    title: 'Diriger en 21',
+    title: 'Equip2Lead',
     day: (d: number) => `Le jour ${d} est prêt : cinq minutes pour grandir comme leader.`,
     streak: (d: number, n: number) => `Gardez votre série de ${n} jours. Le jour ${d} vous attend.`,
     week: (days: number, acts: number, d: number) => `Cette semaine : ${days} ${days === 1 ? 'jour' : 'jours'} appris, ${acts} ${acts === 1 ? 'action faite' : 'actions faites'}. Le jour ${d} est prêt. Continuez !`,
   },
   es: {
-    title: 'Liderar en 21',
+    title: 'Equip2Lead',
     day: (d: number) => `El día ${d} está listo: cinco minutos para crecer como líder.`,
     streak: (d: number, n: number) => `Mantén tu racha de ${n} días. El día ${d} te espera.`,
     week: (days: number, acts: number, d: number) => `Esta semana: ${days} ${days === 1 ? 'día' : 'días'} aprendidos, ${acts} ${acts === 1 ? 'acción' : 'acciones'}. El día ${d} está listo. ¡Sigue así!`,

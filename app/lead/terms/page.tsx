@@ -15,13 +15,13 @@ type Section = { h: string; p?: string; list?: string[] };
 const TEXT: Record<Lang, { title: string; intro: string; updated: string; back: string; sections: Section[] }> = {
   en: {
     title: 'Terms of use',
-    intro: 'Lead in 21 is a free leadership app by Equip2Lead (Dr. Denis Ekobena). By using it you agree to these simple terms.',
+    intro: 'The Equip2Lead app is a free leadership app by Equip2Lead (Dr. Denis Ekobena). By using it you agree to these simple terms.',
     updated: `Last updated: ${UPDATED}`,
     back: 'Back',
     sections: [
       { h: 'Free to use', p: 'The app is free. There are no ads and no payments inside it. We may add new features, paths or partner plans over time.' },
       { h: 'Your account', list: ['Keep your PIN private. You are responsible for what happens with your account.', 'Give a real WhatsApp number that belongs to you.', 'You can stop using the app and ask us to delete your data at any time (see Privacy).'] },
-      { h: 'Using the app well', list: ['Use Lead in 21 for your own learning and for learning with others.', 'In Circles, use names that are respectful. Do not use the app to harass, mislead or harm anyone.', 'Do not try to break, overload or copy the app or its content.'] },
+      { h: 'Using the app well', list: ['Use the app for your own learning and for learning with others.', 'In Circles, use names that are respectful. Do not use the app to harass, mislead or harm anyone.', 'Do not try to break, overload or copy the app or its content.'] },
       { h: 'Our content', p: 'Lessons, audio, pictures, Zuri and the characters belong to Equip2Lead. You may share your progress picture and invite others, but you may not resell or republish the lessons. Videos in the Leaders tab belong to their owners and are shown through YouTube.' },
       { h: 'Learning, not professional advice', p: 'Lessons are for personal and leadership growth. They are not legal, medical, financial or psychological advice. If you are in danger or in crisis, please contact local help services.' },
       { h: 'Organisations', p: 'Plans added by partner organisations are their responsibility. We review them before they appear, and we may remove any plan that breaks these terms.' },
@@ -31,13 +31,13 @@ const TEXT: Record<Lang, { title: string; intro: string; updated: string; back: 
   },
   fr: {
     title: 'Conditions d’utilisation',
-    intro: 'Diriger en 21 est une application gratuite de leadership d’Equip2Lead (Dr Denis Ekobena). En l’utilisant, vous acceptez ces conditions simples.',
+    intro: 'L’application Equip2Lead est une application gratuite de leadership d’Equip2Lead (Dr Denis Ekobena). En l’utilisant, vous acceptez ces conditions simples.',
     updated: 'Mise à jour : 14 décembre 2026',
     back: 'Retour',
     sections: [
       { h: 'Gratuit', p: 'L’application est gratuite. Il n’y a ni publicité ni paiement. Nous pouvons ajouter de nouvelles fonctions, parcours ou plans de partenaires.' },
       { h: 'Votre compte', list: ['Gardez votre code PIN secret. Vous êtes responsable de ce qui se passe avec votre compte.', 'Utilisez un vrai numéro WhatsApp qui vous appartient.', 'Vous pouvez arrêter et demander la suppression de vos données à tout moment (voir Confidentialité).'] },
-      { h: 'Bien utiliser l’application', list: ['Utilisez Diriger en 21 pour apprendre, seul ou avec d’autres.', 'Dans les Cercles, utilisez des noms respectueux. N’utilisez pas l’application pour harceler, tromper ou nuire.', 'N’essayez pas de casser, surcharger ou copier l’application ou son contenu.'] },
+      { h: 'Bien utiliser l’application', list: ['Utilisez l’application pour apprendre, seul ou avec d’autres.', 'Dans les Cercles, utilisez des noms respectueux. N’utilisez pas l’application pour harceler, tromper ou nuire.', 'N’essayez pas de casser, surcharger ou copier l’application ou son contenu.'] },
       { h: 'Notre contenu', p: 'Les leçons, audios, images, Zuri et les personnages appartiennent à Equip2Lead. Vous pouvez partager votre image de progression et inviter d’autres personnes, mais pas revendre ni republier les leçons. Les vidéos de l’onglet Leaders appartiennent à leurs auteurs et sont diffusées via YouTube.' },
       { h: 'Apprentissage, pas conseil professionnel', p: 'Les leçons servent à la croissance personnelle et au leadership. Elles ne sont pas un avis juridique, médical, financier ou psychologique. En cas de danger ou de crise, contactez les services d’aide locaux.' },
       { h: 'Organisations', p: 'Les plans ajoutés par des organisations partenaires relèvent de leur responsabilité. Nous les examinons avant publication et pouvons retirer tout plan qui ne respecte pas ces conditions.' },
@@ -47,7 +47,7 @@ const TEXT: Record<Lang, { title: string; intro: string; updated: string; back: 
   },
   es: {
     title: 'Condiciones de uso',
-    intro: 'Liderar en 21 es una aplicación gratuita de Equip2Lead. Al usarla aceptas estas condiciones sencillas.',
+    intro: 'La app Equip2Lead es una aplicación gratuita de liderazgo. Al usarla aceptas estas condiciones sencillas.',
     updated: 'Actualizado: 14 de diciembre de 2026',
     back: 'Volver',
     sections: [

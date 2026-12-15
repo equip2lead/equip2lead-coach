@@ -26,6 +26,7 @@ import {
   syncWithAccount,
   totalXp,
   type LeadState,
+  bonusDay,
 } from '@/lib/lead/progress';
 
 export default function LeadHome() {
@@ -86,6 +87,7 @@ export default function LeadHome() {
   const day = currentDay(state);
   const today = lessons.find((l) => l.day === day);
   const todayStatus = dayStatus(state, day, preview);
+  const bonus = bonusDay(state);
   const allDone = Object.keys(state.done).length >= 21;
   const pathIdx = Math.ceil(day / 7) - 1;
 
@@ -181,6 +183,25 @@ export default function LeadHome() {
       )}
 
       {/* Already done today */}
+      {todayStatus === 'tomorrow' && !allDone && bonus && (
+        <section className="mb-4 rounded-3xl border-2 border-[#B2F2BB] bg-[#EBFBEE] p-4">
+          <p className="font-extrabold leading-snug text-[#2B8A3E]">{s.bonusAsk}</p>
+          <button
+            type="button"
+            onClick={() => {
+              const r = state.done[bonus];
+              const rec = { ...r, acted: new Date().toISOString() };
+              const next = { ...state, done: { ...state.done, [bonus]: rec } };
+              saveState(next);
+              setState(next);
+              saveDayToAccount(bonus, rec);
+            }}
+            className="mt-3 w-full rounded-2xl bg-[#2F9E44] px-4 py-3 font-black text-white shadow-[0_4px_0_#237032]"
+          >
+            {s.bonusBtn}
+          </button>
+        </section>
+      )}
       {todayStatus === 'tomorrow' && !allDone && (
         <section className="mb-6 rounded-3xl border-2 border-[#FFD8B5] bg-[#FFF8F0] p-4">
           <div className="flex items-center gap-3">

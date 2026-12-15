@@ -67,7 +67,7 @@ export default function Certificate() {
             <div className="flex items-center gap-3">
               <Baobab size={52} />
               <span className="text-[28px] font-black tracking-tight" style={{ color: '#F76707' }}>
-                {base.appName} · Equip2Lead
+                Equip2Lead
               </span>
             </div>
             <div>
