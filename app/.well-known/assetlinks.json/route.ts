@@ -7,12 +7,13 @@ import { NextResponse } from 'next/server';
 export const dynamic = 'force-dynamic';
 
 const PACKAGE = process.env.ANDROID_PACKAGE || 'app.equip2lead.leadin21';
+// Google Play app signing key (Play Console → App integrity → App signing). Public value, safe to keep in code.
+const PLAY_SIGNING_KEY = 'BF:15:3E:49:3C:C8:4F:89:2D:CF:DF:13:E6:50:D4:03:7E:8E:01:1B:C6:18:60:22:EC:C2:16:47:A8:08:D4:55';
 
 export function GET() {
-  const prints = (process.env.ANDROID_CERT_SHA256 || '')
-    .split(',')
+  const prints = [PLAY_SIGNING_KEY, ...(process.env.ANDROID_CERT_SHA256 || '').split(',')]
     .map((s) => s.trim().toUpperCase())
-    .filter(Boolean);
+    .filter((v, i, a) => v && a.indexOf(v) === i);
   const body = prints.length
     ? [
         {
