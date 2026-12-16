@@ -19,7 +19,6 @@ import {
   type BadgeId,
 } from '@/lib/lead/account';
 import { art } from '@/lib/lead/art';
-import { createClient } from '@/lib/supabase/client';
 import { setVoiceOn, voiceOn, voiceReady } from '@/lib/lead/voice';
 import { streakLabel, flag, LANGS, SOON, t as tBase, type Lang } from '@/lib/lead/i18n';
 import { ta } from '@/lib/lead/i18n-app';
@@ -87,7 +86,6 @@ type BIP = Event & { prompt: () => Promise<void>; userChoice: Promise<unknown> }
 export default function MeScreen({ mode }: { mode: 'me' | 'settings' }) {
   const [state, setState] = useState<LeadState | null>(null);
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
-  const [isAdmin, setIsAdmin] = useState(false);
   const [voice, setVoice] = useState(true);
   useEffect(() => setVoice(voiceOn()), []);
   const [info, setInfo] = useState<{ phone: string | null; email: string | null } | null>(null);
@@ -116,7 +114,6 @@ export default function MeScreen({ mode }: { mode: 'me' | 'settings' }) {
     if (new URLSearchParams(window.location.search).get('newpin') === '1') setPinOpen(true);
     syncWithAccount(s).then(async ({ state: merged, signedIn }) => {
       setSignedIn(signedIn);
-      if (signedIn) createClient().rpc('is_admin').then(({ data }) => setIsAdmin(!!data), () => {});
       if (signedIn) {
         setState(merged);
         setInfo(await accountInfo());
@@ -532,11 +529,6 @@ export default function MeScreen({ mode }: { mode: 'me' | 'settings' }) {
         {mode === 'settings' && (
           <Link href="/lead/delete-account" className="underline underline-offset-4">
             {state.lang === 'fr' ? 'Supprimer mon compte' : state.lang === 'es' ? 'Eliminar mi cuenta' : 'Delete my account'}
-          </Link>
-        )}
-        {isAdmin && (
-          <Link href="/lead/admin" className="text-[#F76707] underline underline-offset-4">
-            Admin
           </Link>
         )}
       </div>

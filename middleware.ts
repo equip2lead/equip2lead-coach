@@ -29,6 +29,15 @@ export async function middleware(request: NextRequest) {
       url.pathname = '/lead'; // the app itself
       return NextResponse.rewrite(url);
     }
+    if (path === '/admin' || path === '/lead/leaders/admin') {
+      // the app's own admin area (separate login); the coaching site keeps its /admin
+      url.pathname = '/lead/admin';
+      if (path !== '/admin') {
+        url.search = '?tab=videos';
+        return NextResponse.redirect(url);
+      }
+      return NextResponse.rewrite(url);
+    }
     if (path === '/dashboard') {
       // where sign-in lands on the coaching site; on the app, go home instead
       url.pathname = '/';

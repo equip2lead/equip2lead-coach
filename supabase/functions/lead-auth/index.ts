@@ -133,6 +133,30 @@ Deno.serve(async (req) => {
       return json(req, { ok: true, phone: usePhone });
     }
 
+    if (body.action === 'admin_reset_pin') {
+      // Super admin only: give someone a new random PIN. It is shown once and never stored readable.
+      const { data: me } = await admin.from('profiles').select('role, email').eq('id', user.id).maybeSingle();
+      if (me?.role !== 'super_admin') return json(req, { error: 'forbidden' }, 403);
+      const target = String(body.user_id ?? '');
+      if (!/^[0-9a-f-]{36}$/i.test(target)) return json(req, { error: 'invalid' }, 400);
+      const { data: row } = await admin.from('lead_pins').select('user_id').eq('user_id', target).maybeSingle();
+      if (!row) return json(req, { error: 'not_found' }, 404);
+      const fresh = String(crypto.getRandomValues(new Uint32Array(1))[0] % 10000).padStart(4, '0');
+      const salt = newSalt();
+      const { error } = await admin
+        .from('lead_pins')
+        .update({ salt, pin_hash: await hashPin(fresh, salt), failed: 0, locked_until: null, updated_at: new Date().toISOString() })
+        .eq('user_id', target);
+      if (error) return json(req, { error: 'failed' }, 500);
+      await admin.from('super_admin_log').insert({
+        actor_id: user.id,
+        actor_email: me.email ?? user.email ?? '',
+        action: 'lead_pin_reset',
+        target_user_id: target,
+      });
+      return json(req, { pin: fresh });
+    }
+
     if (body.action === 'set_email') {
       // Backup email: set it unconfirmed; the browser then sends a sign-in link to confirm it.
       const email = String(body.email ?? '').trim().toLowerCase();

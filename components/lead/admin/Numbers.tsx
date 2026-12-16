@@ -1,10 +1,8 @@
 'use client';
 
-import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
-import AdminGate from '@/components/lead/AdminGate';
 import { flag } from '@/lib/lead/i18n';
-import { createClient } from '@/lib/supabase/client';
+import { adminClient as createClient } from '@/lib/lead/adminClient';
 
 // Admin hub for Lead in 21: numbers, organisation applications, and the video library.
 
@@ -41,66 +39,20 @@ type App = {
 const STATUS: App['status'][] = ['new', 'reviewing', 'approved', 'declined'];
 const STATUS_COLOR: Record<App['status'], string> = { new: '#F76707', reviewing: '#7048E8', approved: '#2F9E44', declined: '#868E96' };
 
-export default function AdminHome() {
-  return (
-    <AdminGate title="Equip2Lead app · Admin" back="/lead/admin">
-      <Dashboard />
-    </AdminGate>
-  );
-}
-
-function Dashboard() {
-  const [tab, setTab] = useState<'numbers' | 'partners'>('numbers');
+export function Numbers() {
   const [stats, setStats] = useState<Stats | null>(null);
-  const [apps, setApps] = useState<App[]>([]);
   const [days, setDays] = useState(14);
-
-  const loadApps = useCallback(async () => {
-    const { data } = await createClient().from('lead_partner_applications').select('*').order('created_at', { ascending: false });
-    setApps((data ?? []) as App[]);
-  }, []);
-
   useEffect(() => {
     createClient()
       .rpc('lead_admin_stats', { p_days: days })
       .then(({ data }) => setStats(data as Stats));
   }, [days]);
-  useEffect(() => {
-    loadApps();
-  }, [loadApps]);
-
-  const setStatus = async (a: App, status: App['status']) => {
-    await createClient().from('lead_partner_applications').update({ status }).eq('id', a.id);
-    loadApps();
-  };
-  const setNote = async (a: App, admin_note: string) => {
-    await createClient().from('lead_partner_applications').update({ admin_note: admin_note || null }).eq('id', a.id);
-  };
-
   const maxDaily = Math.max(1, ...(stats?.daily ?? []).map((d) => d.new));
   const day1 = stats?.funnel.find((f) => f.day === 1)?.done ?? 0;
 
   return (
-    <div className="px-4 pb-10 pt-6">
-      <h1 className="text-2xl font-extrabold">Equip2Lead app · Admin</h1>
-      <div className="mt-4 flex gap-2">
-        {(['numbers', 'partners'] as const).map((t) => (
-          <button
-            key={t}
-            onClick={() => setTab(t)}
-            className="rounded-full border-2 px-4 py-1.5 text-sm font-black"
-            style={tab === t ? { background: ORANGE, borderColor: ORANGE, color: '#fff' } : { borderColor: '#EFE6DD', color: '#6B5A4E' }}
-          >
-            {t === 'numbers' ? 'Numbers' : `Organisations${stats?.partners_new ? ` (${stats.partners_new} new)` : ''}`}
-          </button>
-        ))}
-        <Link href="/lead/leaders/admin" className="rounded-full border-2 border-[#EFE6DD] px-4 py-1.5 text-sm font-black text-[#6B5A4E]">
-          Videos ›
-        </Link>
-      </div>
-
-      {tab === 'numbers' && (
-        <>
+    <div>
+      <h1 className="text-2xl font-black">Numbers</h1>
           {!stats ? (
             <p className="mt-6 font-bold text-[#8A7B70]">Loading…</p>
           ) : (
@@ -117,7 +69,7 @@ function Dashboard() {
                 Counts are per phone, without names. Counting started on 14 Dec 2026. Visit details by page and country are also in Vercel → Analytics.
               </p>
 
-              <section className="mt-6 rounded-3xl border-2 border-[#EFE6DD] p-4">
+              <section className="mt-6 rounded-3xl border-2 border-[#EFE6DD] bg-white p-4">
                 <div className="flex items-center justify-between">
                   <h2 className="font-black">New learners per day</h2>
                   <select className="rounded-lg border-2 border-[#EFE6DD] px-2 py-1 text-sm font-bold" value={days} onChange={(e) => setDays(Number(e.target.value))}>
@@ -139,7 +91,7 @@ function Dashboard() {
                 </div>
               </section>
 
-              <section className="mt-4 rounded-3xl border-2 border-[#EFE6DD] p-4">
+              <section className="mt-4 rounded-3xl border-2 border-[#EFE6DD] bg-white p-4">
                 <h2 className="font-black">How far people get</h2>
                 <p className="text-xs font-bold text-[#AFA69C]">Phones that finished each day</p>
                 <div className="mt-3 space-y-1">
@@ -163,7 +115,7 @@ function Dashboard() {
               </section>
 
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                <section className="rounded-3xl border-2 border-[#EFE6DD] p-4">
+                <section className="rounded-3xl border-2 border-[#EFE6DD] bg-white p-4">
                   <h2 className="font-black">Languages</h2>
                   {Object.entries(stats.by_lang).length === 0 && <p className="mt-2 text-sm font-bold text-[#AFA69C]">No data yet.</p>}
                   {Object.entries(stats.by_lang).map(([l, n]) => (
@@ -173,7 +125,7 @@ function Dashboard() {
                     </div>
                   ))}
                 </section>
-                <section className="rounded-3xl border-2 border-[#EFE6DD] p-4">
+                <section className="rounded-3xl border-2 border-[#EFE6DD] bg-white p-4">
                   <h2 className="font-black">Countries</h2>
                   {stats.by_country.length === 0 && <p className="mt-2 text-sm font-bold text-[#AFA69C]">No data yet.</p>}
                   {stats.by_country.map((c) => (
@@ -188,14 +140,35 @@ function Dashboard() {
               </div>
             </>
           )}
-        </>
-      )}
+    </div>
+  );
+}
 
-      {tab === 'partners' && (
+export function Organisations() {
+  const [apps, setApps] = useState<App[]>([]);
+  const loadApps = useCallback(async () => {
+    const { data } = await createClient().from('lead_partner_applications').select('*').order('created_at', { ascending: false });
+    setApps((data ?? []) as App[]);
+  }, []);
+  useEffect(() => {
+    loadApps();
+  }, [loadApps]);
+
+  const setStatus = async (a: App, status: App['status']) => {
+    await createClient().from('lead_partner_applications').update({ status }).eq('id', a.id);
+    loadApps();
+  };
+  const setNote = async (a: App, admin_note: string) => {
+    await createClient().from('lead_partner_applications').update({ admin_note: admin_note || null }).eq('id', a.id);
+  };
+
+  return (
+    <div>
+      <h1 className="text-2xl font-black">Organisations</h1>
         <div className="mt-5 space-y-4">
           {apps.length === 0 && <p className="font-bold text-[#8A7B70]">No applications yet.</p>}
           {apps.map((a) => (
-            <article key={a.id} className="rounded-3xl border-2 border-[#EFE6DD] p-4">
+            <article key={a.id} className="rounded-3xl border-2 border-[#EFE6DD] bg-white p-4">
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <h2 className="text-lg font-extrabold leading-snug">{a.org_name}</h2>
@@ -243,7 +216,6 @@ function Dashboard() {
             </article>
           ))}
         </div>
-      )}
     </div>
   );
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { createClient } from '@/lib/supabase/client';
+import { adminClient as createClient } from '@/lib/lead/adminClient';
 import { parseYouTubeId, thumb, topicName, TOPICS, type Topic, type Video } from '@/lib/lead/videos';
 
 // Admin page for the Leaders library: paste a YouTube link, check it, pick a subject, save.
@@ -34,9 +34,6 @@ const REASONS: Record<string, string> = {
 };
 
 export default function LeadersAdmin() {
-  const [who, setWho] = useState<'loading' | 'out' | 'denied' | 'admin'>('loading');
-  const [email, setEmail] = useState('');
-  const [sent, setSent] = useState(false);
   const [list, setList] = useState<Video[]>([]);
   const [f, setF] = useState<Form>(EMPTY);
   const [editing, setEditing] = useState<string | null>(null);
@@ -50,15 +47,7 @@ export default function LeadersAdmin() {
   }, []);
 
   useEffect(() => {
-    (async () => {
-      const sb = createClient();
-      const { data: u } = await sb.auth.getUser();
-      if (!u.user) return setWho('out');
-      const { data: ok } = await sb.rpc('is_admin');
-      if (!ok) return setWho('denied');
-      setWho('admin');
-      load();
-    })();
+    load();
   }, [load]);
 
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setF((p) => ({ ...p, [k]: v }));
@@ -141,48 +130,14 @@ export default function LeadersAdmin() {
     load();
   };
 
-  if (who === 'loading') return null;
-
-  if (who === 'out' || who === 'denied')
-    return (
-      <div className="px-5 pt-10">
-        <h1 className="text-2xl font-extrabold">Leaders library · Admin</h1>
-        {who === 'denied' ? (
-          <p className="mt-3 font-bold text-[#8A7B70]">This account is not an admin.</p>
-        ) : sent ? (
-          <p className="mt-3 font-bold text-[#2F9E44]">Check your email and tap the link.</p>
-        ) : (
-          <>
-            <p className="mt-3 font-bold text-[#8A7B70]">Sign in with your admin email. We will send you a link.</p>
-            <input className={inp} type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
-            <button
-              className={btn}
-              style={{ background: ORANGE }}
-              onClick={async () => {
-                const { error } = await createClient().auth.signInWithOtp({
-                  email: email.trim(),
-                  options: { shouldCreateUser: false, emailRedirectTo: `${window.location.origin}/lead/leaders/admin` },
-                });
-                if (!error) setSent(true);
-                else setMsg('Could not send the link.');
-              }}
-            >
-              Send link
-            </button>
-            {msg && <p className="mt-3 font-bold text-[#E03131]">{msg}</p>}
-          </>
-        )}
-      </div>
-    );
-
   return (
-    <div className="px-4 pb-10 pt-6">
-      <h1 className="text-2xl font-extrabold">Leaders library · Admin</h1>
+    <div>
+      <h1 className="text-2xl font-black">Leader videos</h1>
       <p className="mt-1 text-sm font-bold text-[#8A7B70]">
         Use only videos from the leader&apos;s own channel or an official one (TEDx, the organisation&apos;s channel). Your own videos can be public or unlisted.
       </p>
 
-      <section className="mt-5 rounded-3xl border-2 border-[#EFE6DD] p-4">
+      <section className="mt-5 rounded-3xl border-2 border-[#EFE6DD] bg-white p-4">
         <h2 className="font-extrabold">{editing ? 'Edit video' : 'Add a video'}</h2>
         <label className={lbl}>YouTube link</label>
         <div className="flex gap-2">
@@ -250,7 +205,7 @@ export default function LeadersAdmin() {
       <h2 className="mt-7 font-extrabold">In the library ({list.length})</h2>
       <div className="mt-3 grid gap-3">
         {list.map((v) => (
-          <div key={v.id} className="flex gap-3 rounded-2xl border-2 border-[#EFE6DD] p-3" style={{ opacity: v.published ? 1 : 0.55 }}>
+          <div key={v.id} className="flex gap-3 rounded-2xl border-2 border-[#EFE6DD] bg-white p-3" style={{ opacity: v.published ? 1 : 0.55 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={thumb(v.youtube_id)} alt="" className="aspect-video w-28 shrink-0 rounded-xl object-cover" />
             <div className="min-w-0 flex-1">

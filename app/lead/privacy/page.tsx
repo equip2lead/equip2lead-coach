@@ -33,6 +33,7 @@ const TEXT: Record<Lang, { title: string; intro: string; updated: string; back: 
           'A backup email, only if you add one.',
           'Your first name, country and language.',
           'The days you finish, your points, and the action and reflection you write at the end of each day.',
+          'The Equip2Lead administrator can see your name, number, email, country and number of days done, to help you (for example with a forgotten PIN).',
         ],
       },
       {
@@ -95,6 +96,7 @@ const TEXT: Record<Lang, { title: string; intro: string; updated: string; back: 
           'Un e-mail de secours, seulement si vous en ajoutez un.',
           'Votre prénom, votre pays et votre langue.',
           'Les jours terminés, vos points, et l’action et la réflexion que vous écrivez à la fin de chaque jour.',
+          'L’administrateur d’Equip2Lead peut voir votre prénom, votre numéro, votre e-mail, votre pays et le nombre de jours faits, pour vous aider (par exemple si vous oubliez votre code PIN).',
         ],
       },
       {
@@ -157,6 +159,7 @@ const TEXT: Record<Lang, { title: string; intro: string; updated: string; back: 
           'Un correo de respaldo, solo si lo añades.',
           'Tu nombre, país e idioma.',
           'Los días completados, tus puntos y la acción y reflexión que escribes al final de cada día.',
+          'El administrador de Equip2Lead puede ver tu nombre, número, correo, país y días completados, para ayudarte (por ejemplo, si olvidas tu PIN).',
         ],
       },
       { h: 'Recordatorios', p: 'Si activas los recordatorios, guardamos la dirección de notificación de tu teléfono, la hora elegida y tu zona horaria.' },

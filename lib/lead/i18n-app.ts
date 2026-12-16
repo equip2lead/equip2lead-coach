@@ -42,7 +42,7 @@ const en = {
   serverError: 'Something went wrong. Check your connection and try again.',
   useEmail: 'Use email instead',
   forgotPin: 'Forgot your PIN?',
-  forgotBody: 'If you added a backup email, we will send you a sign-in link. Then set a new PIN on your Me page.',
+  forgotBody: 'If you added a backup email, we will send you a sign-in link. Then set a new PIN on your Me page. No backup email? Write to equip2lead@gmail.com with your number and we will help you.',
   sendLink: 'Send me a link',
   linkSent: 'Check your email and tap the link.',
   // me
@@ -213,7 +213,7 @@ const fr: S = {
   serverError: 'Un problème est survenu. Vérifiez votre connexion et réessayez.',
   useEmail: 'Utiliser un e-mail',
   forgotPin: 'Code PIN oublié ?',
-  forgotBody: 'Si vous avez ajouté un e-mail de secours, nous vous envoyons un lien de connexion. Ensuite, choisissez un nouveau code dans « Moi ».',
+  forgotBody: 'Si vous avez ajouté un e-mail de secours, nous vous envoyons un lien de connexion. Ensuite, choisissez un nouveau code dans « Moi ». Pas d’e-mail de secours ? Écrivez à equip2lead@gmail.com avec votre numéro et nous vous aiderons.',
   sendLink: 'Envoyez-moi un lien',
   linkSent: 'Vérifiez vos e-mails et touchez le lien.',
   me: 'Moi',
