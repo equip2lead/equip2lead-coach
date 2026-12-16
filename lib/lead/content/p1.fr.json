@@ -8,9 +8,9 @@
    "Deux : le leadership est un comportement appris, un ensemble de compétences observables que toute personne volontaire peut développer. Personne ne naît achevé.",
    "Trois : le leadership n'est pas ce que nous faisons, c'est ce que nous sommes. Il n'a rien à voir avec l'âge, l'ancienneté ou le poste.",
    "Quatre, la définition la plus haute : le leadership, c'est amener les gens à faire ce qui doit être fait, quand et comme il faut le faire, parce qu'ils ont envie de le faire.",
-   "Il existe aussi trois façons d'exercer le leadership. Faire les choses AUX gens, c'est les utiliser. Faire les choses POUR les gens, c'est les rendre dépendants. Faire les choses À TRAVERS les gens, c'est faire grandir tout le monde. Seule la troisième est le vrai leadership. La prochaine fois que vous direz « Pourquoi personne ne fait rien ? », regardez-vous dans le miroir. Le leadership commence par vous, à tout âge, là où vous êtes."
+   "Il y a trois façons d'exercer le leadership. Se servir DES gens, c'est les exploiter. Faire À LA PLACE des gens, c'est les rendre dépendants. Agir AVEC les gens, c'est les faire grandir. Seule la troisième est le vrai leadership. Le vrai leadership accomplit les choses AVEC les gens, et transforme leur vie dans le processus. Demandez-vous : est-ce que je me sers des gens, est-ce que je fais à leur place, ou est-ce que j'agis avec eux ? La prochaine fois que vous direz « Pourquoi personne ne fait rien ? », regardez-vous dans le miroir. Le leadership commence par vous, à tout âge, là où vous êtes."
   ],
-  "example": "Pensez à Maman Ngono, dans une petite rue de Yaoundé. Elle n'a aucun titre. Avant la saison des pluies, elle nettoie d'abord la rigole devant sa propre maison. Puis elle frappe chez ses voisins et demande à chaque famille de nettoyer la sienne. Le samedi, toute la rue est au travail, et personne n'a été forcé. Son influence a fait bouger les gens (un). Elle l'a appris en regardant sa propre mère (deux). Cela venait de qui elle est, pas d'un poste (trois). Et les gens ont fait ce qu'il fallait parce qu'ils le voulaient (quatre). Elle a dirigé À TRAVERS les autres.",
+  "example": "Pensez à Maman Ngono, dans une petite rue de Yaoundé. Elle n'a aucun titre. Avant la saison des pluies, elle nettoie d'abord la rigole devant sa propre maison. Puis elle frappe chez ses voisins et demande à chaque famille de nettoyer la sienne. Le samedi, toute la rue est au travail, et personne n'a été forcé. Son influence a fait bouger les gens (un). Elle l'a appris en regardant sa propre mère (deux). Cela venait de qui elle est, pas d'un poste (trois). Et les gens ont fait ce qu'il fallait parce qu'ils le voulaient (quatre). Elle a agi avec les gens.",
   "closing": "Retenez ceci : le leadership n'est pas un titre qu'on attend. C'est une influence qu'on choisit d'exercer, aujourd'hui. Demandez-vous : où puis-je aider une personne à penser, agir ou devenir meilleure avant ce soir ? Maintenant, voyons ce que vous feriez.",
   "scenarios": [
    {
@@ -26,13 +26,13 @@
      {
       "key": "B",
       "text": "J'en parle à deux voisins, nous décidons d'un plan ensemble, et nous signalons la fuite ou faisons venir un plombier.",
-      "feedback": "C'est diriger À TRAVERS les gens : chacun agit et chacun grandit. +10 XP",
+      "feedback": "C'est agir avec les gens : chacun s'implique et chacun grandit. +10 XP",
       "correct": true
      },
      {
       "key": "C",
       "text": "Je répare moi-même chaque soir sans rien dire à personne.",
-      "feedback": "Généreux, mais tout faire POUR les autres les garde dépendants. Le leader implique les autres.",
+      "feedback": "Généreux, mais tout faire à la place des autres les garde dépendants. Le leader implique les autres.",
       "correct": false
      }
     ]
@@ -51,15 +51,15 @@
     "prompt": "Reliez les paires",
     "pairs": [
      [
-      "Faire les choses AUX gens",
-      "les utiliser"
+      "Se servir des gens",
+      "les exploiter"
      ],
      [
-      "Faire les choses POUR les gens",
+      "Faire à la place des gens",
       "les rendre dépendants"
      ],
      [
-      "Faire les choses À TRAVERS les gens",
+      "Agir avec les gens",
       "tout le monde grandit"
      ]
     ]

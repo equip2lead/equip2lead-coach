@@ -207,58 +207,102 @@ function Fill({ q, s, distractors, onWrong, onRight, solved }: Handlers & { q: E
 function Match({ q, s, onWrong, onRight }: Handlers & { q: Extract<Quiz, { type: 'match' }>; s: Strings }) {
   const rights = useMemo(() => shuffle(q.pairs.map((p, i) => ({ text: p[1], i }))), [q]);
   const [left, setLeft] = useState<number | null>(null);
+  const [right, setRight] = useState<string | null>(null);
   const [matched, setMatched] = useState<number[]>([]);
-  const [flash, setFlash] = useState<number | null>(null);
+  const [flash, setFlash] = useState<{ l: number; r: string } | null>(null);
+  const [misses, setMisses] = useState<Record<number, number>>({});
+  const [hint, setHint] = useState<number | null>(null);
 
-  // Several left items can share one right answer ("killer" / "protector").
-  const tryPair = (rightIdx: number) => {
-    if (left === null) return;
-    if (q.pairs[left][1] === q.pairs[rightIdx][1]) {
-      const next = [...matched, left];
+  // Either side can be tapped first. Several left items can share one right answer ("killer" / "protector").
+  const check = (l: number, r: string) => {
+    setLeft(null);
+    setRight(null);
+    if (q.pairs[l][1] === r) {
+      const next = [...matched, l];
       setMatched(next);
-      setLeft(null);
+      setHint(null);
       if (next.length === q.pairs.length) onRight();
     } else {
-      setFlash(rightIdx);
-      setTimeout(() => setFlash(null), 500);
+      setFlash({ l, r });
+      setTimeout(() => setFlash(null), 900);
+      const n = (misses[l] ?? 0) + 1;
+      setMisses((m) => ({ ...m, [l]: n }));
+      // After two wrong tries on the same item, show its right answer.
+      setHint(n >= 2 ? l : null);
       onWrong();
     }
   };
+  const pickLeft = (i: number) => (right !== null ? check(i, right) : setLeft(left === i ? null : i));
+  const pickRight = (text: string) => (left !== null ? check(left, text) : setRight(right === text ? null : text));
   const allRightMatched = (text: string) =>
     q.pairs.every((p, i) => p[1] !== text || matched.includes(i));
   const uniqueRights = rights.filter((r, idx) => rights.findIndex((x) => x.text === r.text) === idx);
+  const done = matched.length === q.pairs.length;
 
   return (
     <>
       <p className="mb-4 text-sm font-semibold text-[#8A7B70]">{s.matchHint}</p>
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-2">
-          {q.pairs.map((p, i) => (
-            <button
-              key={i}
-              disabled={matched.includes(i)}
-              onClick={() => setLeft(i)}
-              className="w-full rounded-xl border-2 bg-white px-3 py-3 text-left text-sm font-bold transition disabled:opacity-40"
-              style={{ borderColor: matched.includes(i) ? GREEN : left === i ? '#F97316' : '#F1E6DC' }}
-            >
-              {p[0]}
-            </button>
-          ))}
+          {q.pairs.map((p, i) => {
+            const isMatched = matched.includes(i);
+            const border = flash?.l === i ? RED : isMatched ? GREEN : left === i ? '#F97316' : '#F1E6DC';
+            return (
+              <button
+                key={i}
+                disabled={isMatched}
+                onClick={() => pickLeft(i)}
+                className="w-full rounded-xl border-2 bg-white px-3 py-3 text-left text-sm font-bold transition disabled:opacity-60"
+                style={{ borderColor: border, background: left === i ? '#FFF7ED' : isMatched ? '#F0FDF4' : '#fff' }}
+              >
+                {p[0]}
+                {isMatched && <span className="mt-1 block text-xs font-extrabold text-[#166534]">✓ {p[1]}</span>}
+              </button>
+            );
+          })}
         </div>
         <div className="space-y-2">
-          {uniqueRights.map((r) => (
-            <button
-              key={r.i}
-              disabled={allRightMatched(r.text)}
-              onClick={() => tryPair(r.i)}
-              className="w-full rounded-xl border-2 bg-white px-3 py-3 text-left text-sm font-bold transition disabled:opacity-40"
-              style={{ borderColor: flash === r.i ? RED : allRightMatched(r.text) ? GREEN : '#F1E6DC' }}
-            >
-              {r.text}
-            </button>
-          ))}
+          {uniqueRights.map((r) => {
+            const full = allRightMatched(r.text);
+            const border = flash?.r === r.text ? RED : full ? GREEN : right === r.text ? '#F97316' : '#F1E6DC';
+            return (
+              <button
+                key={r.i}
+                disabled={full}
+                onClick={() => pickRight(r.text)}
+                className="w-full rounded-xl border-2 bg-white px-3 py-3 text-left text-sm font-bold transition disabled:opacity-40"
+                style={{ borderColor: border, background: right === r.text ? '#FFF7ED' : '#fff' }}
+              >
+                {r.text}
+              </button>
+            );
+          })}
         </div>
       </div>
+      {!done && flash && (
+        <p className="mt-3 font-bold text-[#DC2626]">
+          {s.notQuite}
+          {hint !== null && (
+            <span className="mt-1 block font-semibold text-[#3F3A36]">
+              {q.pairs[hint][0]} → {q.pairs[hint][1]}
+            </span>
+          )}
+        </p>
+      )}
+      {!done && !flash && hint !== null && (
+        <p className="mt-3 font-semibold text-[#3F3A36]">
+          {q.pairs[hint][0]} → {q.pairs[hint][1]}
+        </p>
+      )}
+      {done && (
+        <ul className="mt-4 space-y-1 rounded-2xl border-2 border-[#BBF7D0] bg-white p-3 text-sm font-bold text-[#166534]">
+          {q.pairs.map((p, i) => (
+            <li key={i}>
+              {p[0]} → {p[1]}
+            </li>
+          ))}
+        </ul>
+      )}
     </>
   );
 }

@@ -8,9 +8,9 @@
    "Dos: el liderazgo es un comportamiento aprendido, un conjunto de habilidades observables que cualquier persona dispuesta puede desarrollar. Nadie nace terminado.",
    "Tres: el liderazgo no es lo que hacemos, es lo que somos. No tiene nada que ver con la edad, la antigüedad o el cargo.",
    "Cuatro, la definición más alta: el liderazgo es lograr que las personas hagan lo que hay que hacer, cuando y como hay que hacerlo, porque ellas quieren hacerlo.",
-   "También hay tres maneras de usar el liderazgo. Hacer las cosas A las personas es usarlas. Hacer las cosas POR las personas las vuelve dependientes. Hacer las cosas A TRAVÉS de las personas hace crecer a todos. Solo la tercera es verdadero liderazgo. La próxima vez que diga «¿Por qué nadie hace nada?», mírese al espejo. El liderazgo empieza por usted, a cualquier edad, dondequiera que esté."
+   "Hay tres maneras de usar el liderazgo. Usar a las personas solo le sirve a usted. Hacerlo todo por las personas las vuelve dependientes. Trabajar con y a través de las personas hace crecer a todos. Solo la tercera es verdadero liderazgo. El verdadero liderazgo logra las cosas con y a través de las personas, y transforma sus vidas en el proceso. Pregúntese: ¿estoy usando a las personas, lo hago todo por ellas, o trabajo con y a través de ellas? La próxima vez que diga «¿Por qué nadie hace nada?», mírese al espejo. El liderazgo empieza por usted, a cualquier edad, dondequiera que esté."
   ],
-  "example": "Piense en Mamá Ngono, en una calle pequeña de Yaundé. No tiene ningún título. Antes de la temporada de lluvias, primero limpia la cuneta frente a su propia casa. Luego toca a la puerta de sus vecinos y pide a cada familia que limpie la suya. El sábado, toda la calle está trabajando, y nadie fue obligado. Su influencia movió a la gente (uno). Lo aprendió viendo a su propia madre (dos). Nació de quién es ella, no de un cargo (tres). Y la gente hizo lo que había que hacer porque quiso (cuatro). Ella lideró A TRAVÉS de los demás.",
+  "example": "Piense en Mamá Ngono, en una calle pequeña de Yaundé. No tiene ningún título. Antes de la temporada de lluvias, primero limpia la cuneta frente a su propia casa. Luego toca a la puerta de sus vecinos y pide a cada familia que limpie la suya. El sábado, toda la calle está trabajando, y nadie fue obligado. Su influencia movió a la gente (uno). Lo aprendió viendo a su propia madre (dos). Nació de quién es ella, no de un cargo (tres). Y la gente hizo lo que había que hacer porque quiso (cuatro). Ella trabajó con y a través de las personas.",
   "closing": "Recuerde: el liderazgo no es un título que se espera. Es una influencia que usted decide usar, hoy. Pregúntese: ¿dónde puedo ayudar a una persona a pensar, actuar o ser mejor antes de esta noche? Ahora, veamos qué haría usted.",
   "scenarios": [
    {
@@ -26,13 +26,13 @@
      {
       "key": "B",
       "text": "Hablo con dos vecinos, acordamos un plan juntos y reportamos la fuga o llamamos a un fontanero.",
-      "feedback": "Eso es liderar A TRAVÉS de las personas: todos actúan y todos crecen. +10 XP",
+      "feedback": "Eso es trabajar con y a través de las personas: todos actúan y todos crecen. +10 XP",
       "correct": true
      },
      {
       "key": "C",
       "text": "La remiendo yo solo cada noche sin decírselo a nadie.",
-      "feedback": "Generoso, pero hacerlo todo POR los demás los mantiene dependientes. El líder involucra a otros.",
+      "feedback": "Generoso, pero hacerlo todo por los demás los mantiene dependientes. El líder involucra a otros.",
       "correct": false
      }
     ]
@@ -51,15 +51,15 @@
     "prompt": "Una las parejas",
     "pairs": [
      [
-      "Hacer las cosas A las personas",
-      "usarlas"
+      "Usar a las personas",
+      "solo le sirve a usted"
      ],
      [
-      "Hacer las cosas POR las personas",
-      "volverlas dependientes"
+      "Hacerlo todo por las personas",
+      "las vuelve dependientes"
      ],
      [
-      "Hacer las cosas A TRAVÉS de las personas",
+      "Trabajar con y a través de las personas",
       "todos crecen"
      ]
     ]

@@ -8,9 +8,9 @@
    "Two: leadership is a learned behaviour, an observable set of skills that anyone willing can develop. No one is born finished.",
    "Three: leadership is not what we do; it is who we are. It has nothing to do with age, seniority or position.",
    "Four, the highest definition: leadership is getting people to do what needs to be done, when and how it needs to be done, because they want to do it.",
-   "There are also three ways to use leadership. Doing things TO people uses them. Doing things FOR people makes them dependent. Doing things THROUGH people helps everyone grow. Only the third is true leadership. So the next time you ask, \"Why don't they do something?\", look in the mirror. Leadership starts with you, at any age, wherever you are."
+   "There are three ways to use leadership. Using people serves only you. Doing everything for people makes them dependent. Working with and through people helps everyone grow. Only the third is true leadership. True leadership gets things done with and through people, and transforms their lives in the process. Ask yourself: am I using people, doing everything for them, or working with and through them? So the next time you ask, \"Why don't they do something?\", look in the mirror. Leadership starts with you, at any age, wherever you are."
   ],
-  "example": "Think of Mama Ngono on a small street in Yaoundé. She has no title. Before the rainy season, she clears the gutter in front of her own house first. Then she knocks on her neighbours' doors and asks each family to clear theirs. By Saturday the whole street is working, and nobody was forced. Her influence moved people (one). She learned it by watching her own mother (two). It came from who she is, not from a position (three). And people did what needed to be done because they wanted to (four). She led THROUGH people.",
+  "example": "Think of Mama Ngono on a small street in Yaoundé. She has no title. Before the rainy season, she clears the gutter in front of her own house first. Then she knocks on her neighbours' doors and asks each family to clear theirs. By Saturday the whole street is working, and nobody was forced. Her influence moved people (one). She learned it by watching her own mother (two). It came from who she is, not from a position (three). And people did what needed to be done because they wanted to (four). She worked with and through people.",
   "closing": "So remember: leadership is not a title you wait for. It is influence you choose to use, today. Ask yourself: where can I help one person think, act or become better before tonight? Now, let's see what you would do.",
   "scenarios": [
    {
@@ -26,13 +26,13 @@
      {
       "key": "B",
       "text": "Talk to two neighbours, agree on a plan together, and report the leak or bring in a plumber.",
-      "feedback": "That is leading THROUGH people: everyone acts and everyone grows. +10 XP",
+      "feedback": "That is working with and through people: everyone acts and everyone grows. +10 XP",
       "correct": true
      },
      {
       "key": "C",
       "text": "Patch it myself every night without telling anyone.",
-      "feedback": "Kind, but doing everything FOR people keeps them dependent. Leaders involve others.",
+      "feedback": "Kind, but doing everything for people keeps them dependent. Leaders involve others.",
       "correct": false
      }
     ]
@@ -51,16 +51,16 @@
     "prompt": "Match the pairs",
     "pairs": [
      [
-      "Doing things TO people",
-      "uses them"
+      "Using people",
+      "serves only you"
      ],
      [
-      "Doing things FOR people",
+      "Doing everything for people",
       "makes them dependent"
      ],
      [
-      "Doing things THROUGH people",
-      "everyone grows."
+      "Working with and through people",
+      "everyone grows"
      ]
     ]
    },
