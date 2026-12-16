@@ -11,7 +11,7 @@ import { prefetchForOffline } from '@/components/lead/Offline';
 import { audioSrc } from '@/lib/lead/audio';
 import { playZuri } from '@/lib/lead/voice';
 import { loadPath, type Lesson } from '@/lib/lead/content';
-import { LANGS, flag, t, type Lang } from '@/lib/lead/i18n';
+import { streakLabel, LANGS, flag, t, type Lang } from '@/lib/lead/i18n';
 import {
   ACTED_XP,
   baobabStage,
@@ -131,7 +131,7 @@ export default function LeadHome() {
             <img src={art.baobab(Math.max(1, baobabStage(state)))} alt="" className="h-6 w-6" />
             <span className="text-sm font-extrabold text-[#2F9E44]">{Object.keys(state.done).length}/21</span>
           </Link>
-          <Stat icon="🔥" value={streak(state)} label={s.streak} color="#F97316" />
+          <Stat icon="🔥" value={streak(state)} label={streakLabel(state.lang!, streak(state))} color="#F97316" />
           <Stat icon="⭐" value={totalXp(state)} label={s.xp} color={GOLD} />
         </div>
       </header>

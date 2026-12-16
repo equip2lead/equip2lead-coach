@@ -6,7 +6,7 @@ import type { Lang } from './i18n';
 
 const T: Record<Lang, { day: (d: number) => string; path: string; streak: (n: number) => string; of: (n: number) => string; tag: string }> = {
   en: { day: (d) => `Day ${d} complete!`, path: 'Path complete!', streak: (n) => `${n}-day streak`, of: (n) => `${n} of 21 days`, tag: 'Everyone can lead.' },
-  fr: { day: (d) => `Jour ${d} terminé !`, path: 'Parcours terminé !', streak: (n) => `${n} jours de suite`, of: (n) => `${n} jours sur 21`, tag: 'Tout le monde peut diriger.' },
+  fr: { day: (d) => `Jour ${d} terminé !`, path: 'Parcours terminé !', streak: (n) => `${n} jour${n > 1 ? 's' : ''} de suite`, of: (n) => `${n} jour${n > 1 ? 's' : ''} sur 21`, tag: 'Tout le monde peut diriger.' },
   es: { day: (d) => `¡Día ${d} completado!`, path: '¡Recorrido completado!', streak: (n) => `Racha de ${n} días`, of: (n) => `${n} de 21 días`, tag: 'Todos pueden liderar.' },
 };
 

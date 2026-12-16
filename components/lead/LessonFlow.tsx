@@ -271,7 +271,7 @@ export default function LessonFlow({
                   <figcaption className="mt-2 text-sm font-extrabold text-[#6B5A4E]">{LEADERS_WORDS[lesson.day].who}</figcaption>
                 </figure>
               )}
-              <SayItOutLoud text={(note.trim() || lesson.action).replace(/\*\*|__/g, '')} s={s} color={color} />
+              <SayItOutLoud text={(note.trim() || s.sayFallback).replace(/\*\*|__/g, '')} s={s} color={color} />
               <DayVideo day={lesson.day} lang={lang} />
             </div>
             <div className="mt-auto pt-8">

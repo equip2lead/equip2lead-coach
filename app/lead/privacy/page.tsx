@@ -9,7 +9,7 @@ import { loadState } from '@/lib/lead/progress';
 // Privacy page for Lead in 21 (equip2lead.app). Plain language, EN/FR/ES.
 // Draft written for Equip2Lead to review; it describes exactly what the app stores today.
 
-const UPDATED = '14 December 2026';
+const UPDATED = '16 December 2026';
 const CONTACT = 'equip2lead@gmail.com';
 
 type Section = { h: string; p?: string; list?: string[] };
@@ -23,7 +23,7 @@ const TEXT: Record<Lang, { title: string; intro: string; updated: string; back: 
     sections: [
       {
         h: 'Without an account',
-        p: 'You can use the app without signing up. Your name, country, language and progress are then kept only on your phone. If you clear your browser or change phone, they are lost.',
+        p: 'You can use the app without signing up. Your name, progress and what you write are then kept only on your phone. If you clear your browser or change phone, they are lost. We only receive the anonymous counts described under “Counting visits”.',
       },
       {
         h: 'What we keep when you save your progress',
@@ -49,7 +49,7 @@ const TEXT: Record<Lang, { title: string; intro: string; updated: string; back: 
       },
       {
         h: 'Counting visits',
-        p: 'We count visits and how many people start and finish lessons, without names, so we can improve the app. We do not track you across other websites.',
+        p: 'We count visits and how many people start and finish lessons, so we can improve the app. Each count carries a random number for your phone, the lesson day, your language and the country you chose: never your name or number. We do not track you across other websites.',
       },
       {
         h: 'Organisations',
@@ -80,12 +80,12 @@ const TEXT: Record<Lang, { title: string; intro: string; updated: string; back: 
     title: 'Confidentialité',
     intro:
       'L’application Equip2Lead est une application gratuite de leadership d’Equip2Lead (Dr Denis Ekobena). Nous gardons le moins possible d’informations sur vous, nous ne les vendons jamais et il n’y a pas de publicité.',
-    updated: `Mise à jour : 14 décembre 2026`,
+    updated: `Mise à jour : 16 décembre 2026`,
     back: 'Retour',
     sections: [
       {
         h: 'Sans compte',
-        p: 'Vous pouvez utiliser l’application sans vous inscrire. Votre prénom, pays, langue et progression restent alors uniquement sur votre téléphone. Si vous videz votre navigateur ou changez de téléphone, ils sont perdus.',
+        p: 'Vous pouvez utiliser l’application sans vous inscrire. Votre prénom, votre progression et ce que vous écrivez restent alors uniquement sur votre téléphone. Si vous videz votre navigateur ou changez de téléphone, tout est perdu. Nous recevons seulement les comptages anonymes décrits dans « Comptage des visites ».',
       },
       {
         h: 'Ce que nous gardons quand vous sauvegardez votre progression',
@@ -111,7 +111,7 @@ const TEXT: Record<Lang, { title: string; intro: string; updated: string; back: 
       },
       {
         h: 'Comptage des visites',
-        p: 'Nous comptons les visites et le nombre de personnes qui commencent et terminent les leçons, sans noms, pour améliorer l’application. Nous ne vous suivons pas sur d’autres sites.',
+        p: 'Nous comptons les visites et le nombre de personnes qui commencent et terminent les leçons, pour améliorer l’application. Chaque comptage contient un numéro aléatoire pour votre téléphone, le jour de la leçon, votre langue et le pays choisi : jamais votre nom ni votre numéro. Nous ne vous suivons pas sur d’autres sites.',
       },
       {
         h: 'Organisations',
@@ -142,12 +142,12 @@ const TEXT: Record<Lang, { title: string; intro: string; updated: string; back: 
     title: 'Privacidad',
     intro:
       'La app Equip2Lead es una aplicación gratuita de liderazgo de Equip2Lead (Dr. Denis Ekobena). Guardamos lo mínimo sobre ti, nunca lo vendemos y no hay publicidad.',
-    updated: `Actualizado: 14 de diciembre de 2026`,
+    updated: `Actualizado: 16 de diciembre de 2026`,
     back: 'Volver',
     sections: [
       {
         h: 'Sin cuenta',
-        p: 'Puedes usar la aplicación sin registrarte. Tu nombre, país, idioma y progreso se guardan solo en tu teléfono.',
+        p: 'Puedes usar la aplicación sin registrarte. Tu nombre, tu progreso y lo que escribes se guardan solo en tu teléfono. Solo recibimos los conteos anónimos descritos en «Conteo de visitas».',
       },
       {
         h: 'Lo que guardamos si guardas tu progreso',
@@ -162,7 +162,7 @@ const TEXT: Record<Lang, { title: string; intro: string; updated: string; back: 
       { h: 'Recordatorios', p: 'Si activas los recordatorios, guardamos la dirección de notificación de tu teléfono, la hora elegida y tu zona horaria.' },
       { h: 'Círculos', p: 'Los miembros de tu Círculo ven tu nombre, la bandera de tu país, los días hechos y tus puntos; no ven tu número, correo ni lo que escribes.' },
       { h: 'Vídeos y grabaciones', p: 'Los vídeos se reproducen con YouTube en modo de privacidad mejorada. Si te grabas diciendo tu compromiso, la grabación se queda en tu teléfono.' },
-      { h: 'Conteo de visitas', p: 'Contamos visitas y lecciones empezadas y terminadas, sin nombres, para mejorar la aplicación.' },
+      { h: 'Conteo de visitas', p: 'Contamos visitas y lecciones empezadas y terminadas para mejorar la aplicación. Cada conteo lleva un número aleatorio de tu teléfono, el día de la lección, tu idioma y el país elegido: nunca tu nombre ni tu número.' },
       { h: 'Dónde se guardan tus datos', p: 'La aplicación funciona en Vercel y guarda los datos en Supabase.' },
       { h: 'Jóvenes', p: 'Si tienes menos de 13 años, pide permiso a un padre, madre o tutor antes de crear una cuenta.' },
       { h: 'Tus opciones', list: [`Para ver o borrar tus datos, escribe a ${CONTACT}. Los borramos en 30 días.`] },

@@ -66,7 +66,7 @@ export function VideoSheet({ v, lang, onClose }: { v: Video | null; lang: Lang; 
       >
         <div className="aspect-video w-full overflow-hidden bg-black sm:rounded-t-3xl">
           <iframe
-            src={embedSrc(v.youtube_id)}
+            src={embedSrc(v.youtube_id, lang, v.video_lang !== lang)}
             title={videoTitle(v, lang)}
             className="h-full w-full"
             allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"

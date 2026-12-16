@@ -21,7 +21,7 @@ import {
 import { art } from '@/lib/lead/art';
 import { createClient } from '@/lib/supabase/client';
 import { setVoiceOn, voiceOn, voiceReady } from '@/lib/lead/voice';
-import { flag, LANGS, SOON, t as tBase, type Lang } from '@/lib/lead/i18n';
+import { streakLabel, flag, LANGS, SOON, t as tBase, type Lang } from '@/lib/lead/i18n';
 import { ta } from '@/lib/lead/i18n-app';
 import { baobabStage, loadState, saveState, streak, syncWithAccount, totalXp, type LeadState } from '@/lib/lead/progress';
 
@@ -229,7 +229,7 @@ export default function MeScreen({ mode }: { mode: 'me' | 'settings' }) {
 
       <div className="grid grid-cols-2 gap-3">
         {[
-          ['🔥', streak(state), '#F76707', tBase(state.lang).streak],
+          ['🔥', streak(state), '#F76707', streakLabel(state.lang, streak(state))],
           ['⭐', totalXp(state), '#C9A227', tBase(state.lang).xp],
           ['📅', `${daysDone}/21`, '#2F9E44', s.daysDone],
           ['✅', actedCount(state), '#12B886', s.actions],

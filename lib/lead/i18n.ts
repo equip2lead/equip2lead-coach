@@ -345,3 +345,10 @@ export type Strings = (typeof STRINGS)['en'];
 export function t(lang: Lang): Strings {
   return STRINGS[lang] ?? STRINGS.en;
 }
+
+/** "1 jour de suite", "3 jours de suite": the words that go under the streak number. */
+export function streakLabel(lang: Lang, n: number) {
+  if (lang === 'fr') return n > 1 ? 'jours de suite' : 'jour de suite';
+  if (lang === 'es') return n === 1 ? 'día seguido' : 'días seguidos';
+  return 'day streak';
+}

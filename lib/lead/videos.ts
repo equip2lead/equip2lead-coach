@@ -104,8 +104,9 @@ export function videoTakeaway(v: Video, lang: Lang) {
 }
 
 export const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-export const embedSrc = (id: string) =>
-  `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;
+// When the video is in another language, ask YouTube to show subtitles (if the video has them).
+export const embedSrc = (id: string, lang: Lang, subtitles: boolean) =>
+  `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1&hl=${lang}${subtitles ? `&cc_load_policy=1&cc_lang_pref=${lang}` : ''}`;
 
 // Accepts a full YouTube link (watch, youtu.be, shorts, embed, live) or a bare 11-character id.
 export function parseYouTubeId(input: string): string | null {

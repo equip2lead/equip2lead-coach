@@ -14,6 +14,8 @@ import { t } from '@/lib/lead/i18n';
 import { baobabStage, dayStatus, loadState, saveDayToAccount, saveState, streak, type LeadState } from '@/lib/lead/progress';
 import { ta } from '@/lib/lead/i18n-app';
 import { createClient } from '@/lib/supabase/client';
+import { streakLabel } from '@/lib/lead/i18n';
+import { fillOptions } from '@/lib/lead/fillOptions';
 
 export default function DayPage({ params }: { params: { day: string } }) {
   const day = Number(params.day);
@@ -47,7 +49,8 @@ export default function DayPage({ params }: { params: { day: string } }) {
       .catch(() => {});
     loadPath(pathOf(day), s.lang).then((lessons) => {
       setLesson(lessons.find((l) => l.day === day) ?? null);
-      setDistractors(fillAnswers(lessons));
+      const own = fillOptions(s.lang!, day);
+      setDistractors(own.length ? own : fillAnswers(lessons));
     });
   }, [day]);
 
@@ -93,7 +96,7 @@ export default function DayPage({ params }: { params: { day: string } }) {
           </div>
           <div className="rounded-3xl bg-white p-5 shadow-[0_3px_0_#F1E6DC]">
             <div className="text-3xl font-extrabold text-[#F97316]">🔥 {streak(state)}</div>
-            <div className="text-sm font-bold text-[#8A7B70]">{s.streak}</div>
+            <div className="text-sm font-bold text-[#8A7B70]">{streakLabel(state.lang!, streak(state))}</div>
           </div>
         </div>
         <div className="mt-auto w-full space-y-3 pt-10">
