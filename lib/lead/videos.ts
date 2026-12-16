@@ -138,13 +138,14 @@ export async function listVideos(): Promise<Video[]> {
   return (data || []) as Video[];
 }
 
-export async function videoForDay(day: number): Promise<Video | null> {
+/** The video for a lesson: in the person's own language, or the English one if there is none. */
+export async function videoForDay(day: number, lang: Lang): Promise<Video | null> {
   const { data } = await createClient()
     .from('lead_videos')
     .select('*')
     .eq('published', true)
     .eq('day', day)
-    .order('sort')
-    .limit(1);
-  return ((data && data[0]) as Video) || null;
+    .order('sort');
+  const list = (data || []) as Video[];
+  return list.find((v) => v.video_lang === lang) ?? list.find((v) => v.video_lang === 'en') ?? null;
 }

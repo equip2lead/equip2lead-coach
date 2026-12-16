@@ -11,11 +11,11 @@ export default function DayVideo({ day, lang }: { day: number; lang: Lang }) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
     let live = true;
-    videoForDay(day).then((x) => live && setV(x)).catch(() => {});
+    videoForDay(day, lang).then((x) => live && setV(x)).catch(() => {});
     return () => {
       live = false;
     };
-  }, [day]);
+  }, [day, lang]);
   if (!v) return null;
   return (
     <div className="rounded-3xl border-2 border-[#EFE6DD] p-4">
