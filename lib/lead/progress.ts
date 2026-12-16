@@ -22,6 +22,8 @@ export type LeadState = {
   country: string | null;
   name: string;
   done: Record<number, DayRecord>;
+  /** The account this phone's progress belongs to (set once signed in). */
+  owner?: string;
 };
 
 const KEY = 'e2l-lead-v1';
@@ -31,7 +33,10 @@ const EMPTY: LeadState = { lang: null, country: null, name: '', done: {} };
 export function loadState(): LeadState {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? { ...EMPTY, ...JSON.parse(raw) } : EMPTY;
+    if (!raw) return EMPTY;
+    const s: LeadState = { ...EMPTY, ...JSON.parse(raw) };
+    // The old "sign out" left a language with nobody behind it: treat that phone as new.
+    return !s.owner && !s.country && !s.name && !Object.keys(s.done).length ? EMPTY : s;
   } catch {
     return EMPTY;
   }
@@ -147,59 +152,112 @@ export function currentDay(s: LeadState) {
 
 // ------------------------------------------------------------ account sync
 
+// Goes up each time this phone is cleared, so a sync that was already running
+// cannot write the previous person's progress back.
+let generation = 0;
+
+/** Forget the person on this phone: name, country, progress. Only the language choice is kept. */
+export function clearPhone() {
+  generation++;
+  try {
+    const { lang } = loadState();
+    localStorage.removeItem(KEY);
+    localStorage.removeItem('e2l-join');
+    if (lang) localStorage.setItem('e2l-landing-lang', lang);
+    sessionStorage.removeItem('e2l-preview');
+  } catch {
+    /* ignore */
+  }
+}
+
+export type SyncResult = { state: LeadState; signedIn: boolean; /** Everything on this phone is safely in the account. */ saved: boolean };
+
 /** If the person is signed in, copy local progress up and account progress down. */
-export async function syncWithAccount(s: LeadState): Promise<{ state: LeadState; signedIn: boolean }> {
+export async function syncWithAccount(local: LeadState): Promise<SyncResult> {
+  const started = generation;
+  let signedIn = false;
   try {
     const supabase = createClient();
     const { data } = await supabase.auth.getUser();
     const user = data.user;
-    if (!user) return { state: s, signedIn: false };
+    if (!user) {
+      // No internet is not the same as signed out: keep treating them as signed in.
+      if (typeof navigator !== 'undefined' && !navigator.onLine) {
+        const { data: kept } = await supabase.auth.getSession();
+        signedIn = !!kept.session;
+      }
+      return { state: local, signedIn, saved: false };
+    }
+    signedIn = true;
 
-    if (s.lang) {
-      await supabase.from('lead_profiles').upsert({
+    // Progress left on this phone by another account must never end up in this one.
+    const s: LeadState = local.owner && local.owner !== user.id ? { ...EMPTY, lang: local.lang } : local;
+
+    const [prof, prog] = await Promise.all([
+      supabase.from('lead_profiles').select('display_name, country, lang').eq('user_id', user.id).maybeSingle(),
+      supabase.from('lead_progress').select('day, completed_at, xp, action_note, reflection, acted_at').eq('user_id', user.id),
+    ]);
+    if (prof.error || prog.error) return { state: local, signedIn, saved: false };
+
+    // Just signed in on this phone: the account's details win. Later on, changes made here win.
+    const mine = s.owner === user.id;
+    const p = prof.data;
+    const pick = <T,>(here: T | null | undefined, account: T | null | undefined) => (mine ? here || account : account || here) || null;
+    const merged: LeadState = {
+      ...s,
+      owner: user.id,
+      name: pick(s.name, p?.display_name) ?? '',
+      country: pick(s.country, p?.country),
+      lang: pick(s.lang, p?.lang as Lang | null),
+      done: { ...s.done },
+    };
+
+    const remote = new Map((prog.data ?? []).map((r) => [r.day as number, r]));
+    const rows = Object.entries(s.done)
+      .filter(([day, r]) => !remote.has(Number(day)) || (r.acted && !remote.get(Number(day))!.acted_at))
+      .map(([day, r]) => ({
         user_id: user.id,
-        lang: s.lang,
-        country: s.country,
-        display_name: s.name || null,
+        day: Number(day),
+        completed_at: r.at,
+        xp: r.xp,
+        action_note: r.note || remote.get(Number(day))?.action_note || null,
+        reflection: r.reflection || remote.get(Number(day))?.reflection || null,
+        acted_at: r.acted || null,
+      }));
+    let saved = true;
+    if (rows.length) {
+      const { error } = await supabase.from('lead_progress').upsert(rows, { onConflict: 'user_id,day' });
+      if (error) saved = false;
+    }
+    if (merged.lang) {
+      const { error } = await supabase.from('lead_profiles').upsert({
+        user_id: user.id,
+        lang: merged.lang,
+        country: merged.country,
+        display_name: merged.name || null,
         updated_at: new Date().toISOString(),
       });
+      if (error) saved = false;
     }
 
-    const rows = Object.entries(s.done).map(([day, r]) => ({
-      user_id: user.id,
-      day: Number(day),
-      completed_at: r.at,
-      xp: r.xp,
-      action_note: r.note || null,
-      reflection: r.reflection || null,
-      acted_at: r.acted || null,
-    }));
-    if (rows.length) {
-      await supabase.from('lead_progress').upsert(rows, { onConflict: 'user_id,day', ignoreDuplicates: true });
-    }
-
-    const { data: remote } = await supabase
-      .from('lead_progress')
-      .select('day, completed_at, xp, action_note, reflection, acted_at')
-      .eq('user_id', user.id);
-    const merged: LeadState = { ...s, done: { ...s.done } };
-    for (const r of remote ?? []) {
-      if (!merged.done[r.day]) {
-        merged.done[r.day] = {
+    remote.forEach((r, day) => {
+      if (!merged.done[day]) {
+        merged.done[day] = {
           at: r.completed_at,
           xp: r.xp,
           note: r.action_note ?? undefined,
           reflection: r.reflection ?? undefined,
           acted: r.acted_at ?? undefined,
         };
-      } else if (r.acted_at && !merged.done[r.day].acted) {
-        merged.done[r.day] = { ...merged.done[r.day], acted: r.acted_at };
+      } else if (r.acted_at && !merged.done[day].acted) {
+        merged.done[day] = { ...merged.done[day], acted: r.acted_at };
       }
-    }
+    });
+    if (started !== generation) return { state: EMPTY, signedIn: false, saved };
     saveState(merged);
-    return { state: merged, signedIn: true };
+    return { state: merged, signedIn, saved };
   } catch {
-    return { state: s, signedIn: false };
+    return { state: local, signedIn, saved: false };
   }
 }
 

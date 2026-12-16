@@ -2,7 +2,7 @@
 
 import { createClient } from '@/lib/supabase/client';
 import { getCountryCallingCode, parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js/min';
-import { ACTED_XP, streak, type LeadState } from './progress';
+import { ACTED_XP, clearPhone, loadState, streak, syncWithAccount, type LeadState } from './progress';
 
 const FN = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/lead-auth`;
 const ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '';
@@ -113,18 +113,38 @@ export async function emailSignInLink(email: string) {
   return !error;
 }
 
-/** Sign out and clear this phone's copy of the progress (it stays saved in the account),
- *  so someone else can start fresh or sign in with another account on the same phone. */
-export async function signOut() {
-  await createClient().auth.signOut();
-  try {
-    const raw = localStorage.getItem('e2l-lead-v1');
-    const lang = raw ? JSON.parse(raw).lang ?? null : null;
-    localStorage.setItem('e2l-lead-v1', JSON.stringify({ lang, country: null, name: '', done: {} }));
-    localStorage.removeItem('e2l-join');
-  } catch {
-    /* ignore */
+/** Sign out completely: save what is on this phone to the account, stop this person's reminders
+ *  here, end the session and clear the phone, so the next person starts clean or logs in.
+ *  Returns false, changing nothing, when the progress could not be saved (no internet). */
+export async function signOut(): Promise<boolean> {
+  const r = await syncWithAccount(loadState());
+  if (r.signedIn && !r.saved) return false;
+  const supabase = createClient();
+  if (r.signedIn) {
+    try {
+      const reg = await navigator.serviceWorker?.getRegistration('/');
+      const sub = await reg?.pushManager?.getSubscription();
+      if (sub) {
+        await supabase.from('lead_push_subs').delete().eq('endpoint', sub.endpoint);
+        await sub.unsubscribe();
+        const { data: left } = await supabase.from('lead_push_subs').select('endpoint').limit(1);
+        if (left && !left.length && r.state.owner) {
+          await supabase.from('lead_profiles').update({ remind_on: false }).eq('user_id', r.state.owner);
+        }
+      }
+    } catch {
+      /* reminders are optional */
+    }
   }
+  // This phone only: the person stays signed in on their other devices.
+  await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
+  // If the server could not be reached the session cookie can survive, so remove it here too.
+  document.cookie.split(';').forEach((c) => {
+    const name = c.split('=')[0].trim();
+    if (/^sb-.*-auth-token(\.\d+)?$/.test(name)) document.cookie = `${name}=; path=/; max-age=0`;
+  });
+  clearPhone();
+  return true;
 }
 
 // ------------------------------------------------------------ badges

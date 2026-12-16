@@ -331,7 +331,7 @@ export default function Landing() {
             )}
           </div>
           {!started && (
-            <Link href="/lead/signin?next=/lead" className="text-center text-[15px] font-black lg:text-left" style={{ color: C.button }}>
+            <Link href="/lead/signin?mode=signin&next=/lead" className="text-center text-[15px] font-black lg:text-left" style={{ color: C.button }}>
               {L.haveAccount}
             </Link>
           )}

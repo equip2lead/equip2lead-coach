@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { LANGS, langReady, SOON, t, type Lang } from '@/lib/lead/i18n';
+import { ta } from '@/lib/lead/i18n-app';
 import CountryPicker from './CountryPicker';
 import { Baobab, Button } from './ui';
 
@@ -64,6 +65,13 @@ export default function Onboarding({
           </div>
           <div className="mt-auto pt-8">
             <Button onClick={() => setStep(1)}>{s.next}</Button>
+            <a href="/lead/signin?mode=signin&next=/lead" onClick={() => {
+              try {
+                localStorage.setItem('e2l-landing-lang', lang);
+              } catch {}
+            }} className="mt-3 flex min-h-[44px] items-center justify-center font-extrabold text-[#D9480F]">
+              {ta(lang).haveAccount}
+            </a>
           </div>
         </section>
       )}

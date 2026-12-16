@@ -6,6 +6,7 @@ import { PhoneInput, PinBoxes } from '@/components/lead/AccountInputs';
 import { art } from '@/lib/lead/art';
 import { emailSignInLink, registerWithPhone, signInWithPhone, toE164 } from '@/lib/lead/account';
 import { ta } from '@/lib/lead/i18n-app';
+import type { Lang } from '@/lib/lead/i18n';
 import { trackEvent } from '@/lib/lead/track';
 import { loadState, syncWithAccount, type LeadState } from '@/lib/lead/progress';
 
@@ -21,15 +22,23 @@ export default function SignIn() {
   const [email, setEmail] = useState('');
   const [msg, setMsg] = useState<{ text: string; ok?: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
+  /** Nobody is set up on this phone yet, so there is no progress to save: log in, or start from the beginning. */
+  const [fresh, setFresh] = useState(false);
 
   useEffect(() => {
     const s = loadState();
-    if (!s.lang) {
-      window.location.replace('/lead');
-      return;
-    }
-    setState(s);
-    if (new URLSearchParams(window.location.search).get('mode') === 'signin') setMode('signin');
+    const isNew = !s.lang;
+    if (isNew) {
+      // Logged out or a new phone: show the login, in the language picked on the landing page.
+      let lang: Lang = navigator.language.slice(0, 2) === 'fr' ? 'fr' : 'en';
+      try {
+        const saved = localStorage.getItem('e2l-landing-lang');
+        if (saved === 'en' || saved === 'fr' || saved === 'es') lang = saved;
+      } catch {}
+      setState({ ...s, lang });
+    } else setState(s);
+    setFresh(isNew);
+    if (isNew || new URLSearchParams(window.location.search).get('mode') === 'signin') setMode('signin');
   }, []);
   if (!state) return null;
   const s = ta(state.lang);
@@ -42,7 +51,7 @@ export default function SignIn() {
 
   const submit = async () => {
     setMsg(null);
-    const e164 = toE164(phone, phoneCountry ?? state.country);
+    const e164 = toE164(phone, phoneCountry ?? state.country ?? 'CM');
     if (!e164) return setMsg({ text: s.badPhone });
     if (!/^\d{4}$/.test(pin)) return setMsg({ text: s.badPin });
     if (mode === 'create' && pin !== pin2) return setMsg({ text: s.pinMismatch });
@@ -65,7 +74,7 @@ export default function SignIn() {
     };
     setMsg({ text: map[r.error] ?? s.serverError });
     if (r.error === 'exists') setMode('signin');
-    if (r.error === 'not_found') setMode('create');
+    if (r.error === 'not_found' && !fresh) setMode('create');
   };
 
   const sendLink = async () => {
@@ -77,21 +86,21 @@ export default function SignIn() {
 
   return (
     <main className="px-5 pb-10 pt-6">
-      <Link href="/lead/me" className="text-sm font-extrabold text-[#8A7B70]">
+      <Link href={fresh ? '/' : '/lead/me'} className="text-sm font-extrabold text-[#8A7B70]">
         ‹ {s.back}
       </Link>
       <div className="mt-4 flex flex-col items-center text-center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={art.zuri()} alt="" className="h-28 w-auto" />
-        <h1 className="mt-3 text-[26px] font-black leading-tight">{mode === 'signin' ? s.signIn : mode === 'forgot' ? s.forgotPin : s.saveTitle}</h1>
-        {mode !== 'forgot' && <p className="mt-2 text-[15px] font-semibold leading-snug text-[#6B5A4E]">{s.saveBody}</p>}
+        <h1 className="mt-3 text-[26px] font-black leading-tight">{mode === 'signin' ? s.welcomeBack : mode === 'forgot' ? s.forgotPin : s.saveTitle}</h1>
+        {mode !== 'forgot' && <p className="mt-2 text-[15px] font-semibold leading-snug text-[#6B5A4E]">{mode === 'signin' ? s.signInBody : s.saveBody}</p>}
         {mode === 'forgot' && <p className="mt-2 text-[15px] font-semibold leading-snug text-[#6B5A4E]">{s.forgotBody}</p>}
       </div>
 
       <div className="mt-6 space-y-5">
         {mode !== 'forgot' ? (
           <>
-            <PhoneInput country={phoneCountry ?? state.country} onCountry={setPhoneCountry} value={phone} onChange={setPhone} label={s.phone} hint={s.phoneHint} />
+            <PhoneInput country={phoneCountry ?? state.country ?? 'CM'} onCountry={setPhoneCountry} value={phone} onChange={setPhone} label={s.phone} hint={s.phoneHint} />
             <PinBoxes value={pin} onChange={setPin} label={s.pin} />
             {mode === 'create' && <PinBoxes value={pin2} onChange={setPin2} label={s.pinAgain} />}
           </>
@@ -125,7 +134,7 @@ export default function SignIn() {
 
         <div className="flex flex-col items-center gap-3 pt-1 text-[15px] font-extrabold text-[#F76707]">
           {mode === 'create' && <button onClick={() => (setMode('signin'), setMsg(null))}>{s.haveAccount}</button>}
-          {mode === 'signin' && <button onClick={() => (setMode('create'), setMsg(null))}>{s.newHere}</button>}
+          {mode === 'signin' && (fresh ? <Link href="/lead">{s.newPerson}</Link> : <button onClick={() => (setMode('create'), setMsg(null))}>{s.newHere}</button>)}
           {mode === 'signin' && <button onClick={() => (setMode('forgot'), setMsg(null))}>{s.forgotPin}</button>}
           {mode === 'forgot' && <button onClick={() => (setMode('signin'), setMsg(null))}>‹ {s.signIn}</button>}
           <Link href="/lead/privacy" className="text-[13px] font-bold text-[#AFA69C] underline underline-offset-4">

@@ -32,7 +32,7 @@ import {
 export default function LeadHome() {
   const [state, setState] = useState<LeadState | null>(null);
   const [lessons, setLessons] = useState<Lesson[]>([]);
-  const [signedIn, setSignedIn] = useState(false);
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const [preview, setPreview] = useState(false);
   const [thanks, setThanks] = useState(false);
   const [hint, setHint] = useState<{ d: number; text: string } | null>(null);
@@ -336,7 +336,7 @@ export default function LeadHome() {
       })}
 
       {/* Save progress (only when not signed in) */}
-      {!signedIn && (
+      {signedIn === false && (
         <Link
           href="/lead/signin"
           className="mb-4 flex items-center gap-3 rounded-2xl border-2 border-[#EFE6DD] bg-white px-4 py-3"

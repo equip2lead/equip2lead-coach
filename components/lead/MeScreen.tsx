@@ -23,7 +23,7 @@ import { createClient } from '@/lib/supabase/client';
 import { setVoiceOn, voiceOn, voiceReady } from '@/lib/lead/voice';
 import { streakLabel, flag, LANGS, SOON, t as tBase, type Lang } from '@/lib/lead/i18n';
 import { ta } from '@/lib/lead/i18n-app';
-import { baobabStage, loadState, saveState, streak, syncWithAccount, totalXp, type LeadState } from '@/lib/lead/progress';
+import { baobabStage, loadState, clearPhone, saveState, streak, syncWithAccount, totalXp, type LeadState } from '@/lib/lead/progress';
 
 const ORANGE = '#F76707';
 const BADGE_COLOR: Record<BadgeId, string> = {
@@ -103,6 +103,8 @@ export default function MeScreen({ mode }: { mode: 'me' | 'settings' }) {
   const [install, setInstall] = useState<BIP | null>(null);
   const [standalone, setStandalone] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [outMsg, setOutMsg] = useState<string | null>(null);
+  const [askClear, setAskClear] = useState(false);
 
   useEffect(() => {
     const s = loadState();
@@ -405,6 +407,26 @@ export default function MeScreen({ mode }: { mode: 'me' | 'settings' }) {
             <Link href="/lead/signin?mode=signin" className="block text-center text-[15px] font-extrabold" style={{ color: ORANGE }}>
               {s.haveAccount}
             </Link>
+            <div className="border-t-2 border-[#F4EEE8] pt-4 text-center">
+              <p className="text-[14px] font-bold text-[#8A7B70]">{askClear ? s.startOverAsk : s.notYou}</p>
+              {askClear ? (
+                <div className="mt-2 flex gap-2">
+                  <Btn ghost onClick={() => setAskClear(false)}>{s.cancel}</Btn>
+                  <Btn
+                    onClick={() => {
+                      clearPhone();
+                      window.location.replace('/');
+                    }}
+                  >
+                    {s.startOverYes}
+                  </Btn>
+                </div>
+              ) : (
+                <button onClick={() => setAskClear(true)} className="min-h-[44px] text-[15px] font-extrabold" style={{ color: ORANGE }}>
+                  {s.startOver}
+                </button>
+              )}
+            </div>
           </div>
         )}
         {signedIn && (
@@ -451,15 +473,27 @@ export default function MeScreen({ mode }: { mode: 'me' | 'settings' }) {
               </div>
             )}
 
-            <button
-              onClick={async () => {
-                await signOut();
-                window.location.href = '/lead';
-              }}
-              className="w-full text-center text-[15px] font-extrabold text-[#8A7B70]"
-            >
-              {s.signOut}
-            </button>
+            <div className="space-y-2 border-t-2 border-[#F4EEE8] pt-4">
+              <Btn
+                ghost
+                disabled={busy}
+                onClick={async () => {
+                  setBusy(true);
+                  setOutMsg(null);
+                  const ok = await signOut();
+                  if (ok) window.location.replace('/');
+                  else {
+                    setBusy(false);
+                    setOutMsg(s.signOutFailed);
+                  }
+                }}
+              >
+                {busy ? '…' : s.signOut}
+              </Btn>
+              <p className={`text-center text-[13px] font-bold ${outMsg ? 'text-[#C92A2A]' : 'text-[#8A7B70]'}`} role="status">
+                {outMsg ?? s.signOutNote}
+              </p>
+            </div>
           </div>
         )}
       </Card>
