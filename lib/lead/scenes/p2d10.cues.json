@@ -1,0 +1,56 @@
+{
+ "en": {
+  "duration": 77.16,
+  "cues": {
+   "reply": 0.0,
+   "first": 4.82,
+   "ears": 7.36,
+   "three": 12.01,
+   "s1": 15.46,
+   "s2": 18.11,
+   "s3": 21.03,
+   "heard": 23.94,
+   "drum": 26.13,
+   "hear": 30.8,
+   "noone": 34.75,
+   "ex": 40.07,
+   "stopped": 43.88,
+   "visited": 48.53,
+   "what": 50.91,
+   "twenty": 52.84,
+   "father": 55.48,
+   "saturday": 59.48,
+   "back": 61.86,
+   "remember": 65.64,
+   "askc": 70.58,
+   "now": 75.02
+  }
+ },
+ "fr": {
+  "duration": 75.81,
+  "cues": {
+   "reply": 0.0,
+   "first": 4.64,
+   "ears": 6.82,
+   "three": 11.61,
+   "s1": 14.74,
+   "s2": 17.24,
+   "s3": 20.16,
+   "heard": 23.29,
+   "drum": 26.04,
+   "hear": 30.71,
+   "noone": 34.48,
+   "ex": 39.57,
+   "stopped": 44.05,
+   "visited": 47.26,
+   "what": 50.33,
+   "twenty": 52.83,
+   "father": 54.71,
+   "saturday": 58.65,
+   "back": 61.16,
+   "remember": 65.04,
+   "askc": 69.89,
+   "now": 73.69
+  }
+ }
+}

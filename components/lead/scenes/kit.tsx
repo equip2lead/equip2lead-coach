@@ -76,3 +76,34 @@ export function preload(srcs: string[]) {
     i.src = src;
   });
 }
+
+/** a cut-out person standing on the bottom edge: centre x, height H, natural size w×h */
+export function Fig({ href, w, h, x, H, s = 1, o = 1, y = 380 }: { href: string; w: number; h: number; x: number; H: number; s?: number; o?: number; y?: number }) {
+  if (s <= 0 || o <= 0.01) return null;
+  const W = (w / h) * H;
+  return (
+    <g transform={`translate(${x},${y}) scale(${s})`} opacity={o}>
+      <image href={href} x={-W / 2} y={-H} width={W} height={H} />
+    </g>
+  );
+}
+
+/** a background picture that fills the frame */
+export function Bg({ href, o = 1 }: { href: string; o?: number }) {
+  if (o <= 0.01) return null;
+  return <image href={href} x="0" y="0" width="740" height="380" preserveAspectRatio="xMidYMid slice" opacity={o} />;
+}
+
+/** falling rain */
+export function Rain({ t, o = 1 }: { t: number; o?: number }) {
+  if (o <= 0.01) return null;
+  return (
+    <g opacity={o}>
+      {Array.from({ length: 40 }, (_, i) => {
+        const x = (i * 97 + t * 260) % 800 - 30;
+        const y = (i * 53 + t * 700) % 420 - 20;
+        return <line key={i} x1={x} y1={y} x2={x - 8} y2={y + 22} stroke="#CFE3F5" strokeWidth="2" opacity="0.6" />;
+      })}
+    </g>
+  );
+}

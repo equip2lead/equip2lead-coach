@@ -1,0 +1,60 @@
+{
+ "en": {
+  "duration": 92.04,
+  "cues": {
+   "heart": 0.0,
+   "hand": 4.76,
+   "bridge": 8.12,
+   "king": 11.91,
+   "people": 15.77,
+   "advisers": 22.09,
+   "friends": 29.06,
+   "listened": 32.82,
+   "away": 34.46,
+   "crown": 37.92,
+   "choice": 40.76,
+   "h1": 46.43,
+   "h2": 48.57,
+   "h3": 51.42,
+   "ex": 56.2,
+   "nothing": 61.37,
+   "night": 64.02,
+   "names": 66.51,
+   "hard": 69.77,
+   "week3": 72.06,
+   "resist": 75.72,
+   "remember": 79.85,
+   "askc": 84.47,
+   "now": 90.12
+  }
+ },
+ "fr": {
+  "duration": 99.08,
+  "cues": {
+   "heart": 0.0,
+   "hand": 4.75,
+   "bridge": 8.07,
+   "king": 11.96,
+   "people": 15.96,
+   "advisers": 22.23,
+   "friends": 29.39,
+   "listened": 33.57,
+   "away": 35.01,
+   "crown": 39.17,
+   "choice": 42.4,
+   "h1": 49.07,
+   "h2": 51.29,
+   "h3": 54.52,
+   "ex": 60.34,
+   "nothing": 64.27,
+   "night": 67.43,
+   "names": 70.65,
+   "hard": 74.04,
+   "week3": 77.07,
+   "resist": 81.24,
+   "remember": 84.74,
+   "askc": 91.57,
+   "now": 96.86
+  }
+ }
+}
