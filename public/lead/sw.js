@@ -1,6 +1,6 @@
 // Lead in 21 service worker: offline lessons + daily reminder notifications.
 // Pages: network first, saved copy when offline. Pictures, audio and app code: saved copy first.
-const VERSION = 'lead-v5';
+const VERSION = 'lead-v6';
 const STATIC = `${VERSION}-static`;
 const AUDIO = `${VERSION}-audio`;
 const PAGES = `${VERSION}-pages`;
@@ -96,6 +96,8 @@ self.addEventListener('fetch', (event) => {
   }
   if (isAudio(u)) return event.respondWith(audio(req));
   if (isStatic(u)) return event.respondWith(cacheFirst(req, STATIC));
+  // Next.js page data (client-side navigation) must always match the running app code: never serve it from the cache.
+  if (u.searchParams.has('_rsc') || req.headers.get('RSC') === '1' || req.headers.get('Next-Router-State-Tree')) return;
   if (isAppPage(u) && !u.pathname.startsWith('/lead/admin') && !u.pathname.startsWith('/lead/leaders/admin')) return event.respondWith(networkFirst(req));
 });
 
