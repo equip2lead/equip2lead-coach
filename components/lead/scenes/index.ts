@@ -4,11 +4,13 @@ import dynamic from 'next/dynamic';
 import type { ComponentType } from 'react';
 import type { SceneProps } from './types';
 import p1d2 from '@/lib/lead/scenes/p1d2.cues.json';
+import p1d3 from '@/lib/lead/scenes/p1d3.cues.json';
 
 type Entry = { Scene: ComponentType<SceneProps>; cues: Record<string, { duration: number; cues: Record<string, number> }> };
 
 const SCENES: Record<number, Entry> = {
   2: { Scene: dynamic(() => import('./StatueScene'), { ssr: false }), cues: p1d2 },
+  3: { Scene: dynamic(() => import('./BalloonScene'), { ssr: false }), cues: p1d3 },
 };
 
 export function sceneFor(day: number, lang: string) {
