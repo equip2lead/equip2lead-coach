@@ -14,3 +14,4 @@ exports/
 content/lead/raw/
 next-env.d.ts
 tsconfig.tsbuildinfo
+__pycache__/
