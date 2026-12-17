@@ -1,6 +1,6 @@
 // Lead in 21 service worker: offline lessons + daily reminder notifications.
 // Pages: network first, saved copy when offline. Pictures, audio and app code: saved copy first.
-const VERSION = 'lead-v4';
+const VERSION = 'lead-v5';
 const STATIC = `${VERSION}-static`;
 const AUDIO = `${VERSION}-audio`;
 const PAGES = `${VERSION}-pages`;
