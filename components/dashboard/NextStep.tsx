@@ -29,10 +29,6 @@ export function NextStep({ data }: { data: DashboardData }) {
                 ? (lang === 'en'
                     ? `You’ve completed the ${data.trackName} track. Revisit any module, or talk with your coach about what to work on next.`
                     : `Vous avez terminé le parcours ${data.trackName}. Revoyez n’importe quel module, ou parlez à votre coach de la prochaine étape.`)
-                : data.trackSlug === 'leadership'
-                ? (lang === 'en'
-                    ? 'You’ve finished everything currently available. Module 2 is coming soon.'
-                    : 'Vous avez terminé tout ce qui est disponible. Le Module 2 arrive bientôt.')
                 : (lang === 'en'
                     ? 'You’ve finished everything currently available. Your next module is coming soon.'
                     : 'Vous avez terminé tout ce qui est disponible. Votre prochain module arrive bientôt.')}
