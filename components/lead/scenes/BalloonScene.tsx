@@ -153,7 +153,7 @@ export default function BalloonScene({ t, cues, lang }: SceneProps) {
           {/* "as far as you have led yourself": a ring of influence grows from her */}
           {far > 0 && <circle cx="370" cy="250" r={60 + far * 260} fill="none" stroke="#F76707" strokeWidth="4" strokeDasharray="10 10" opacity={0.8 * (1 - far * 0.6)} />}
           <circle cx="370" cy="200" r={70 + 30 * merge} fill="url(#s3glow)" opacity={glowA} />
-          <image href={IMG.amara} x={370 - 85} y={110} width="170" height="255" />
+          <image href="/lead/art/scenes/people/man-blue.webp" x={370 - 110} y={139} width="220" height="241" />
           {L.q.map((q, i) => {
             const s = pop(t, [c.q1, c.q2, c.q3, c.q4][i]);
             const [dx, dy] = qPos[i];

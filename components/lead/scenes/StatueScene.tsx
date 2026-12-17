@@ -362,10 +362,10 @@ export default function StatueScene({ t, cues, lang }: SceneProps) {
             </g>
             {statueImg(IMG.gold)}
           </g>
-          {amara(IMG.proud, 200, 1, 'c0')}
+          <image href="/lead/art/scenes/people/elder.webp" x="80" y="117" width="240" height="263" />
           {/* "what is one label I have believed?" — it sticks, then falls off */}
           {askLabel > 0 && labelFall < 1.2 && (
-            <g transform={`translate(${200 + labelFall * 40},${170 + 260 * labelFall * labelFall}) rotate(${-8 + labelFall * 90}) scale(${askLabel})`} opacity={1 - clamp((labelFall - 0.6) / 0.6)}>
+            <g transform={`translate(${200 + labelFall * 40},${262 + 160 * labelFall * labelFall}) rotate(${-8 + labelFall * 90}) scale(${askLabel})`} opacity={1 - clamp((labelFall - 0.6) / 0.6)}>
               <rect x="-62" y="-14" width="124" height="28" rx="6" fill="#5F6B78" />
               <text x="0" y="5" textAnchor="middle" fontSize="15" fontWeight="800" fill="#fff" fontFamily="Nunito, system-ui, sans-serif">
                 {lang === 'fr' ? 'Étiquette ?' : 'A label?'}
