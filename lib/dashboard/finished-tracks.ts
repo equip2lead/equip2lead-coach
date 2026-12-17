@@ -8,6 +8,7 @@
  * publishes a track's final module.
  */
 const FINISHED_TRACKS: ReadonlySet<string> = new Set([
+  'leadership', // Module 12, Leadership Legacy, live 2026-09-29
   'marriage', // Module 12, Counting the Cost, live 2026-11-06
 ]);
 
