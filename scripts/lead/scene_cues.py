@@ -102,7 +102,8 @@ if __name__ == '__main__':
     res = {}
     for lang, anchors in json.load(open(anchors_file)).items():
         lesson = [d for d in json.load(open(f'lib/lead/content/p{path}.{lang}.json')) if d['day'] == day][0]
-        text = ' '.join(lesson['insight'])
+        # the recording reads the insight, then the example story, then the closing
+        text = ' '.join(lesson['insight'] + [x for x in (lesson.get('example'), lesson.get('closing')) if x])
         mp3 = f'public/lead/audio/E2L_P{path}_D{day}_{lang.upper()}.mp3'
         c, dur, spans = cues(text, mp3, anchors)
         res[lang] = {'duration': dur, 'cues': c}

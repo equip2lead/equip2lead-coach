@@ -400,7 +400,7 @@ function NextTimeline({ beats, good, label }: { beats: { when: string; what: str
 
 // "Seed for today": the one thing to keep from the teaching, as a bold card.
 // The baobab grows from seeds; each day plants one.
-function SeedCard({ text, label, color }: { text: string; label: string; color: string }) {
+export function SeedCard({ text, label, color }: { text: string; label: string; color: string }) {
   return (
     <div className="relative mt-8">
       {/* eslint-disable-next-line @next/next/no-img-element */}

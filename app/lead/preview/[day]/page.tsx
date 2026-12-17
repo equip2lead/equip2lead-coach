@@ -5,6 +5,9 @@
 import { useEffect, useState } from 'react';
 import AudioPlayer from '@/components/lead/AudioPlayer';
 import LessonScene from '@/components/lead/LessonScene';
+import { SeedCard } from '@/components/lead/LessonFlow';
+import { Card, Rich } from '@/components/lead/ui';
+import { t as strings } from '@/lib/lead/i18n';
 import { sceneFor } from '@/components/lead/scenes';
 import { audioSrc } from '@/lib/lead/audio';
 import { loadLesson, type Lesson } from '@/lib/lead/content';
@@ -49,10 +52,21 @@ export default function Preview({ params }: { params: { day: string } }) {
       {lesson && (
         <div className="space-y-4 text-[17px] leading-relaxed text-[#4A3F38]">
           {lesson.insight.map((p, i) => (
-            <p key={i}>{p}</p>
+            <p key={i}>
+              <Rich text={p} />
+            </p>
           ))}
         </div>
       )}
+      {lesson?.example && (
+        <Card className="mt-5">
+          <div className="mb-1 text-xs font-extrabold uppercase tracking-wider text-[#F76707]">{strings(lang).example}</div>
+          <p className="text-[16px] leading-relaxed text-[#4A3F38]">
+            <Rich text={lesson.example} />
+          </p>
+        </Card>
+      )}
+      {lesson?.closing && <SeedCard text={lesson.closing} label={strings(lang).seed} color="#F76707" />}
     </main>
   );
 }

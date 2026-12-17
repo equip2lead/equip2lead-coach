@@ -103,7 +103,12 @@ export default function StatueScene({ t, cues, lang }: SceneProps) {
   const zuriIn = 1 - ramp(t, c.slip - 0.4, 0.8);
 
   // ---- part 2: Amara ----
-  const part2 = ramp(t, c.us - 0.2, 0.9);
+  const part2 = ramp(t, c.us - 0.2, 0.9) * (1 - ramp(t, c.remember - 0.2, 0.9));
+  // ---- part 3: the closing ("So remember…") ----
+  const part3 = ramp(t, c.remember - 0.2, 0.9);
+  const askLabel = pop(t, c.ask);
+  const labelFall = Math.max(0, t - c.now + 0.3);
+  const zuriBye = pop(t, c.now);
   const labelOff = (i: number) => Math.max(0, t - (c.chip + i * 0.35));
   const labelShake = t > c.never && t < c.chip ? Math.sin(t * 40) * 2 : 0;
   const heart = 0.9 - 0.75 * ramp(t, c.l1, 2.5) + 0.85 * ramp(t, c.chip, 1);
@@ -338,6 +343,37 @@ export default function StatueScene({ t, cues, lang }: SceneProps) {
           {/* Zuri celebrates at the end */}
           {zuriEnd > 0 && (
             <g transform={`translate(70,${70 + Math.sin(t * 4) * 4}) scale(${zuriEnd})`}>
+              <image href={IMG.zuri} x="-55" y="-52" width="110" height="105" />
+            </g>
+          )}
+        </g>
+      )}
+      {/* ===== PART 3: the closing ===== */}
+      {part3 > 0.01 && (
+        <g opacity={part3}>
+          <image href={IMG.temple} x="0" y="0" width="740" height="380" preserveAspectRatio="xMidYMid slice" />
+          <g transform="translate(450,346)">
+            <circle cx="0" cy="-120" r="170" fill="url(#s2glow)" />
+            <g transform={`rotate(${t * 12},0,-120)`} stroke="#FFD15C" strokeWidth="8" strokeLinecap="round" opacity="0.75">
+              {Array.from({ length: 12 }, (_, i) => {
+                const a = (i / 12) * Math.PI * 2;
+                return <line key={i} x1={Math.cos(a) * 140} y1={-120 + Math.sin(a) * 140} x2={Math.cos(a) * 170} y2={-120 + Math.sin(a) * 170} />;
+              })}
+            </g>
+            {statueImg(IMG.gold)}
+          </g>
+          {amara(IMG.proud, 200, 1, 'c0')}
+          {/* "what is one label I have believed?" — it sticks, then falls off */}
+          {askLabel > 0 && labelFall < 1.2 && (
+            <g transform={`translate(${200 + labelFall * 40},${170 + 260 * labelFall * labelFall}) rotate(${-8 + labelFall * 90}) scale(${askLabel})`} opacity={1 - clamp((labelFall - 0.6) / 0.6)}>
+              <rect x="-62" y="-14" width="124" height="28" rx="6" fill="#5F6B78" />
+              <text x="0" y="5" textAnchor="middle" fontSize="15" fontWeight="800" fill="#fff" fontFamily="Nunito, system-ui, sans-serif">
+                {lang === 'fr' ? 'Étiquette ?' : 'A label?'}
+              </text>
+            </g>
+          )}
+          {zuriBye > 0 && (
+            <g transform={`translate(640,${90 + Math.sin(t * 4) * 4}) scale(${zuriBye})`}>
               <image href={IMG.zuri} x="-55" y="-52" width="110" height="105" />
             </g>
           )}

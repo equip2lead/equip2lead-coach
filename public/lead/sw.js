@@ -1,6 +1,6 @@
 // Lead in 21 service worker: offline lessons + daily reminder notifications.
 // Pages: network first, saved copy when offline. Pictures, audio and app code: saved copy first.
-const VERSION = 'lead-v6';
+const VERSION = 'lead-v7';
 const STATIC = `${VERSION}-static`;
 const AUDIO = `${VERSION}-audio`;
 const PAGES = `${VERSION}-pages`;
@@ -39,37 +39,53 @@ async function cacheFirst(req, name) {
   return res;
 }
 
-// Audio elements ask for byte ranges; serve them from the saved full file.
-async function audio(req) {
+// Audio elements ask for byte ranges. When the file is saved on the phone we
+// answer the range from the saved copy (works offline). When it is not saved
+// yet we pass the request straight to the network and save the whole file in
+// the background, so a first play never depends on our own range code.
+async function audio(req, event) {
   const cache = await caches.open(AUDIO);
   const key = req.url.split('#')[0];
-  let full = await cache.match(key);
-  if (!full) {
-    try {
-      const res = await fetch(key);
-      if (res.ok && res.status === 200) {
-        await cache.put(key, res.clone());
-        full = res;
-      } else return fetch(req);
-    } catch (e) {
-      return fetch(req);
-    }
+  let full;
+  try {
+    full = await cache.match(key);
+  } catch (e) {
+    full = null;
   }
-  const range = req.headers.get('range');
-  if (!range) return full;
-  const buf = await full.clone().arrayBuffer();
-  const m = /bytes=(\d*)-(\d*)/.exec(range) || [];
-  const start = m[1] ? parseInt(m[1], 10) : 0;
-  const end = m[2] ? Math.min(parseInt(m[2], 10), buf.byteLength - 1) : buf.byteLength - 1;
-  return new Response(buf.slice(start, end + 1), {
-    status: 206,
-    headers: {
-      'Content-Type': full.headers.get('Content-Type') || 'audio/mpeg',
-      'Content-Range': `bytes ${start}-${end}/${buf.byteLength}`,
-      'Content-Length': String(end - start + 1),
-      'Accept-Ranges': 'bytes',
-    },
-  });
+  if (!full) {
+    event.waitUntil(
+      fetch(key)
+        .then((res) => (res.ok && res.status === 200 ? cache.put(key, res) : null))
+        .catch(() => {})
+    );
+    return fetch(req);
+  }
+  try {
+    const range = req.headers.get('range');
+    if (!range) return full;
+    const buf = await full.clone().arrayBuffer();
+    const m = /bytes=(\d*)-(\d*)/.exec(range) || [];
+    const start = m[1] ? parseInt(m[1], 10) : 0;
+    const end = m[2] ? Math.min(parseInt(m[2], 10), buf.byteLength - 1) : buf.byteLength - 1;
+    // a range past the end of the file: answer "nothing there" properly
+    if (start >= buf.byteLength || start > end) {
+      return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${buf.byteLength}` } });
+    }
+    return new Response(buf.slice(start, end + 1), {
+      status: 206,
+      headers: {
+        'Content-Type': full.headers.get('Content-Type') || 'audio/mpeg',
+        'Content-Range': `bytes ${start}-${end}/${buf.byteLength}`,
+        'Content-Length': String(end - start + 1),
+        'Accept-Ranges': 'bytes',
+        // keep the file's identity so the player can join pieces of it together
+        ...(full.headers.get('ETag') ? { ETag: full.headers.get('ETag') } : {}),
+        ...(full.headers.get('Last-Modified') ? { 'Last-Modified': full.headers.get('Last-Modified') } : {}),
+      },
+    });
+  } catch (e) {
+    return fetch(req);
+  }
 }
 
 async function networkFirst(req) {
@@ -94,7 +110,20 @@ self.addEventListener('fetch', (event) => {
   } catch (e) {
     return;
   }
-  if (isAudio(u)) return event.respondWith(audio(req));
+  if (isAudio(u)) {
+    // Online: let the browser stream the audio itself (most reliable for seeking);
+    // just keep a full copy for later. Offline: answer from the saved copy.
+    if (self.navigator.onLine !== false) {
+      const key = req.url.split('#')[0];
+      event.waitUntil(
+        caches.open(AUDIO).then((c) =>
+          c.match(key).then((hit) => hit || fetch(key).then((res) => (res.ok && res.status === 200 ? c.put(key, res) : null)))
+        ).catch(() => {})
+      );
+      return;
+    }
+    return event.respondWith(audio(req, event));
+  }
   if (isStatic(u)) return event.respondWith(cacheFirst(req, STATIC));
   // Next.js page data (client-side navigation) must always match the running app code: never serve it from the cache.
   if (u.searchParams.has('_rsc') || req.headers.get('RSC') === '1' || req.headers.get('Next-Router-State-Tree')) return;

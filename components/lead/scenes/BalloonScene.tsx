@@ -90,7 +90,8 @@ export default function BalloonScene({ t, cues, lang }: SceneProps) {
   const pA = 1 - ramp(t, c.balloon - 0.3, 0.8);
   const pB = ramp(t, c.balloon - 0.3, 0.8) * (1 - ramp(t, c.seller - 0.3, 0.8));
   const pC = ramp(t, c.seller - 0.3, 0.8) * (1 - ramp(t, c.pillars - 0.3, 0.8));
-  const pD = ramp(t, c.pillars - 0.3, 0.8);
+  const pD = ramp(t, c.pillars - 0.3, 0.8) * (1 - ramp(t, c.remember - 0.3, 0.8));
+  const pF = ramp(t, c.remember - 0.3, 0.8);
 
   // ---- part A: the qualities grow inside Amara ----
   const merge = ramp(t, c.q4 + 1.5, 1.2);
@@ -125,6 +126,16 @@ export default function BalloonScene({ t, cues, lang }: SceneProps) {
   const jump = pop(t, c.p4 + 0.8);
   const hop = t > c.p4 + 1.2 ? Math.abs(Math.sin((t - c.p4) * 3)) * 8 : 0;
   const lastBag = Math.max(0, t - c.today - 0.4);
+  // the teacher's story: each pillar lights up as she lives it, then others come to her
+  const lit = [c.e1, c.e2, c.e3, c.e4].map((a) => pop(t, a));
+  const kids = ramp(t, c.e5, 1.6);
+  const party = Math.max(0, t - c.e6);
+
+  // ---- closing: "it is not the colour of the balloon…", name one sandbag and drop it ----
+  const fBag = pop(t, c.askc);
+  const fDrop = Math.max(0, t - c.name - 1.2);
+  const fRise = ramp(t, c.name + 1.2, 1.2) * 40;
+  const sunset = ramp(t, c.name, 2.5);
 
   return (
     <svg viewBox="0 0 740 380" className="h-full w-full" role="img" aria-label={lang === 'fr' ? 'Animation : la montgolfière et ses sacs de sable' : 'Animation: the hot-air balloon and its sandbags'}>
@@ -241,6 +252,7 @@ export default function BalloonScene({ t, cues, lang }: SceneProps) {
             const [l1, l2] = L.pillars[i];
             return (
               <g key={i}>
+                {lit[i] > 0 && <rect x={x - 63} y={364 - h} width="126" height={h + 16} rx="12" fill="#FFD15C" opacity={0.55 * Math.min(1, lit[i])} />}
                 <rect x={x - 55} y={372 - h} width="110" height={h} rx="8" fill={['#F76707', '#1A7F43', '#6741D9', '#0B7A75'][i]} />
                 <rect x={x - 57} y={364 - h} width="114" height="14" rx="5" fill="#FFE08A" opacity={p > 0 ? 1 : 0} />
                 {p > 0.6 && (
@@ -264,8 +276,58 @@ export default function BalloonScene({ t, cues, lang }: SceneProps) {
               <image href={IMG.bag} x="-26" y="-40" width="52" height="66" />
             </g>
           )}
-          {t > c.today + 0.5 && (
+          {t > c.today + 0.5 && t < c.ex + 0.5 && (
             <g transform={`translate(80,${80 + Math.sin(t * 4) * 4}) scale(${pop(t, c.today + 0.5)})`}>
+              <image href={IMG.zuri} x="-52" y="-50" width="104" height="99" />
+            </g>
+          )}
+          {/* "other teachers come to her for advice" */}
+          {kids > 0 && (
+            <g>
+              <image href={IMG.child} x={760 - 140 * kids} y="250" width="58" height="128" />
+              <g transform="translate(1440,0) scale(-1,1)">
+                <image href={IMG.child} x={720 + 120 * (1 - kids)} y="262" width="52" height="115" opacity="0.9" />
+              </g>
+            </g>
+          )}
+          {party > 0 &&
+            Array.from({ length: 18 }, (_, i) => {
+              const a = (i / 18) * Math.PI * 2;
+              const r = 30 + 150 * clamp(party / 1.8);
+              return (
+                <rect key={i} x={370 + Math.cos(a) * r} y={150 + Math.sin(a) * r * 0.7 + party * 20} width="8" height="12" rx="2"
+                  fill={['#F76707', '#FFD15C', '#1A7F43', '#6741D9'][i % 4]} opacity={1 - clamp((party - 1.4) / 0.8)}
+                  transform={`rotate(${t * 120 + i * 20},${370 + Math.cos(a) * r},${150 + Math.sin(a) * r * 0.7})`} />
+              );
+            })}
+        </g>
+      )}
+
+      {/* ===== F: closing — what is inside lifts you; drop one sandbag before sunset ===== */}
+      {pF > 0.01 && (
+        <g opacity={pF}>
+          <image href={IMG.sky} x="0" y={-571 + fRise * 2} width="740" height="951" />
+          <rect width="740" height="380" fill="#E8590C" opacity={0.28 * sunset} />
+          {/* the dark balloon, glowing inside, beside her balloon */}
+          <g transform={`translate(230,${200 - fRise * 0.6 + Math.sin(t * 1.6 + 1) * 4})`}>
+            <circle cx="0" cy="-60" r="46" fill="url(#s3glow)" />
+            <image href={IMG.dark} x="-30" y="-120" width="60" height="134" />
+            <path transform="translate(0,-86)" d="M0,-8 C-10,-20 -22,-8 0,8 C22,-8 10,-20 0,-8 Z" fill="#FFD15C" />
+          </g>
+          <g transform={`translate(430,${250 - fRise + Math.sin(t * 1.6) * 4})`}>
+            {fBag > 0 && fDrop < 1.2 && (
+              <g opacity={1 - clamp((fDrop - 0.6) / 0.5)}>
+                {fDrop === 0 && <line x1="0" y1="-6" x2="0" y2="34" stroke="#8C6A45" strokeWidth="2" />}
+                <g transform={`translate(0,${30 + 300 * fDrop * fDrop}) scale(${fBag})`}>
+                  <image href={IMG.bag} x={-BAG_W / 2} y="0" width={BAG_W} height={BAG_H} />
+                  <Chip text="?" x={0} y={BAG_H * 0.6} size={13} fill="#6B4A2B" />
+                </g>
+              </g>
+            )}
+            <image href={IMG.balloon} x={-BW / 2} y={-BH} width={BW} height={BH} />
+          </g>
+          {t > c.now && (
+            <g transform={`translate(640,${90 + Math.sin(t * 4) * 4}) scale(${pop(t, c.now)})`}>
               <image href={IMG.zuri} x="-52" y="-50" width="104" height="99" />
             </g>
           )}

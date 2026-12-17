@@ -17,7 +17,10 @@
   "insecure": "Insecure leaders",
   "secure": "Secure leaders",
   "never": "Your value was never",
-  "chip": "Today, start chipping"
+  "chip": "Today, start chipping",
+  "remember": "So remember",
+  "ask": "Ask yourself",
+  "now": "Now, let's see"
  },
  "fr": {
   "slip": "Elle a glissé",
@@ -37,6 +40,9 @@
   "insecure": "Le leader insécure",
   "secure": "Le leader sécure",
   "never": "Votre valeur n'a jamais",
-  "chip": "Aujourd'hui, commencez"
+  "chip": "Aujourd'hui, commencez",
+  "remember": "Retenez ceci",
+  "ask": "Demandez-vous",
+  "now": "Maintenant, voyons"
  }
 }
