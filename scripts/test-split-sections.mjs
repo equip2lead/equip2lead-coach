@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-// Tests splitBlocksBySection against Module 1's real 489 blocks plus a set of
+// Tests splitBlocksBySection against Module 1's real 403 blocks plus a set of
 // synthetic modules covering the shapes the splitter has to survive.
 //
-// The real module is rebuilt from module1_leadership_track_blocks.json through
-// the same ingestion transform that produced the stored rows, so this tests
-// what is actually in the database rather than a hand-written fixture.
+// The real module is rebuilt from scripts/content/generate_module1.js, which
+// check-generators.sh verifies against production, through the same ingestion
+// transform that produced the stored rows. So this tests what is actually in
+// the database rather than a hand-written fixture or a stale snapshot.
 //
 //   node scripts/test-split-sections.mjs
 //
@@ -13,7 +14,7 @@
 // file, not a copy of its logic.
 
 import { execFileSync } from 'node:child_process';
-import { readFileSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, writeFileSync, copyFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -35,9 +36,14 @@ const { splitBlocksBySection, getSection } = await import(pathToFileURL(join(out
 const SLUG = 'the-leader-within-self-leadership-and-personal-mastery';
 const blockId = (i, t) => 'b_' + createHash('sha256').update(`${SLUG}|${i}|${t}`).digest('hex').slice(0, 12);
 
-const raw = JSON.parse(readFileSync('module1_leadership_track_blocks.json', 'utf8'));
+// The generator writes to its working directory, so it runs in a temp dir of
+// its own, as a .cjs copy because it uses require().
+const genDir = mkdtempSync(join(tmpdir(), 'split-test-m1-'));
+copyFileSync('scripts/content/generate_module1.js', join(genDir, 'g.cjs'));
+execFileSync('node', ['g.cjs'], { cwd: genDir, stdio: 'pipe' });
+const raw = JSON.parse(readFileSync(join(genDir, 'module1_leadership.json'), 'utf8'));
 let assignmentOrdinal = 0;
-const MODULE1 = raw.blocks.map((b, i) => {
+const MODULE1 = raw.sections.flatMap((s) => s.blocks).map((b, i) => {
   const flat = { id: blockId(i, b.type), type: b.type, ...(b.data ?? {}) };
   if (b.type === 'assignment_prompt') flat.assignment_key = `a${++assignmentOrdinal}`;
   return flat;
@@ -59,10 +65,10 @@ const p = (text, i = 0) => ({ id: `p${i}`, type: 'paragraph', text });
 console.log('\nModule 1 (real, as ingested)');
 const r = splitBlocksBySection(MODULE1);
 
-eq('489 blocks in', MODULE1.length, 489);
+eq('403 blocks in', MODULE1.length, 403);
 eq('7 sections', r.sections.length, 7);
 eq('front matter is the module title + intro', r.frontMatter.length, 7);
-eq('every block accounted for', r.frontMatter.length + r.sections.reduce((n, s) => n + s.blocks.length, 0), 489);
+eq('every block accounted for', r.frontMatter.length + r.sections.reduce((n, s) => n + s.blocks.length, 0), 403);
 
 eq('section titles', r.sections.map((s) => s.title), [
   'Section 1 — Why You Must Lead Yourself First',
@@ -85,9 +91,9 @@ eq('prefixes stripped for short titles', r.sections.map((s) => s.shortTitle), [
 ]);
 
 eq('numbers are 1..7', r.sections.map((s) => s.number), [1, 2, 3, 4, 5, 6, 7]);
-eq('scorecards land in 3, 4 and 6', r.sections.filter((s) => s.hasScorecard).map((s) => s.number), [3, 4, 6]);
+eq('scorecards land in 3 and 6', r.sections.filter((s) => s.hasScorecard).map((s) => s.number), [3, 6]);
 eq('the assignment lands in 7', r.sections.filter((s) => s.hasAssignment).map((s) => s.number), [7]);
-eq('block counts', r.sections.map((s) => s.blocks.length), [68, 51, 98, 58, 106, 81, 20]);
+eq('block counts', r.sections.map((s) => s.blocks.length), [69, 51, 99, 17, 57, 82, 21]);
 eq('reading minutes', r.sections.map((s) => s.readingMinutes), r.sections.map((s) => s.readingMinutes));
 ok('every section takes at least a minute', r.sections.every((s) => s.readingMinutes >= 1));
 ok('sections open with their heading', r.sections.every((s) => s.blocks[0].type === 'heading' && s.blocks[0].level === 2));

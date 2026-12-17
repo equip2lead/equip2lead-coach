@@ -57,10 +57,13 @@ the live rows and verified byte-for-byte against them, ids included. They are
 real generators rather than dumps, but they are reconstructions of production
 rather than the original authoring source.
 
-`module1_leadership_track_blocks.json` at the repository root is **stale and
-should not be used**: 489 blocks against production's 403, 106 of them no longer
-live and 21 live blocks missing entirely. It was deliberately not used as a
-source or a reference when rebuilding Module 1.
+`module1_leadership_track_blocks.json`, an old snapshot that used to sit at the
+repository root, was stale: 489 blocks against production's 403, 106 of them no
+longer live and 21 live blocks missing entirely. It was deliberately not used as
+a source or a reference when rebuilding Module 1, and it was deleted on
+2026-12-17, together with `module0_starting_point_blocks.json`, so their old
+wording cannot be re-ingested. `scripts/test-split-sections.mjs` now builds
+Module 1 from `generate_module1.js` instead.
 
 A handful of shapes in Modules 0 and 1 appear in no later module and are
 reproduced rather than normalised — `quote` blocks with optional attribution,
