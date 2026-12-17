@@ -1,0 +1,62 @@
+{
+ "en": {
+  "duration": 86.99,
+  "cues": {
+   "daily": 0.0,
+   "feel": 3.64,
+   "becoming": 7.28,
+   "feelings": 9.13,
+   "climber": 15.82,
+   "bad": 19.78,
+   "kicks": 22.4,
+   "once": 24.26,
+   "times": 26.81,
+   "small": 28.34,
+   "talent": 32.59,
+   "aim": 36.16,
+   "crisis": 38.06,
+   "reveals": 40.93,
+   "twin": 42.29,
+   "name": 50.01,
+   "notperf": 51.99,
+   "tailor": 56.57,
+   "cleaner": 60.16,
+   "manager": 62.51,
+   "exc": 64.99,
+   "choose": 66.88,
+   "remember": 70.96,
+   "askc": 79.33,
+   "now": 85.09
+  }
+ },
+ "fr": {
+  "duration": 96.76,
+  "cues": {
+   "daily": 0.0,
+   "feel": 4.65,
+   "becoming": 8.49,
+   "feelings": 10.7,
+   "climber": 17.21,
+   "bad": 20.2,
+   "kicks": 24.18,
+   "once": 26.89,
+   "times": 31.03,
+   "small": 32.86,
+   "talent": 37.97,
+   "aim": 40.31,
+   "crisis": 42.18,
+   "reveals": 44.77,
+   "twin": 47.58,
+   "name": 55.45,
+   "notperf": 57.47,
+   "tailor": 62.33,
+   "cleaner": 65.81,
+   "manager": 68.37,
+   "exc": 71.08,
+   "choose": 72.61,
+   "remember": 77.78,
+   "askc": 87.97,
+   "now": 94.72
+  }
+ }
+}
