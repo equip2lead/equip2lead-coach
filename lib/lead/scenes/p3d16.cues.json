@@ -1,0 +1,56 @@
+{
+ "en": {
+  "duration": 72.84,
+  "cues": {
+   "carver": 0.0,
+   "sees": 5.28,
+   "same": 8.05,
+   "talent": 10.63,
+   "rare": 13.87,
+   "fat": 16.06,
+   "f": 17.37,
+   "a": 19.47,
+   "t": 22.61,
+   "river": 27.0,
+   "small": 30.17,
+   "bigger": 34.01,
+   "ex": 38.45,
+   "chairs": 44.54,
+   "keys": 46.94,
+   "late": 49.15,
+   "welcome": 52.16,
+   "fifteen": 53.73,
+   "started": 58.51,
+   "remember": 60.46,
+   "askc": 66.83,
+   "now": 70.86
+  }
+ },
+ "fr": {
+  "duration": 76.93,
+  "cues": {
+   "carver": 0.0,
+   "sees": 5.95,
+   "same": 9.01,
+   "talent": 11.8,
+   "rare": 15.0,
+   "fat": 17.14,
+   "f": 18.65,
+   "a": 21.66,
+   "t": 24.67,
+   "river": 28.68,
+   "small": 32.3,
+   "bigger": 36.7,
+   "ex": 40.55,
+   "chairs": 47.08,
+   "keys": 49.67,
+   "late": 52.09,
+   "welcome": 55.86,
+   "fifteen": 57.51,
+   "started": 61.44,
+   "remember": 63.73,
+   "askc": 70.83,
+   "now": 74.68
+  }
+ }
+}

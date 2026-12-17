@@ -1,0 +1,52 @@
+{
+ "en": {
+  "duration": 84.43,
+  "cues": {
+   "teach": 0.0,
+   "life": 2.35,
+   "beside": 4.94,
+   "story": 11.73,
+   "years": 16.16,
+   "cloak": 24.24,
+   "further": 26.84,
+   "walking": 29.23,
+   "s1": 31.68,
+   "s2": 34.95,
+   "s3": 37.4,
+   "s4": 42.4,
+   "ex": 48.43,
+   "sunday": 54.08,
+   "term": 62.3,
+   "ready": 66.02,
+   "three": 67.9,
+   "remember": 72.6,
+   "askc": 77.36,
+   "now": 82.52
+  }
+ },
+ "fr": {
+  "duration": 88.61,
+  "cues": {
+   "teach": 0.0,
+   "life": 2.65,
+   "beside": 5.06,
+   "story": 12.02,
+   "years": 16.74,
+   "cloak": 25.26,
+   "further": 28.26,
+   "walking": 30.6,
+   "s1": 32.62,
+   "s2": 35.65,
+   "s3": 39.08,
+   "s4": 43.59,
+   "ex": 50.97,
+   "sunday": 57.64,
+   "term": 66.3,
+   "ready": 70.27,
+   "three": 72.34,
+   "remember": 76.62,
+   "askc": 81.17,
+   "now": 86.4
+  }
+ }
+}

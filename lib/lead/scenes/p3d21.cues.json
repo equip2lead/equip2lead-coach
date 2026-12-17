@@ -1,0 +1,48 @@
+{
+ "en": {
+  "duration": 84.84,
+  "cues": {
+   "test": 0.0,
+   "gone": 5.5,
+   "grandfather": 7.37,
+   "slowly": 11.31,
+   "fifty": 15.17,
+   "legacy": 19.13,
+   "people": 24.68,
+   "carry": 34.56,
+   "ex": 37.98,
+   "trained": 44.81,
+   "millions": 52.02,
+   "nobel": 54.24,
+   "still": 61.61,
+   "remember": 63.78,
+   "askc": 70.1,
+   "finished": 77.66,
+   "baobab": 80.23,
+   "now": 82.48
+  }
+ },
+ "fr": {
+  "duration": 83.23,
+  "cues": {
+   "test": 0.0,
+   "gone": 5.51,
+   "grandfather": 7.08,
+   "slowly": 10.8,
+   "fifty": 14.54,
+   "legacy": 18.68,
+   "people": 23.55,
+   "carry": 34.7,
+   "ex": 37.4,
+   "trained": 44.49,
+   "millions": 52.61,
+   "nobel": 54.87,
+   "still": 61.53,
+   "remember": 63.27,
+   "askc": 69.89,
+   "finished": 76.79,
+   "baobab": 78.85,
+   "now": 81.01
+  }
+ }
+}

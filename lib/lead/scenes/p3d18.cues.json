@@ -1,0 +1,56 @@
+{
+ "en": {
+  "duration": 85.87,
+  "cues": {
+   "gift": 0.0,
+   "silent": 6.92,
+   "gardener": 11.41,
+   "prunes": 12.84,
+   "cuts": 18.54,
+   "three": 23.63,
+   "well": 25.21,
+   "improve": 26.53,
+   "actions": 28.37,
+   "specific": 31.14,
+   "timely": 36.18,
+   "public": 39.77,
+   "ex": 43.19,
+   "aside": 48.51,
+   "w3": 50.75,
+   "i3": 56.11,
+   "next": 63.1,
+   "wrote": 68.07,
+   "today": 69.35,
+   "remember": 73.53,
+   "askc": 79.27,
+   "now": 83.9
+  }
+ },
+ "fr": {
+  "duration": 85.0,
+  "cues": {
+   "gift": 0.0,
+   "silent": 6.85,
+   "gardener": 10.41,
+   "prunes": 11.95,
+   "cuts": 18.13,
+   "three": 22.77,
+   "well": 24.47,
+   "improve": 25.74,
+   "actions": 27.66,
+   "specific": 30.29,
+   "timely": 35.52,
+   "public": 39.02,
+   "ex": 42.2,
+   "aside": 48.36,
+   "w3": 50.09,
+   "i3": 55.03,
+   "next": 62.31,
+   "wrote": 67.22,
+   "today": 68.28,
+   "remember": 74.26,
+   "askc": 78.73,
+   "now": 82.78
+  }
+ }
+}
