@@ -11,7 +11,6 @@ const IMG = {
   hill: `${A}/bg-hill.webp`,
   burnt: `${A}/bg-burnt.webp`,
   market: `${A}/bg-newmarket.webp`,
-  look: `${A}/amara-look.webp`, // 184×334
   island: `${A}/island.webp`, // 415×239
   run: `${A}/amara-run.webp`, // 266×331
   adele: `${A}/adele.webp`, // 248×294 (cut at the knees)
@@ -19,8 +18,11 @@ const IMG = {
   builder: `${A}/builder.webp`, // 277×349
   boxes: `${A}/boxes.webp`, // 223×350
   chair: `${A}/chair.webp`, // 331×311
-  write: `${A}/amara-write.webp`, // 282×356
   room: '/lead/art/scenes/p1d2/bg-room.webp',
+  man: '/lead/art/scenes/people/man-blue.webp', // 402×440, cut at the waist
+  nadia: '/lead/art/scenes/people/nadia.webp',
+  esther: '/lead/art/scenes/people/esther.webp',
+  elder: '/lead/art/scenes/people/elder.webp',
 };
 
 const T = {
@@ -67,7 +69,7 @@ export default function VisionScene({ t, cues: c, lang }: SceneProps) {
             </g>
           )}
           <g opacity={1 - ramp(t, c.race - 0.2, 0.4) + ramp(t, c.race + 2.4, 0.6)}>
-            <image href={IMG.look} x="70" y="140" width="128" height="232" />
+            <image href={IMG.man} x="30" y="160" width="201" height="220" />
           </g>
           {runX > 0 && runX < 1 && (
             <image href={IMG.run} x={40 + 620 * runX} y={190 + Math.abs(Math.sin(t * 9)) * -8} width="148" height="184" />
@@ -136,7 +138,7 @@ export default function VisionScene({ t, cues: c, lang }: SceneProps) {
             <circle r="110" fill="url(#s4glow)" />
             <image href={IMG.island} x="-110" y="-63" width="220" height="127" />
           </g>
-          <image href={IMG.look} x="250" y="150" width="122" height="222" />
+          <image href={IMG.man} x="230" y="160" width="201" height="220" />
           <g opacity={ramp(t, c.comfort, 0.5)}>
             <image href={IMG.chair} x="70" y="230" width="150" height="141" />
           </g>
@@ -163,7 +165,7 @@ export default function VisionScene({ t, cues: c, lang }: SceneProps) {
             <image href={IMG.island} x="-110" y="-63" width="220" height="127" />
             <path d="M0,-80 L60,-56 L56,10 Q40,60 0,80 Q-40,60 -56,10 L-60,-56 Z" fill="none" stroke="#F76707" strokeWidth="6" opacity={ramp(t, c.protect, 0.8)} />
           </g>
-          <image href={IMG.write} x="90" y="140" width="183" height="231" opacity={ramp(t, c.write - 0.3, 0.5)} />
+          <image href={IMG.esther} x="60" y="140" width="219" height="240" opacity={ramp(t, c.protect, 0.5)} />
           {L.protect.map((w, i) => <Chip key={i} text={`✓ ${w}`} x={520} y={250 + i * 44} s={pop(t, [c.write, c.share, c.check][i])} fill={COLORS[i]} size={15} />)}
         </g>
       )}
@@ -178,7 +180,7 @@ export default function VisionScene({ t, cues: c, lang }: SceneProps) {
             <circle cx="0" cy="-38" r="7" fill="#DC2626" />
             <text y="10" textAnchor="middle" fontSize="20" fontWeight="800" fill="#2B211C" fontFamily={FONT}>{L.note}</text>
           </g>
-          <image href={IMG.write} x="80" y="150" width="175" height="221" />
+          <image href={IMG.nadia} x="60" y="140" width="219" height="240" />
           <Chip text={L.friday} x={520} y={230} s={pop(t, c.friday) * (1 - ramp(t, c.sign, 0.5))} fill="#6741D9" size={15} />
           {/* two years later: her own sign */}
           {t > c.sign && (
@@ -201,7 +203,7 @@ export default function VisionScene({ t, cues: c, lang }: SceneProps) {
             <circle r="150" fill="url(#s4glow)" />
             <image href={IMG.island} x="-150" y="-86" width="300" height="173" />
           </g>
-          <image href={IMG.look} x="70" y="140" width="128" height="232" />
+          <image href={IMG.elder} x="30" y="150" width="210" height="230" />
           <Chip text={L.where} x={300} y={80} s={pop(t, c.askc + 1)} fill="#F76707" size={18} />
           <Chip text={L.whyq} x={340} y={135} s={pop(t, c.askc + 2.6)} fill="#E09A12" size={16} />
           <Zuri t={t} at={c.now} x={660} y={300} />

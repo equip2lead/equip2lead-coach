@@ -114,7 +114,7 @@ export default function DefinitionsScene({ t, cues: c, lang }: SceneProps) {
         <g opacity={sWho}>
           <image href={IMG.room} x="0" y="0" width="740" height="380" />
           <circle cx="260" cy="200" r="120" fill="url(#s1glow)" />
-          <image href={IMG.proud} x="160" y="60" width="200" height="300" />
+          <image href="/lead/art/scenes/people/elder.webp" x="140" y="117" width="240" height="263" />
           <Badge n={3} x={60} y={60} />
           {L.not.map((w, i) => {
             const at = [c.age, c.senior, c.position][i];
