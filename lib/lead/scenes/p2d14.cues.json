@@ -1,0 +1,58 @@
+{
+ "en": {
+  "duration": 83.71,
+  "cues": {
+   "team": 0.0,
+   "share": 3.26,
+   "story": 9.17,
+   "easy": 15.31,
+   "bundle": 16.37,
+   "noone": 18.89,
+   "together": 23.73,
+   "three": 26.03,
+   "purpose": 29.57,
+   "place": 34.0,
+   "celebrate": 37.86,
+   "credit": 39.16,
+   "ex": 42.24,
+   "final": 44.91,
+   "pointed": 50.38,
+   "all": 55.67,
+   "lost": 57.77,
+   "onme": 61.63,
+   "next": 63.36,
+   "remember": 68.04,
+   "askc": 73.21,
+   "path2": 77.79,
+   "now": 81.73
+  }
+ },
+ "fr": {
+  "duration": 88.19,
+  "cues": {
+   "team": 0.0,
+   "share": 3.24,
+   "story": 9.55,
+   "easy": 15.9,
+   "bundle": 17.04,
+   "noone": 19.47,
+   "together": 24.57,
+   "three": 27.1,
+   "purpose": 30.76,
+   "place": 34.85,
+   "celebrate": 38.74,
+   "credit": 39.85,
+   "ex": 43.81,
+   "final": 47.29,
+   "pointed": 52.59,
+   "all": 58.62,
+   "lost": 60.97,
+   "onme": 65.31,
+   "next": 68.01,
+   "remember": 73.01,
+   "askc": 77.09,
+   "path2": 81.83,
+   "now": 86.08
+  }
+ }
+}

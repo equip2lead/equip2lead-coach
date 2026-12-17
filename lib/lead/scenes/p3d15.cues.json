@@ -1,0 +1,60 @@
+{
+ "en": {
+  "duration": 102.43,
+  "cues": {
+   "add": 0.0,
+   "hundred": 3.73,
+   "four": 6.75,
+   "seed": 14.01,
+   "tree": 16.39,
+   "hundreds": 18.87,
+   "orchard": 25.6,
+   "candle": 28.0,
+   "lights": 29.58,
+   "brighter": 34.49,
+   "share": 36.87,
+   "rule": 42.32,
+   "count": 50.18,
+   "g4": 57.21,
+   "only": 60.47,
+   "be": 63.24,
+   "ex": 69.42,
+   "trained": 76.17,
+   "each": 79.51,
+   "ten": 82.87,
+   "mult": 87.99,
+   "remember": 90.12,
+   "askc": 95.46,
+   "now": 100.44
+  }
+ },
+ "fr": {
+  "duration": 102.53,
+  "cues": {
+   "add": 0.0,
+   "hundred": 3.85,
+   "four": 7.14,
+   "seed": 14.05,
+   "tree": 17.1,
+   "hundreds": 19.29,
+   "orchard": 25.55,
+   "candle": 27.44,
+   "lights": 29.5,
+   "brighter": 34.01,
+   "share": 36.54,
+   "rule": 41.91,
+   "count": 50.65,
+   "g4": 57.16,
+   "only": 60.29,
+   "be": 63.14,
+   "ex": 69.62,
+   "trained": 75.96,
+   "each": 79.82,
+   "ten": 83.19,
+   "mult": 88.04,
+   "remember": 89.94,
+   "askc": 95.94,
+   "now": 100.33
+  }
+ }
+}

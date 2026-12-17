@@ -1,0 +1,52 @@
+{
+ "en": {
+  "duration": 78.02,
+  "cues": {
+   "served": 0.0,
+   "upside": 4.1,
+   "weak": 9.79,
+   "homes": 15.25,
+   "last": 20.5,
+   "important": 21.55,
+   "chief": 29.96,
+   "three": 33.83,
+   "shep": 37.18,
+   "teach": 39.33,
+   "guide": 41.25,
+   "ex": 44.63,
+   "waiting": 50.34,
+   "coord": 52.97,
+   "shoes": 57.48,
+   "five": 60.39,
+   "told": 63.36,
+   "remember": 65.31,
+   "askc": 71.3,
+   "now": 76.05
+  }
+ },
+ "fr": {
+  "duration": 75.89,
+  "cues": {
+   "served": 0.0,
+   "upside": 3.36,
+   "weak": 8.35,
+   "homes": 13.77,
+   "last": 18.62,
+   "important": 20.11,
+   "chief": 26.19,
+   "three": 30.48,
+   "shep": 33.98,
+   "teach": 36.17,
+   "guide": 38.58,
+   "ex": 42.63,
+   "waiting": 48.09,
+   "coord": 50.29,
+   "shoes": 55.15,
+   "five": 58.68,
+   "told": 61.34,
+   "remember": 63.67,
+   "askc": 68.98,
+   "now": 73.75
+  }
+ }
+}

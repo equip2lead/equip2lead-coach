@@ -13,6 +13,11 @@ import p1d7 from '@/lib/lead/scenes/p1d7.cues.json';
 import p2d8 from '@/lib/lead/scenes/p2d8.cues.json';
 import p2d9 from '@/lib/lead/scenes/p2d9.cues.json';
 import p2d10 from '@/lib/lead/scenes/p2d10.cues.json';
+import p2d11 from '@/lib/lead/scenes/p2d11.cues.json';
+import p2d12 from '@/lib/lead/scenes/p2d12.cues.json';
+import p2d13 from '@/lib/lead/scenes/p2d13.cues.json';
+import p2d14 from '@/lib/lead/scenes/p2d14.cues.json';
+import p3d15 from '@/lib/lead/scenes/p3d15.cues.json';
 
 type Entry = { Scene: ComponentType<SceneProps>; cues: Record<string, { duration: number; cues: Record<string, number> }> };
 
@@ -27,6 +32,11 @@ const SCENES: Record<number, Entry> = {
   8: { Scene: dynamic(() => import('./ConnectScene'), { ssr: false }), cues: p2d8 },
   9: { Scene: dynamic(() => import('./TrustScene'), { ssr: false }), cues: p2d9 },
   10: { Scene: dynamic(() => import('./ListenScene'), { ssr: false }), cues: p2d10 },
+  11: { Scene: dynamic(() => import('./ServeScene'), { ssr: false }), cues: p2d11 },
+  12: { Scene: dynamic(() => import('./DelegateScene'), { ssr: false }), cues: p2d12 },
+  13: { Scene: dynamic(() => import('./ConflictScene'), { ssr: false }), cues: p2d13 },
+  14: { Scene: dynamic(() => import('./TeamScene'), { ssr: false }), cues: p2d14 },
+  15: { Scene: dynamic(() => import('./MultiplyScene'), { ssr: false }), cues: p3d15 },
 };
 
 export function sceneFor(day: number, lang: string) {

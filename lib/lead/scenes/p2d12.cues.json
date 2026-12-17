@@ -1,0 +1,58 @@
+{
+ "en": {
+  "duration": 86.76,
+  "cues": {
+   "alone": 0.0,
+   "tired": 4.91,
+   "story": 7.98,
+   "elder": 13.34,
+   "choose": 20.75,
+   "listened": 25.69,
+   "chosen": 26.76,
+   "dump": 32.56,
+   "five": 36.78,
+   "s1": 38.19,
+   "s2": 39.63,
+   "s3": 41.82,
+   "s4": 44.14,
+   "s5": 45.89,
+   "mult": 47.78,
+   "ex": 50.42,
+   "herself": 53.36,
+   "train": 56.05,
+   "trains": 66.45,
+   "holiday": 69.06,
+   "remember": 74.7,
+   "askc": 79.53,
+   "now": 84.84
+  }
+ },
+ "fr": {
+  "duration": 84.69,
+  "cues": {
+   "alone": 0.0,
+   "tired": 3.89,
+   "story": 6.92,
+   "elder": 11.99,
+   "choose": 18.35,
+   "listened": 23.88,
+   "chosen": 24.99,
+   "dump": 31.32,
+   "five": 36.05,
+   "s1": 37.52,
+   "s2": 38.76,
+   "s3": 41.05,
+   "s4": 43.45,
+   "s5": 45.03,
+   "mult": 46.9,
+   "ex": 48.97,
+   "herself": 52.48,
+   "train": 55.04,
+   "trains": 64.71,
+   "holiday": 67.69,
+   "remember": 73.19,
+   "askc": 77.82,
+   "now": 82.63
+  }
+ }
+}
