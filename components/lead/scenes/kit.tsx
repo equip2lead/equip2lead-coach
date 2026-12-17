@@ -1,0 +1,78 @@
+// Small shared helpers for the animated lessons.
+export const clamp = (x: number) => Math.max(0, Math.min(1, x));
+export const ease = (x: number) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
+/** 0 → 1 from `at` over `dur` seconds */
+export const ramp = (t: number, at: number, dur = 0.6) => ease(clamp((t - at) / dur));
+/** pop-in with a little overshoot: 0 → 1.15 → 1 */
+export const pop = (t: number, at: number) => {
+  const x = clamp((t - at) / 0.45);
+  return x === 0 ? 0 : x < 0.6 ? (x / 0.6) * 1.15 : 1.15 - 0.15 * ((x - 0.6) / 0.4);
+};
+/** visible between `a` and `b` (fades in/out over `f` seconds) */
+export const between = (t: number, a: number, b: number, f = 0.7) => ramp(t, a - f / 2, f) * (1 - ramp(t, b - f / 2, f));
+
+export const FONT = 'Nunito, system-ui, sans-serif';
+export const ZURI = '/lead/art/scenes/p1d2/zuri.webp';
+
+export function Chip({ text, x, y, s = 1, fill = '#F76707', size = 15, o = 1, rot = 0 }: { text: string; x: number; y: number; s?: number; fill?: string; size?: number; o?: number; rot?: number }) {
+  if (s <= 0 || o <= 0) return null;
+  const w = Math.max(54, text.length * size * 0.6 + 22);
+  return (
+    <g transform={`translate(${x},${y}) rotate(${rot}) scale(${s})`} opacity={o}>
+      <rect x={-w / 2 + 2} y={-size + 2} width={w} height={size * 2} rx={size * 0.5} fill="#000" opacity="0.18" />
+      <rect x={-w / 2} y={-size} width={w} height={size * 2} rx={size * 0.5} fill={fill} />
+      <text y={size * 0.36} textAnchor="middle" fontSize={size} fontWeight="800" fill="#fff" fontFamily={FONT}>{text}</text>
+    </g>
+  );
+}
+
+/** a red line drawn across a chip of the same text and size */
+export function Strike({ text, x, y, size = 15, p }: { text: string; x: number; y: number; size?: number; p: number }) {
+  if (p <= 0) return null;
+  const half = Math.max(54, text.length * size * 0.6 + 22) / 2;
+  return <line x1={x - half} y1={y} x2={x - half + 2 * half * p} y2={y} stroke="#DC2626" strokeWidth="4" strokeLinecap="round" />;
+}
+
+export function Glow({ id }: { id: string }) {
+  return (
+    <radialGradient id={id} cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stopColor="#FFE58F" stopOpacity="0.95" />
+      <stop offset="100%" stopColor="#FFE58F" stopOpacity="0" />
+    </radialGradient>
+  );
+}
+
+export function Zuri({ t, at, x, y, size = 104 }: { t: number; at: number; x: number; y: number; size?: number }) {
+  const s = pop(t, at);
+  if (s === 0) return null;
+  return (
+    <g transform={`translate(${x},${y + Math.sin(t * 4) * 4}) scale(${s})`}>
+      <image href={ZURI} x={-size / 2} y={-size * 0.48} width={size} height={size * 0.95} />
+    </g>
+  );
+}
+
+export function Confetti({ t, at, x, y }: { t: number; at: number; x: number; y: number }) {
+  const p = t - at;
+  if (p <= 0 || p > 2.4) return null;
+  return (
+    <g>
+      {Array.from({ length: 18 }, (_, i) => {
+        const a = (i / 18) * Math.PI * 2;
+        const r = 30 + 150 * clamp(p / 1.8);
+        const cx = x + Math.cos(a) * r;
+        const cy = y + Math.sin(a) * r * 0.7 + p * 20;
+        return <rect key={i} x={cx} y={cy} width="8" height="12" rx="2" fill={['#F76707', '#FFD15C', '#1A7F43', '#6741D9'][i % 4]} opacity={1 - clamp((p - 1.4) / 0.8)} transform={`rotate(${t * 120 + i * 20},${cx},${cy})`} />;
+      })}
+    </g>
+  );
+}
+
+/** preload a scene's pictures so nothing pops in late */
+export function preload(srcs: string[]) {
+  if (typeof window === 'undefined') return;
+  srcs.forEach((src) => {
+    const i = new Image();
+    i.src = src;
+  });
+}
