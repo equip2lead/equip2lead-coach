@@ -7,6 +7,7 @@ import p1d1 from '@/lib/lead/scenes/p1d1.cues.json';
 import p1d2 from '@/lib/lead/scenes/p1d2.cues.json';
 import p1d3 from '@/lib/lead/scenes/p1d3.cues.json';
 import p1d4 from '@/lib/lead/scenes/p1d4.cues.json';
+import p1d5 from '@/lib/lead/scenes/p1d5.cues.json';
 
 type Entry = { Scene: ComponentType<SceneProps>; cues: Record<string, { duration: number; cues: Record<string, number> }> };
 
@@ -15,6 +16,7 @@ const SCENES: Record<number, Entry> = {
   2: { Scene: dynamic(() => import('./StatueScene'), { ssr: false }), cues: p1d2 },
   3: { Scene: dynamic(() => import('./BalloonScene'), { ssr: false }), cues: p1d3 },
   4: { Scene: dynamic(() => import('./VisionScene'), { ssr: false }), cues: p1d4 },
+  5: { Scene: dynamic(() => import('./IcebergScene'), { ssr: false }), cues: p1d5 },
 };
 
 export function sceneFor(day: number, lang: string) {
