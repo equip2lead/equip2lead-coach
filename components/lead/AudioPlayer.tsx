@@ -19,12 +19,19 @@ export default function AudioPlayer({
   src,
   color,
   label,
+  onAudio,
 }: {
   src: string;
   color: string;
   label: string;
+  /** Gives the audio element to an animated scene that follows the voice. */
+  onAudio?: (el: HTMLAudioElement | null) => void;
 }) {
   const ref = useRef<HTMLAudioElement>(null);
+  useEffect(() => {
+    onAudio?.(ref.current);
+    return () => onAudio?.(null);
+  }, [onAudio]);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [dur, setDur] = useState(0);

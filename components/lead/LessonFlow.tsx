@@ -5,6 +5,8 @@ import { useState } from 'react';
 import type { Lesson } from '@/lib/lead/content';
 import type { Strings } from '@/lib/lead/i18n';
 import AudioPlayer from './AudioPlayer';
+import LessonScene from './LessonScene';
+import { sceneFor } from './scenes';
 import QuizItem from './QuizItem';
 import { art, LEADERS_WORDS } from '@/lib/lead/art';
 import DayVideo from '@/components/lead/DayVideo';
@@ -53,6 +55,8 @@ export default function LessonFlow({
   const [xp, setXp] = useState(0);
   const [note, setNote] = useState('');
   const [reflection, setReflection] = useState('');
+  const [audioEl, setAudioEl] = useState<HTMLAudioElement | null>(null);
+  const scene = sceneFor(lesson.day, lang);
   const step = steps[n];
   const next = (gained = 0) => {
     setXp((x) => x + gained);
@@ -132,15 +136,19 @@ export default function LessonFlow({
       <div className="flex flex-1 flex-col">
         {step.kind === 'insight' && (
           <>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={art.land(Math.ceil(lesson.day / 7))}
-              alt=""
-              className="mb-4 aspect-[740/380] w-full rounded-3xl object-cover"
-            />
+            {scene && audio ? (
+              <LessonScene audio={audioEl} Scene={scene.Scene} cues={scene.cues} lang={lang} />
+            ) : (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={art.land(Math.ceil(lesson.day / 7))}
+                alt=""
+                className="mb-4 aspect-[740/380] w-full rounded-3xl object-cover"
+              />
+            )}
             <h1 className="mb-4 text-2xl font-extrabold leading-tight">{lesson.title}</h1>
             {audio ? (
-              <AudioPlayer src={audio} color={color} label={s.listen} />
+              <AudioPlayer src={audio} color={color} label={s.listen} onAudio={setAudioEl} />
             ) : (
               <div className="mb-5 flex items-center gap-3 rounded-2xl border-2 border-dashed border-[#EADFD5] bg-white px-4 py-3 text-left text-sm font-semibold text-[#8A7B70]">
                 <span

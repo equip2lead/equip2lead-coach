@@ -1,0 +1,18 @@
+// Animated lessons: drawings that move in time with the voice.
+// Each scene is loaded only when its lesson opens.
+import dynamic from 'next/dynamic';
+import type { ComponentType } from 'react';
+import type { SceneProps } from './types';
+import p1d2 from '@/lib/lead/scenes/p1d2.cues.json';
+
+type Entry = { Scene: ComponentType<SceneProps>; cues: Record<string, { duration: number; cues: Record<string, number> }> };
+
+const SCENES: Record<number, Entry> = {
+  2: { Scene: dynamic(() => import('./StatueScene'), { ssr: false }), cues: p1d2 },
+};
+
+export function sceneFor(day: number, lang: string) {
+  const e = SCENES[day];
+  const c = e?.cues[lang];
+  return e && c ? { Scene: e.Scene, cues: c.cues } : null;
+}
