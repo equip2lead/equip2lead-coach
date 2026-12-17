@@ -47,6 +47,15 @@ export default function SignIn() {
   const done = async () => {
     await syncWithAccount(loadState());
     const next = new URLSearchParams(window.location.search).get('next');
+    // They came from a circle invite: bring them back to it with the code filled in.
+    try {
+      const j = localStorage.getItem('e2l-join');
+      if (j) {
+        localStorage.removeItem('e2l-join');
+        window.location.href = `/lead/circle?join=${encodeURIComponent(j)}`;
+        return;
+      }
+    } catch {}
     window.location.href = next && next.startsWith('/lead') ? next : '/lead/me';
   };
 
