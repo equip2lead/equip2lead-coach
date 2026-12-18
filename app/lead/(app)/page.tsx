@@ -137,6 +137,7 @@ export default function LeadHome() {
           <Stat icon="⭐" value={totalXp(state)} label={s.xp} color={GOLD} />
         </div>
       </header>
+      {signedIn === true && <AnswerBanner lang={state.lang} />}
       {Object.keys(state.done).length > 0 && (
         <Link
           href="/lead/journey"
@@ -337,7 +338,6 @@ export default function LeadHome() {
         );
       })}
 
-      {signedIn === true && <AnswerBanner lang={state.lang} />}
       {signedIn === true && Object.keys(state.done).length > 0 && <RemindCard lang={state.lang} className="mb-4" />}
 
       {/* Save progress (only when not signed in) */}

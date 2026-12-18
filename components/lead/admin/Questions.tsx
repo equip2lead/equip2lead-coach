@@ -99,7 +99,9 @@ export default function Questions() {
             ['all', 'All questions & feedback'],
             ['ratings', '👍 / 👎 per lesson'],
           ] as const
-        ).map(([k, label]) => (
+        )
+          .filter(([k]) => k !== 'zuri' || rows.some((r) => r.reply_by === 'zuri'))
+          .map(([k, label]) => (
           <button
             key={k}
             onClick={() => setFilter(k)}
