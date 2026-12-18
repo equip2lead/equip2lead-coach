@@ -16,6 +16,7 @@ import { ta } from '@/lib/lead/i18n-app';
 import { createClient } from '@/lib/supabase/client';
 import { streakLabel } from '@/lib/lead/i18n';
 import { fillOptions } from '@/lib/lead/fillOptions';
+import RemindCard from '@/components/lead/RemindCard';
 
 export default function DayPage({ params }: { params: { day: string } }) {
   const day = Number(params.day);
@@ -26,7 +27,8 @@ export default function DayPage({ params }: { params: { day: string } }) {
   const [sharing, setSharing] = useState(false);
   const [shareMsg, setShareMsg] = useState<string | null>(null);
   const [blocked, setBlocked] = useState<false | 'locked' | 'tomorrow'>(false);
-  const [signedIn, setSignedIn] = useState(true);
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
+  const [preview, setPreview] = useState(false);
 
   useEffect(() => {
     const s = loadState();
@@ -36,6 +38,7 @@ export default function DayPage({ params }: { params: { day: string } }) {
     }
     if (new URLSearchParams(window.location.search).get('preview') === '1') sessionStorage.setItem('e2l-preview', '1');
     const preview = sessionStorage.getItem('e2l-preview') === '1';
+    setPreview(preview);
     const st = dayStatus(s, day, preview);
     if (!(day >= 1 && day <= 21) || st === 'locked' || st === 'tomorrow') {
       setBlocked(st === 'tomorrow' ? 'tomorrow' : 'locked');
@@ -46,7 +49,7 @@ export default function DayPage({ params }: { params: { day: string } }) {
     createClient()
       .auth.getSession()
       .then(({ data }) => setSignedIn(!!data.session))
-      .catch(() => {});
+      .catch(() => setSignedIn(false));
     loadPath(pathOf(day), s.lang).then((lessons) => {
       setLesson(lessons.find((l) => l.day === day) ?? null);
       const own = fillOptions(s.lang!, day);
@@ -70,6 +73,42 @@ export default function DayPage({ params }: { params: { day: string } }) {
         </div>
       </div>
     );
+  }
+
+  // Day 1 is free to try; from Day 2 a free account is needed (progress saved, reminders possible).
+  if (day >= 2 && !preview && !result) {
+    if (signedIn === null) return null;
+    if (signedIn === false) {
+      const a = ta(state.lang);
+      return (
+        <div className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={art.zuri()} alt="" className="h-28 w-[120px] object-contain" />
+          <h1 className="mt-5 text-[26px] font-black leading-tight" style={{ color }}>
+            {a.gateTitle(day)}
+          </h1>
+          <p className="mt-3 text-[16px] font-semibold leading-snug text-[#6B5A4E]">{a.gateBody}</p>
+          <div className="mt-8 w-full space-y-3">
+            <a
+              href={`/lead/signin?next=${encodeURIComponent(`/lead/day/${day}`)}`}
+              className="block w-full rounded-2xl px-5 py-4 font-extrabold text-white"
+              style={{ background: '#F76707', boxShadow: '0 4px 0 #C2540A' }}
+            >
+              {a.gateBtn}
+            </a>
+            <a
+              href={`/lead/signin?mode=signin&next=${encodeURIComponent(`/lead/day/${day}`)}`}
+              className="block w-full py-2 text-[15px] font-extrabold text-[#F76707] underline underline-offset-4"
+            >
+              {a.haveAccount}
+            </a>
+            <Link href="/lead" className="block w-full py-2 text-[15px] font-extrabold text-[#8A7B70]">
+              {s.backHome}
+            </Link>
+          </div>
+        </div>
+      );
+    }
   }
 
   if (!lesson) return null;
@@ -100,15 +139,26 @@ export default function DayPage({ params }: { params: { day: string } }) {
           </div>
         </div>
         <div className="mt-auto w-full space-y-3 pt-10">
-          {!signedIn && (
-            <a
-              href="/lead/signin?next=/lead"
-              className="block w-full rounded-2xl px-5 py-4 font-extrabold text-white"
-              style={{ background: '#F76707', boxShadow: '0 4px 0 #C2540A' }}
-            >
-              {ta(state.lang).saveTitle}
-            </a>
+          {signedIn === false && (
+            <div className="rounded-3xl border-2 border-[#FFE1C7] bg-[#FFF7EF] p-4 text-left">
+              <div className="flex items-center gap-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={art.zuri()} alt="" className="h-14 w-[60px] shrink-0 object-contain" />
+                <div>
+                  <p className="text-[17px] font-black leading-tight">{ta(state.lang).saveTitle}</p>
+                  <p className="mt-1 text-[14px] font-semibold leading-snug text-[#6B5A4E]">{ta(state.lang).nextNeedsAccount}</p>
+                </div>
+              </div>
+              <a
+                href="/lead/signin?next=/lead"
+                className="mt-3 block w-full rounded-2xl px-5 py-4 text-center font-extrabold text-white"
+                style={{ background: '#F76707', boxShadow: '0 4px 0 #C2540A' }}
+              >
+                {ta(state.lang).gateBtn}
+              </a>
+            </div>
           )}
+          {signedIn === true && <RemindCard lang={state.lang} />}
           <a
             href={wa}
             target="_blank"
