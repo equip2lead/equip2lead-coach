@@ -2,42 +2,48 @@
 
 // Day 9 — "Build trust": trust is the currency, the water jar filled drop by drop and
 // cracked by one lie, four sources of trust, Pa Ndi's ten years.
+// Full-screen pictures with a slow camera move; a small jar fills in the corner.
 import { useEffect } from 'react';
 import type { SceneProps } from './types';
-import { Bg, Chip, Confetti, FONT, Fig, Glow, Rain, Zuri, between, clamp, pop, preload, ramp } from './kit';
+import { Band, Bg, Chip, Confetti, FONT, Glow, Shot, Zuri, between, clamp, pop, preload, ramp } from './kit';
 
 const A = '/lead/art/scenes/p2d9';
 const IMG = {
-  road: `${A}/bg-road.webp`,
   room: '/lead/art/scenes/p1d2/bg-room.webp',
+  promise: `${A}/promise.webp`, // two people talking, she listens — a promise
+  sorry: `${A}/sorry.webp`, // the seller admits a mistake
+  leaf: `${A}/leaf-drop.webp`, // a drop on a leaf
+  leak: `${A}/jar-leak.webp`, // the cracked jar spilling
+  cracked: `${A}/jar-cracked.webp`, // the cracked jar, empty
+  ndi: `${A}/ndi.webp`,
+  ride: `${A}/ride.webp`,
+  rideRain: `${A}/ride-rain.webp`,
+  parents: `${A}/parents.webp`,
+  talkKids: `${A}/talk-kids.webp`,
+  // small cut-outs for the jar that fills
   jar: `${A}/jar.webp`, // 267×392
   full: `${A}/jar-full.webp`, // 255×398
-  crack: `${A}/jar-crack.webp`, // 267×422
   drop: `${A}/drop.webp`, // 192×406
-  ndi: `${A}/ndi.webp`, // 435×663
-  kids: `${A}/ndi-kids.webp`, // 528×644
-  rain: `${A}/ndi-rain.webp`, // 576×593
-  parents: `${A}/parents.webp`, // 492×663
-  nadia: `${A}/nadia-sorry.webp`, // 396×663
 };
 
 const T = {
-  en: { currency: 'Trust = currency', without: 'Without it: ×2', drops: ['Promise kept', 'Fair', 'Admit a mistake'], lie: 'One lie', four: ['Competence', 'Character', 'Consistency', 'Time'], years: 'years', six: '6:30 every morning', never: '“Never late”', ads: 'No ads', full: 'Jar full', drop: 'Drop by drop' },
-  fr: { currency: 'Confiance = monnaie', without: 'Sans elle : ×2', drops: ['Promesse tenue', 'Juste', 'Erreur reconnue'], lie: 'Un mensonge', four: ['Compétence', 'Caractère', 'Constance', 'Temps'], years: 'ans', six: '6 h 30 chaque matin', never: '« Jamais en retard »', ads: 'Aucune publicité', full: 'Jarre pleine', drop: 'Goutte à goutte' },
-  es: { currency: 'Confianza = moneda', without: 'Sin ella: ×2', drops: ['Promesa cumplida', 'Justo', 'Admitir un error'], lie: 'Una mentira', four: ['Competencia', 'Carácter', 'Constancia', 'Tiempo'], years: 'años', six: '6:30 cada mañana', never: '«Nunca tarde»', ads: 'Sin anuncios', full: 'Cántaro lleno', drop: 'Gota a gota' },
+  en: { currency: 'Trust = the currency of leadership', without: 'Without it, everything costs double', drops: ['+ Promise kept', '+ Fair', '+ Admit a mistake'], fills: 'Drop by drop', lie: 'One lie', gone: 'Gone in a moment', four: ['Competence', 'Character', 'Consistency', 'Time'], years: 'years', six: '6:30 every morning', rain: 'Rain or shine', recommend: 'Parents he never met recommend him', never: '“Ndi is never late”', ads: 'He has never advertised', full: 'His jar is full' },
+  fr: { currency: 'La confiance = la monnaie du leadership', without: 'Sans elle, tout coûte le double', drops: ['+ Promesse tenue', '+ Juste', '+ Erreur reconnue'], fills: 'Goutte à goutte', lie: 'Un mensonge', gone: 'Disparue en un instant', four: ['Compétence', 'Caractère', 'Constance', 'Temps'], years: 'ans', six: '6 h 30 chaque matin', rain: 'Qu’il pleuve ou qu’il vente', recommend: 'Des parents qu’il ne connaît pas le recommandent', never: '« Ndi n’est jamais en retard »', ads: 'Jamais de publicité', full: 'Sa jarre est pleine' },
+  es: { currency: 'Confianza = la moneda del liderazgo', without: 'Sin ella, todo cuesta el doble', drops: ['+ Promesa cumplida', '+ Justo', '+ Admitir un error'], fills: 'Gota a gota', lie: 'Una mentira', gone: 'Se va en un momento', four: ['Competencia', 'Carácter', 'Constancia', 'Tiempo'], years: 'años', six: '6:30 cada mañana', rain: 'Llueva o haga sol', recommend: 'Padres que no conoce lo recomiendan', never: '«Ndi nunca llega tarde»', ads: 'Nunca ha hecho publicidad', full: 'Su cántaro está lleno' },
 };
 const COLORS = ['#F76707', '#1A7F43', '#6741D9', '#0B7A75'];
 
-function Jar({ t, x, y, H, level, cracked }: { t: number; x: number; y: number; H: number; level: number; cracked: number }) {
+/** the small jar in the corner, filling drop by drop */
+function MiniJar({ t, x, y, H, level, drops }: { t: number; x: number; y: number; H: number; level: number; drops: number[] }) {
   const W = (267 / 392) * H;
   return (
     <g transform={`translate(${x},${y})`}>
-      <image href={IMG.jar} x={-W / 2} y={-H} width={W} height={H} opacity={(1 - level) * (1 - cracked)} />
-      <image href={IMG.full} x={-W / 2} y={-H} width={W} height={H} opacity={level * (1 - cracked)} />
-      <image href={IMG.crack} x={-W / 2} y={-H * 1.06} width={W} height={H * 1.06} opacity={cracked} />
-      {cracked > 0.3 && [0, 1, 2, 3].map((i) => {
-        const k = (t * 1.5 + i / 4) % 1;
-        return <circle key={i} cx={W * 0.25 + 10 * k} cy={-H * 0.35 + 120 * k * k} r="6" fill="#7CC7F2" opacity={1 - k} />;
+      <circle cy={-H * 0.45} r={H * 0.75} fill="url(#s9glow)" opacity={0.5 * level} />
+      <image href={IMG.jar} x={-W / 2} y={-H} width={W} height={H} opacity={1 - level} />
+      <image href={IMG.full} x={-W / 2} y={-H} width={W} height={H} opacity={level} />
+      {drops.map((at, i) => {
+        const k = clamp((t - at) / 0.7);
+        return k > 0 && k < 1 ? <image key={i} href={IMG.drop} x={-12} y={-H - 120 + 110 * k * k} width="24" height="51" /> : null;
       })}
     </g>
   );
@@ -53,10 +59,8 @@ export default function TrustScene({ t, cues: c, lang }: SceneProps) {
   const sNdi = between(t, c.ex, c.remember);
   const sEnd = ramp(t, c.remember - 0.35, 0.7);
 
-  const level = clamp(ramp(t, c.d1 + 0.6, 0.6) * 0.34 + ramp(t, c.d2 + 0.6, 0.6) * 0.33 + ramp(t, c.d3 + 0.6, 0.6) * 0.33 + 0) * 0.6 + 0.4 * ramp(t, c.fills, 1.5);
-  const cracked = ramp(t, c.lie + 1.2, 0.5);
+  const level = clamp(0.3 * ramp(t, c.d1 + 0.6, 0.6) + 0.3 * ramp(t, c.d2 + 0.6, 0.6) + 0.4 * ramp(t, c.d3 + 0.6, 0.6));
   const yrs = Math.round(10 * clamp((t - c.ten) / 3));
-  const rainy = between(t, c.rain, c.parents, 0.5);
 
   return (
     <svg viewBox="0 0 740 380" className="h-full w-full" role="img" aria-label={lang === 'fr' ? 'Animation : bâtir la confiance' : 'Animation: build trust'}>
@@ -67,29 +71,34 @@ export default function TrustScene({ t, cues: c, lang }: SceneProps) {
       {/* trust is the currency of leadership */}
       {sOpen > 0.01 && (
         <g opacity={sOpen}>
-          <Bg href={IMG.road} />
-          <g transform={`translate(370,170) scale(${pop(t, 0.4)}) rotate(${Math.sin(t * 2) * 6})`}>
-            <circle r="60" fill="#E09A12" stroke="#FFF2C2" strokeWidth="8" />
-            <path d="M0,-18 C-12,-34 -36,-16 0,14 C36,-16 12,-34 0,-18 Z" fill="#fff" transform="translate(0,6)" />
+          <Shot href={IMG.promise} t={t} a={0} b={c.jar} fx={370} fy={170} />
+          <Band at="bottom" />
+          <g transform={`translate(660,70) scale(${pop(t, 0.4)}) rotate(${Math.sin(t * 2) * 6})`}>
+            <circle r="40" fill="#E09A12" stroke="#FFF2C2" strokeWidth="6" />
+            <path d="M0,-12 C-8,-23 -24,-11 0,9 C24,-11 8,-23 0,-12 Z" fill="#fff" transform="translate(0,4)" />
           </g>
-          <Chip text={L.currency} x={370} y={280} s={pop(t, 1)} fill="#E09A12" size={20} />
-          <Chip text={L.without} x={370} y={335} s={pop(t, c.double)} fill="#B42318" size={16} />
+          <Chip text={L.currency} x={370} y={325} s={pop(t, 0.8) * (1 - ramp(t, c.double - 0.3, 0.3))} fill="#E09A12" size={17} />
+          <Chip text={L.without} x={370} y={325} s={pop(t, c.double)} fill="#B42318" size={17} />
         </g>
       )}
 
-      {/* the water jar */}
+      {/* the water jar: filled drop by drop, cracked by one lie */}
       {sJar > 0.01 && (
         <g opacity={sJar}>
-          <Bg href={IMG.room} />
-          <circle cx="370" cy="230" r={130 * level * (1 - cracked)} fill="url(#s9glow)" />
-          <Jar t={t} x={370} y={360} H={230} level={level} cracked={cracked} />
-          {[c.d1, c.d2, c.d3].map((at, i) => {
-            const k = clamp((t - at) / 0.7);
-            return k > 0 && k < 1 ? <image key={i} href={IMG.drop} x={355} y={-40 + 170 * k * k} width="30" height="63" /> : null;
-          })}
-          {L.drops.map((w, i) => <Chip key={i} text={`+ ${w}`} x={i === 1 ? 600 : 150} y={[90, 150, 210][i]} s={pop(t, [c.d1, c.d2, c.d3][i]) * (1 - ramp(t, c.lie, 0.4))} fill={COLORS[i]} size={16} />)}
-          <Chip text={L.lie} x={600} y={110} s={pop(t, c.lie)} fill="#B42318" size={20} />
-          <Fig href={IMG.nadia} w={396} h={663} x={615} H={185} o={between(t, c.d3, c.lie)} />
+          <Shot href={IMG.leaf} t={t} a={c.jar} b={c.d3} o={between(t, c.jar - 1, c.d3)} fx={470} fy={250} z1={1.12} />
+          <Shot href={IMG.sorry} t={t} a={c.d3} b={c.fills} o={between(t, c.d3, c.fills)} fx={300} fy={180} />
+          <Shot href={IMG.leaf} t={t} a={c.fills} b={c.lie} o={between(t, c.fills, c.lie)} fx={470} fy={250} z0={1.12} z1={1.2} />
+          <Shot href={IMG.leak} t={t} a={c.lie} b={c.gone} o={between(t, c.lie, c.gone)} fx={420} fy={230} />
+          <Shot href={IMG.cracked} t={t} a={c.gone} b={c.four} o={ramp(t, c.gone - 0.35, 0.7)} z0={1.05} z1={1} />
+          <g opacity={1 - ramp(t, c.lie - 0.3, 0.4)}>
+            <rect x="590" y="180" width="140" height="190" rx="18" fill="#fff" opacity="0.85" />
+            <MiniJar t={t} x={660} y={360} H={160} level={level} drops={[c.d1, c.d2, c.d3]} />
+          </g>
+          <Band at="top" />
+          {L.drops.map((w, i) => <Chip key={i} text={w} x={[130, 300, 465][i]} y={40} s={pop(t, [c.d1, c.d2, c.d3][i]) * (1 - ramp(t, c.lie - 0.3, 0.3))} fill={COLORS[i]} size={15} />)}
+          <Chip text={L.fills} x={300} y={95} s={pop(t, c.fills) * (1 - ramp(t, c.lie - 0.3, 0.3))} fill="#2563EB" size={17} />
+          <Chip text={L.lie} x={370} y={45} s={pop(t, c.lie + 0.3) * (1 - ramp(t, c.gone - 0.3, 0.3))} fill="#B42318" size={20} />
+          <Chip text={L.gone} x={370} y={45} s={pop(t, c.gone)} fill="#3F3A36" size={18} />
         </g>
       )}
 
@@ -113,44 +122,47 @@ export default function TrustScene({ t, cues: c, lang }: SceneProps) {
       {/* Pa Ndi */}
       {sNdi > 0.01 && (
         <g opacity={sNdi}>
-          <Bg href={IMG.road} />
-          <rect width="740" height="380" fill="#30415A" opacity={0.45 * rainy} />
-          <Rain t={t} o={rainy} />
-          <Fig href={IMG.ndi} w={435} h={663} x={200} H={270} o={between(t, c.ex, c.ten + 1.5)} />
-          <Fig href={IMG.kids} w={528} h={644} x={220} H={270} o={between(t, c.ten + 1.5, c.rain)} />
-          <Fig href={IMG.rain} w={576} h={593} x={230} H={250} o={rainy} />
-          <Fig href={IMG.parents} w={492} h={663} x={210} H={270} o={between(t, c.parents, c.full)} />
-          <Fig href={IMG.kids} w={528} h={644} x={220} H={270} o={ramp(t, c.full - 0.3, 0.5)} />
-          {t > c.ten && (
-            <g transform={`translate(560,80) scale(${pop(t, c.ten)})`}>
-              <circle r="48" fill="#fff" stroke="#E09A12" strokeWidth="5" />
-              <text y="10" textAnchor="middle" fontSize="34" fontWeight="900" fill="#E09A12" fontFamily={FONT}>{yrs}</text>
-              <text y="30" textAnchor="middle" fontSize="13" fontWeight="800" fill="#8A7B70" fontFamily={FONT}>{L.years}</text>
+          <Shot href={IMG.ndi} t={t} a={c.ex} b={c.ten} o={between(t, c.ex - 1, c.ten)} fx={430} fy={150} />
+          <Shot href={IMG.ride} t={t} a={c.ten} b={c.rain} o={between(t, c.ten, c.rain)} fx={420} fy={170} />
+          <Shot href={IMG.rideRain} t={t} a={c.rain} b={c.parents} o={between(t, c.rain, c.parents)} fx={420} fy={170} />
+          <Shot href={IMG.parents} t={t} a={c.parents} b={c.never} o={between(t, c.parents, c.never)} />
+          <Shot href={IMG.talkKids} t={t} a={c.never} b={c.full} o={between(t, c.never, c.full)} fx={300} fy={170} />
+          <Shot href={IMG.ride} t={t} a={c.full} b={c.remember} o={ramp(t, c.full - 0.35, 0.7)} fx={420} fy={170} z0={1.07} z1={1.12} />
+          {t > c.ten && t < c.parents && (
+            <g transform={`translate(670,70) scale(${pop(t, c.ten)})`}>
+              <circle r="44" fill="#fff" stroke="#E09A12" strokeWidth="5" />
+              <text y="9" textAnchor="middle" fontSize="32" fontWeight="900" fill="#E09A12" fontFamily={FONT}>{yrs}</text>
+              <text y="28" textAnchor="middle" fontSize="12" fontWeight="800" fill="#8A7B70" fontFamily={FONT}>{L.years}</text>
             </g>
           )}
-          <Chip text={L.six} x={560} y={160} s={pop(t, c.ten + 1)} fill="#2563EB" size={15} />
-          <Chip text={L.never} x={560} y={215} s={pop(t, c.never)} fill="#1A7F43" size={16} />
-          <Chip text={L.ads} x={560} y={265} s={pop(t, c.adv)} fill="#5F6B78" size={15} />
-          <g opacity={ramp(t, c.full, 0.5)}>
-            <circle cx="620" cy="300" r="60" fill="url(#s9glow)" />
-            <Jar t={t} x={620} y={370} H={110} level={1} cracked={0} />
-          </g>
+          <Band at="bottom" />
+          <Chip text={L.six} x={370} y={340} s={pop(t, c.ten + 1) * (1 - ramp(t, c.rain - 0.3, 0.3))} fill="#2563EB" size={16} />
+          <Chip text={L.rain} x={370} y={340} s={pop(t, c.rain + 0.2) * (1 - ramp(t, c.parents - 0.3, 0.3))} fill="#3F4A5A" size={16} />
+          <Chip text={L.recommend} x={370} y={340} s={pop(t, c.parents + 0.4) * (1 - ramp(t, c.never - 0.3, 0.3))} fill="#6741D9" size={15} />
+          <Chip text={L.never} x={370} y={340} s={pop(t, c.never + 0.2) * (1 - ramp(t, c.adv - 0.3, 0.3))} fill="#1A7F43" size={16} />
+          <Chip text={L.ads} x={370} y={340} s={pop(t, c.adv) * (1 - ramp(t, c.full - 0.3, 0.3))} fill="#5F6B78" size={16} />
+          {t > c.full - 0.3 && (
+            <g opacity={ramp(t, c.full - 0.3, 0.5)}>
+              <rect x="590" y="160" width="130" height="180" rx="18" fill="#fff" opacity="0.85" />
+              <MiniJar t={t} x={655} y={335} H={150} level={1} drops={[]} />
+            </g>
+          )}
+          <Chip text={`✓ ${L.full}`} x={370} y={340} s={pop(t, c.full + 0.3)} fill="#E09A12" size={17} />
+          {t > c.full && <Confetti t={t} at={c.full + 0.5} x={655} y={240} />}
         </g>
       )}
 
-      {/* closing: filled drop by drop, lost by the bucket */}
+      {/* closing: filled drop by drop */}
       {sEnd > 0.01 && (
         <g opacity={sEnd}>
-          <Bg href={IMG.room} />
-          <circle cx="300" cy="240" r="130" fill="url(#s9glow)" />
-          <Jar t={t} x={300} y={360} H={220} level={1} cracked={0} />
-          {[0, 1, 2].map((i) => {
-            const k = ((t - c.remember) * 0.8 + i / 3) % 1;
-            return t > c.remember ? <image key={i} href={IMG.drop} x={287} y={-40 + 170 * k * k} width="26" height="55" opacity={1 - k * 0.3} /> : null;
-          })}
-          <Chip text={L.drop} x={560} y={110} s={pop(t, c.remember + 0.6)} fill="#2563EB" size={20} />
-          {t > c.askc + 2 && <Confetti t={t} at={c.askc + 2} x={300} y={200} />}
-          <Zuri t={t} at={c.now} x={660} y={310} />
+          <Shot href={IMG.leaf} t={t} a={c.remember} b={c.now + 2} fx={470} fy={250} z0={1.05} z1={1.15} />
+          <Band at="top" />
+          <Chip text={L.fills} x={370} y={45} s={pop(t, c.remember + 0.6)} fill="#2563EB" size={20} />
+          <g opacity={ramp(t, c.remember + 1, 0.6)}>
+            <rect x="40" y="170" width="140" height="190" rx="18" fill="#fff" opacity="0.85" />
+            <MiniJar t={t} x={110} y={350} H={160} level={1} drops={[c.remember + 1.5, c.remember + 3, c.askc + 1]} />
+          </g>
+          <Zuri t={t} at={c.now} x={670} y={300} size={90} />
         </g>
       )}
     </svg>
