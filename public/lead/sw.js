@@ -1,6 +1,6 @@
 // Lead in 21 service worker: offline lessons + daily reminder notifications.
 // Pages: network first, saved copy when offline. Pictures, audio and app code: saved copy first.
-const VERSION = 'lead-v7';
+const VERSION = 'lead-v8';
 const STATIC = `${VERSION}-static`;
 const AUDIO = `${VERSION}-audio`;
 const PAGES = `${VERSION}-pages`;
@@ -88,6 +88,21 @@ async function audio(req, event) {
   }
 }
 
+// Lesson animation pictures can be replaced under the same name: always check the
+// server first (a quick "not changed" answer when nothing is new), saved copy when offline.
+async function freshFirst(req, name) {
+  const cache = await caches.open(name);
+  try {
+    const res = await fetch(req, { cache: 'no-cache' });
+    if (res.ok && res.type === 'basic') cache.put(req, res.clone()).catch(() => {});
+    return res;
+  } catch (e) {
+    const hit = await cache.match(req, { ignoreVary: true });
+    if (hit) return hit;
+    throw e;
+  }
+}
+
 async function networkFirst(req) {
   const cache = await caches.open(PAGES);
   try {
@@ -124,6 +139,7 @@ self.addEventListener('fetch', (event) => {
     }
     return event.respondWith(audio(req, event));
   }
+  if (u.origin === self.location.origin && u.pathname.startsWith('/lead/art/scenes/')) return event.respondWith(freshFirst(req, STATIC));
   if (isStatic(u)) return event.respondWith(cacheFirst(req, STATIC));
   // Next.js page data (client-side navigation) must always match the running app code: never serve it from the cache.
   if (u.searchParams.has('_rsc') || req.headers.get('RSC') === '1' || req.headers.get('Next-Router-State-Tree')) return;
