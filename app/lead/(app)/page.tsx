@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import RemindCard from '@/components/lead/RemindCard';
+import { AnswerBanner } from '@/components/lead/Feedback';
 import { useEffect, useState } from 'react';
 import Onboarding from '@/components/lead/Onboarding';
 import { Baobab, Button, Card, GOLD, GrowingBaobab, PATH_COLORS, Rich, WeaverBird, shade } from '@/components/lead/ui';
@@ -336,6 +337,7 @@ export default function LeadHome() {
         );
       })}
 
+      {signedIn === true && <AnswerBanner lang={state.lang} />}
       {signedIn === true && Object.keys(state.done).length > 0 && <RemindCard lang={state.lang} className="mb-4" />}
 
       {/* Save progress (only when not signed in) */}

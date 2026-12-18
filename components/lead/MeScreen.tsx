@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { MyQuestions } from '@/components/lead/Feedback';
 import { useEffect, useState } from 'react';
 import { PhoneInput, PinBoxes } from '@/components/lead/AccountInputs';
 import {
@@ -285,6 +286,8 @@ export default function MeScreen({ mode }: { mode: 'me' | 'settings' }) {
           </Link>
         )}
       </Card>
+
+      {signedIn === true && <MyQuestions lang={state.lang} />}
 
       {/* Not signed in: one clear call to save progress */}
       {signedIn === false && (

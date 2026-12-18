@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { FeedbackButton } from '@/components/lead/Feedback';
 import { useState } from 'react';
 import type { Lesson } from '@/lib/lead/content';
 import type { Strings } from '@/lib/lead/i18n';
@@ -116,6 +117,7 @@ export default function LessonFlow({
         <span className="text-sm font-extrabold" style={{ color: GOLD }}>
           ⭐ {xp}
         </span>
+        <FeedbackButton lang={lang} day={lesson.day} />
       </div>
 
       <div className="mb-1 flex min-h-[32px] items-center justify-between gap-2">

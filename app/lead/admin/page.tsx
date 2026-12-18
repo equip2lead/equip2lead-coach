@@ -6,6 +6,7 @@ import Login from '@/components/lead/admin/Login';
 import People from '@/components/lead/admin/People';
 import { Numbers, Organisations } from '@/components/lead/admin/Numbers';
 import Videos from '@/components/lead/admin/Videos';
+import Questions from '@/components/lead/admin/Questions';
 
 // The admin area (equip2lead.app/admin). Nothing in the learner app links here.
 // The database and the lead-auth function check the super admin role again on every request.
@@ -14,7 +15,7 @@ const TABS = [
   ['people', 'People'],
   ['numbers', 'Numbers'],
   ['orgs', 'Organisations'],
-  ['videos', 'Videos'],
+  ['videos', 'Videos'], ['questions', 'Questions'],
 ] as const;
 type Tab = (typeof TABS)[number][0];
 
@@ -86,6 +87,7 @@ export default function Admin() {
         {tab === 'numbers' && <Numbers />}
         {tab === 'orgs' && <Organisations />}
         {tab === 'videos' && <Videos />}
+        {tab === 'questions' && <Questions />}
       </main>
     </>
   );

@@ -17,6 +17,7 @@ import { createClient } from '@/lib/supabase/client';
 import { streakLabel } from '@/lib/lead/i18n';
 import { fillOptions } from '@/lib/lead/fillOptions';
 import RemindCard from '@/components/lead/RemindCard';
+import { LessonRating } from '@/components/lead/Feedback';
 
 export default function DayPage({ params }: { params: { day: string } }) {
   const day = Number(params.day);
@@ -158,6 +159,7 @@ export default function DayPage({ params }: { params: { day: string } }) {
               </a>
             </div>
           )}
+          <LessonRating lang={state.lang} day={day} />
           {signedIn === true && <RemindCard lang={state.lang} />}
           <a
             href={wa}
