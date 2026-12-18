@@ -107,3 +107,32 @@ export function Rain({ t, o = 1 }: { t: number; o?: number }) {
     </g>
   );
 }
+
+/** a full-screen picture with a slow camera move (zoom from z0 to z1 between a and b, around fx,fy) */
+export function Shot({ href, t, a, b, o = 1, z0 = 1, z1 = 1.07, fx = 370, fy = 190 }: { href: string; t: number; a: number; b: number; o?: number; z0?: number; z1?: number; fx?: number; fy?: number }) {
+  if (o <= 0.01) return null;
+  const k = clamp((t - a) / Math.max(1, b - a));
+  const z = z0 + (z1 - z0) * k;
+  return (
+    <g opacity={o} transform={`translate(${fx},${fy}) scale(${z}) translate(${-fx},${-fy})`}>
+      <image href={href} x="0" y="0" width="740" height="380" preserveAspectRatio="xMidYMid slice" />
+    </g>
+  );
+}
+
+/** a soft dark band at the top or bottom so labels stay readable on a full picture */
+export function Band({ at = 'bottom', o = 1 }: { at?: 'top' | 'bottom'; o?: number }) {
+  if (o <= 0.01) return null;
+  const id = `band-${at}`;
+  return (
+    <g opacity={o}>
+      <defs>
+        <linearGradient id={id} x1="0" y1={at === 'top' ? '0' : '1'} x2="0" y2={at === 'top' ? '1' : '0'}>
+          <stop offset="0" stopColor="#000" stopOpacity="0.55" />
+          <stop offset="1" stopColor="#000" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <rect x="0" y={at === 'top' ? 0 : 250} width="740" height="130" fill={`url(#${id})`} />
+    </g>
+  );
+}
