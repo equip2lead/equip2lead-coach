@@ -19,6 +19,8 @@ export function FeedbackSheet({ lang, day, open, onClose, start = 'question' }: 
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<null | 'question' | 'feedback'>(null);
+  const [answer, setAnswer] = useState<string | null>(null);
+  const [asked, setAsked] = useState('');
   const [err, setErr] = useState(false);
   const [guest, setGuest] = useState(false);
 
@@ -26,6 +28,7 @@ export function FeedbackSheet({ lang, day, open, onClose, start = 'question' }: 
     if (!open) return;
     setKind(start);
     setDone(null);
+    setAnswer(null);
     setErr(false);
     createClient()
       .auth.getSession()
@@ -41,7 +44,10 @@ export function FeedbackSheet({ lang, day, open, onClose, start = 'question' }: 
     setErr(false);
     const r = await sendFeedback({ kind, message: text, day, lang });
     setBusy(false);
-    if (r === 'ok') {
+    if (r.status === 'ok') {
+      setAsked(text.trim());
+      setAnswer(r.answer);
+      if (r.answer) markAnswersSeen();
       setDone(kind);
       setText('');
     } else setErr(true);
@@ -67,12 +73,39 @@ export function FeedbackSheet({ lang, day, open, onClose, start = 'question' }: 
           </button>
         </div>
 
-        {done ? (
+        {done && answer ? (
+          <div className="py-4">
+            <p className="rounded-2xl bg-[#FBF7F3] p-3 text-[14px] font-semibold text-[#6B5A4E]">{asked}</p>
+            <div className="mt-3 max-h-[45vh] overflow-y-auto rounded-2xl border-l-4 bg-[#FFF7EF] p-4" style={{ borderColor: ORANGE }}>
+              <p className="text-[12px] font-extrabold uppercase tracking-wider" style={{ color: ORANGE }}>
+                {s.fbZuriSays}
+              </p>
+              <p className="mt-1 whitespace-pre-wrap text-[16px] font-semibold leading-relaxed">{answer}</p>
+            </div>
+            <p className="mt-3 text-[13px] font-bold text-[#8A7B70]">{s.fbZuriNote}</p>
+            <div className="mt-4 grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setDone(null);
+                  setAnswer(null);
+                }}
+                className="rounded-2xl border-2 border-[#EFE6DD] px-3 py-3 text-[15px] font-extrabold"
+                style={{ color: ORANGE }}
+              >
+                {s.fbQuestion}
+              </button>
+              <button type="button" onClick={onClose} className="rounded-2xl px-3 py-3 font-extrabold text-white" style={{ background: ORANGE, boxShadow: '0 4px 0 #C2540A' }}>
+                OK
+              </button>
+            </div>
+          </div>
+        ) : done ? (
           <div className="py-6 text-center">
             <p className="text-4xl" aria-hidden>
               ✅
             </p>
-            <p className="mt-3 text-[17px] font-black">{done === 'question' ? s.fbSentQuestion : s.fbSent}</p>
+            <p className="mt-3 text-[17px] font-black">{done === 'question' ? s.fbTeamWill : s.fbSent}</p>
             {done === 'question' && guest && <p className="mt-2 text-[14px] font-bold text-[#8A7B70]">{s.fbGuestNote}</p>}
             <button type="button" onClick={onClose} className="mt-5 w-full rounded-2xl px-5 py-3.5 font-extrabold text-white" style={{ background: ORANGE, boxShadow: '0 4px 0 #C2540A' }}>
               OK
@@ -112,7 +145,7 @@ export function FeedbackSheet({ lang, day, open, onClose, start = 'question' }: 
               className="mt-3 w-full rounded-2xl px-5 py-3.5 font-extrabold text-white disabled:opacity-50"
               style={{ background: ORANGE, boxShadow: '0 4px 0 #C2540A' }}
             >
-              {busy ? '…' : s.fbSend}
+              {busy ? (kind === 'question' ? s.fbThinking : '…') : s.fbSend}
             </button>
           </>
         )}
@@ -224,7 +257,8 @@ export function MyQuestions({ lang }: { lang: Lang }) {
             {r.reply ? (
               <div className="mt-2 rounded-xl border-l-4 bg-white p-3" style={{ borderColor: ORANGE }}>
                 <p className="text-[12px] font-extrabold uppercase tracking-wider" style={{ color: ORANGE }}>
-                  {fresh.has(r.id) ? `● ${s.fbNew}` : s.fbAnswer}
+                  {fresh.has(r.id) ? `● ${s.fbNew} · ` : ''}
+                  {r.reply_by === 'zuri' ? s.fbZuriSays : s.fbTeamSays}
                 </p>
                 <p className="mt-1 whitespace-pre-wrap text-[15px] font-semibold">{r.reply}</p>
               </div>

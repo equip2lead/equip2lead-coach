@@ -14,6 +14,7 @@ type Row = {
   kind: 'question' | 'feedback' | 'up' | 'down';
   message: string | null;
   reply: string | null;
+  reply_by: 'zuri' | 'team' | null;
   replied_at: string | null;
   created_at: string;
 };
@@ -25,7 +26,7 @@ const KIND: Record<Row['kind'], string> = { question: '❓ Question', feedback: 
 export default function Questions() {
   const [rows, setRows] = useState<Row[]>([]);
   const [names, setNames] = useState<Record<string, string>>({});
-  const [filter, setFilter] = useState<'open' | 'all' | 'ratings'>('open');
+  const [filter, setFilter] = useState<'open' | 'zuri' | 'all' | 'ratings'>('open');
   const [draft, setDraft] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<Record<string, string>>({});
@@ -57,7 +58,7 @@ export default function Questions() {
     return Object.entries(by).sort((a, b) => Number(a[0]) - Number(b[0]));
   }, [rows]);
 
-  const shown = rows.filter((r) => (filter === 'open' ? r.kind === 'question' && !r.reply : filter === 'all' ? r.kind === 'question' || r.kind === 'feedback' : false));
+  const shown = rows.filter((r) => (filter === 'open' ? r.kind === 'question' && !r.reply : filter === 'zuri' ? r.reply_by === 'zuri' : filter === 'all' ? r.kind === 'question' || r.kind === 'feedback' : false));
   const openCount = rows.filter((r) => r.kind === 'question' && !r.reply).length;
 
   const answer = async (r: Row) => {
@@ -65,7 +66,7 @@ export default function Questions() {
     if (!text) return;
     setBusy(r.id);
     const sb = adminClient();
-    const { error } = await sb.from('lead_feedback').update({ reply: text, replied_at: new Date().toISOString() }).eq('id', r.id);
+    const { error } = await sb.from('lead_feedback').update({ reply: text, reply_by: 'team', replied_at: new Date().toISOString() }).eq('id', r.id);
     if (error) {
       setBusy(null);
       return setMsg((m) => ({ ...m, [r.id]: 'Could not save. Try again.' }));
@@ -94,6 +95,7 @@ export default function Questions() {
         {(
           [
             ['open', `Waiting for an answer (${openCount})`],
+            ['zuri', `Answered by Zuri (${rows.filter((r) => r.reply_by === 'zuri').length})`],
             ['all', 'All questions & feedback'],
             ['ratings', '👍 / 👎 per lesson'],
           ] as const
@@ -154,7 +156,7 @@ export default function Questions() {
               {r.reply && (
                 <div className="mt-3 rounded-xl border-l-4 bg-[#FBF7F3] p-3" style={{ borderColor: ORANGE }}>
                   <p className="text-[12px] font-extrabold uppercase tracking-wider" style={{ color: ORANGE }}>
-                    Your answer
+                    {r.reply_by === 'zuri' ? '🐦 Zuri answered' : 'Your answer'}
                   </p>
                   <p className="mt-1 whitespace-pre-wrap text-[15px] font-semibold">{r.reply}</p>
                 </div>
@@ -166,7 +168,7 @@ export default function Questions() {
                     onChange={(e) => setDraft((d) => ({ ...d, [r.id]: e.target.value }))}
                     rows={3}
                     maxLength={4000}
-                    placeholder={r.reply ? 'Write a new answer (replaces the old one)…' : `Answer in ${r.lang === 'fr' ? 'French' : r.lang === 'es' ? 'Spanish' : 'English'}…`}
+                    placeholder={r.reply_by === 'zuri' ? 'Not happy with Zuri’s answer? Write yours (it replaces hers)…' : r.reply ? 'Write a new answer (replaces the old one)…' : `Answer in ${r.lang === 'fr' ? 'French' : r.lang === 'es' ? 'Spanish' : 'English'}…`}
                     className="w-full rounded-xl border-2 border-[#EFE6DD] p-3 text-[15px] font-semibold outline-none focus:border-[#D9480F]"
                   />
                   <button
