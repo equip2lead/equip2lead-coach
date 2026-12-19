@@ -2,30 +2,30 @@
 
 // Day 14 — "Build a team that wins together": the bundle of sticks, purpose · place ·
 // celebrate, and the village coach who gave the credit away and took the blame.
+// Full-screen pictures with a slow camera move; labels sit on soft dark bands.
 import { useEffect } from 'react';
 import type { SceneProps } from './types';
-import { Bg, Chip, Confetti, FONT, Fig, Glow, Zuri, between, pop, preload, ramp } from './kit';
+import { Band, Chip, Confetti, FONT, Glow, Shot, Zuri, between, pop, preload, ramp } from './kit';
 
 const A = '/lead/art/scenes/p2d14';
 const IMG = {
-  yard: `${A}/bg-yard.webp`,
-  pitch: `${A}/bg-pitch.webp`,
-  room: '/lead/art/scenes/p1d2/bg-room.webp',
-  father: `${A}/father.webp`, // 375×498
-  sons: `${A}/sons.webp`, // 444×498
-  bundle: `${A}/bundle.webp`, // 231×498
-  trying: `${A}/trying.webp`, // 369×432
-  team: `${A}/team.webp`, // 525×498
-  supporters: `${A}/supporters.webp`, // card 483×498
-  coach: `${A}/coach.webp`, // 324×498
-  mic: `${A}/coach-mic.webp`, // 312×498
-  trophy: `${A}/trophy.webp`, // card 270×498
+  match: `${A}/match.webp`, // the village school match
+  father: `${A}/father.webp`, // the father with the sticks
+  snap: `${A}/snap.webp`, // one stick snaps easily
+  bundle: `${A}/bundle.webp`, // the sticks tied together
+  trying: `${A}/trying.webp`, // no one can break the bundle
+  team: `${A}/team.webp`, // the brothers together, celebrating
+  trophy: `${A}/trophy.webp`,
+  coach: `${A}/coach.webp`, // pointing at everyone who helped
+  supporters: `${A}/supporters.webp`, // the mothers and the driver
+  mic: `${A}/coach-mic.webp`, // "That one is on me"
+  family: `${A}/family.webp`, // go far, together
 };
 
 const T = {
-  en: { def: ['Share a purpose', 'Play their part', 'Celebrate together'], snap: 'Snap!', strong: 'Together, strong', three: ['Purpose', 'Place', 'Celebrate'], sub: ['everyone knows why', 'everyone matters', 'credit away, blame on me'], final: 'Regional final', all: '“It was all of them”', onme: '“That one is on me”', next: 'Next year: the whole village', far: 'Go far: go together', path: 'Path 2 complete · Bridge Builder' },
-  fr: { def: ['Partager un but', 'Jouer son rôle', 'Célébrer ensemble'], snap: 'Crac !', strong: 'Ensemble, forts', three: ['But', 'Place', 'Célébrer'], sub: ['chacun sait pourquoi', 'chacun compte', 'le mérite aux autres, le blâme sur soi'], final: 'Finale régionale', all: '« Ce sont eux tous »', onme: '« Celle-là, c’est ma responsabilité »', next: 'L’année suivante : tout le village', far: 'Ensemble, on va plus loin', path: 'Parcours 2 terminé · Bâtisseur de ponts' },
-  es: { def: ['Compartir un propósito', 'Hacer su parte', 'Celebrar juntos'], snap: '¡Crac!', strong: 'Juntos, fuertes', three: ['Propósito', 'Lugar', 'Celebrar'], sub: ['todos saben por qué', 'todos cuentan', 'el mérito a otros, la culpa para mí'], final: 'Final regional', all: '«Fueron todos ellos»', onme: '«Esa es mía»', next: 'Al año siguiente: todo el pueblo', far: 'Juntos llegamos lejos', path: 'Camino 2 completo · Constructor de puentes' },
+  en: { def: ['Share a purpose', 'Play their part', 'Celebrate together'], snap: 'Snap!', nobreak: 'No one can break the bundle', strong: 'Together, strong', three: ['Purpose', 'Place', 'Celebrate'], sub: ['everyone knows why', 'everyone matters', 'credit away, blame on me'], final: 'Regional final', all: '“It was all of them”', onme: '“That one is on me”', next: 'Next year: the whole village', far: 'Go far: go together', path: 'Path 2 complete · Bridge Builder' },
+  fr: { def: ['Partager un but', 'Jouer son rôle', 'Célébrer ensemble'], snap: 'Crac !', nobreak: 'Personne ne peut casser le fagot', strong: 'Ensemble, forts', three: ['But', 'Place', 'Célébrer'], sub: ['chacun sait pourquoi', 'chacun compte', 'le mérite aux autres, le blâme sur soi'], final: 'Finale régionale', all: '« Ce sont eux tous »', onme: '« Celle-là, c’est ma responsabilité »', next: 'L’année suivante : tout le village', far: 'Ensemble, on va plus loin', path: 'Parcours 2 terminé · Bâtisseur de ponts' },
+  es: { def: ['Compartir un propósito', 'Hacer su parte', 'Celebrar juntos'], snap: '¡Crac!', nobreak: 'Nadie puede romper el haz', strong: 'Juntos, fuertes', three: ['Propósito', 'Lugar', 'Celebrar'], sub: ['todos saben por qué', 'todos cuentan', 'el mérito a otros, la culpa para mí'], final: 'Final regional', all: '«Fueron todos ellos»', onme: '«Esa es mía»', next: 'Al año siguiente: todo el pueblo', far: 'Juntos llegamos lejos', path: 'Camino 2 completo · Constructor de puentes' },
 };
 const COLORS = ['#F76707', '#1A7F43', '#6741D9'];
 
@@ -50,29 +50,36 @@ export default function TeamScene({ t, cues: c, lang }: SceneProps) {
       {/* what a team is */}
       {sOpen > 0.01 && (
         <g opacity={sOpen}>
-          <Bg href={IMG.pitch} />
-          <Fig href={IMG.team} w={525} h={498} x={250} H={280} o={ramp(t, 0.2, 0.6)} />
-          {L.def.map((w, i) => <Chip key={i} text={w} x={590} y={110 + i * 65} s={pop(t, c.share + i * 1.4)} fill={COLORS[i]} size={16} />)}
+          <Shot href={IMG.match} t={t} a={0} b={c.story} fx={300} fy={250} z0={1.0} z1={1.1} />
+          <Band at="bottom" />
+          {L.def.map((w, i) => (
+            <Chip key={i} text={w} x={130 + i * 240} y={340} s={pop(t, c.share + i * 1.4)} fill={COLORS[i]} size={15} />
+          ))}
         </g>
       )}
 
       {/* one stick breaks; the bundle doesn't */}
       {sSticks > 0.01 && (
         <g opacity={sSticks}>
-          <Bg href={IMG.yard} />
-          <Fig href={IMG.father} w={375} h={498} x={170} H={270} o={between(t, c.story, c.bundle + 1)} />
-          <Fig href={IMG.sons} w={444} h={498} x={540} H={260} o={between(t, c.story + 2, c.noone)} />
-          <Chip text={L.snap} x={540} y={90} s={pop(t, c.easy) * (1 - ramp(t, c.bundle, 0.4))} fill="#B42318" size={20} />
-          <Fig href={IMG.bundle} w={231} h={498} x={170} H={230} o={ramp(t, c.bundle + 0.6, 0.6)} y={360} />
-          <Fig href={IMG.trying} w={369} h={432} x={540} H={250} o={ramp(t, c.noone - 0.3, 0.6)} />
-          <Chip text={L.strong} x={370} y={60} s={pop(t, c.together)} fill="#1A7F43" size={20} />
+          <Shot href={IMG.father} t={t} a={c.story} b={c.easy} o={between(t, c.story - 1, c.easy)} fx={560} fy={200} />
+          <Shot href={IMG.snap} t={t} a={c.easy} b={c.bundle} o={between(t, c.easy, c.bundle)} fx={370} fy={200} z0={1.05} z1={1.15} />
+          <Shot href={IMG.bundle} t={t} a={c.bundle} b={c.noone} o={between(t, c.bundle, c.noone)} fx={420} fy={220} />
+          <g transform={`translate(${Math.sin(t * 11) * 2 * between(t, c.noone, c.together)},0)`}>
+            <Shot href={IMG.trying} t={t} a={c.noone} b={c.together} o={between(t, c.noone, c.together)} fx={400} fy={230} />
+          </g>
+          <Shot href={IMG.team} t={t} a={c.together} b={c.three} o={ramp(t, c.together - 0.35, 0.7)} fx={370} fy={170} />
+          <Band at="bottom" />
+          <Chip text={`💥 ${L.snap}`} x={370} y={340} s={pop(t, c.easy + 0.2) * (1 - ramp(t, c.bundle - 0.3, 0.3))} fill="#B42318" size={20} />
+          <Chip text={`✕ ${L.nobreak}`} x={370} y={340} s={pop(t, c.noone + 0.5) * (1 - ramp(t, c.together - 0.3, 0.3))} fill="#3F4A5A" size={17} />
+          <Chip text={L.strong} x={370} y={340} s={pop(t, c.together + 0.2)} fill="#1A7F43" size={20} />
         </g>
       )}
 
       {/* purpose, place, celebrate */}
       {sThree > 0.01 && (
         <g opacity={sThree}>
-          <Bg href={IMG.room} />
+          <Shot href={IMG.team} t={t} a={c.three} b={c.ex} fx={370} fy={170} z0={1.07} z1={1.0} />
+          <rect width="740" height="380" fill="#1B1410" opacity="0.55" />
           {L.three.map((w, i) => {
             const s = pop(t, [c.purpose, c.place, c.celebrate][i]);
             const x = 140 + i * 230;
@@ -83,7 +90,7 @@ export default function TeamScene({ t, cues: c, lang }: SceneProps) {
                   <text y="-2" textAnchor="middle" fontSize="36" fontFamily={FONT}>{['🎯', '🧩', '🎉'][i]}</text>
                   <text y="38" textAnchor="middle" fontSize="16" fontWeight="900" fill="#fff" fontFamily={FONT}>{w}</text>
                 </g>
-                <Chip text={L.sub[i]} x={x} y={275} s={pop(t, [c.purpose, c.place, c.credit][i] + 0.6)} fill="#5F6B78" size={12} />
+                <Chip text={L.sub[i]} x={x} y={275} s={pop(t, [c.purpose, c.place, c.credit][i] + 0.6)} fill="#3F4A5A" size={12} />
               </g>
             ) : null;
           })}
@@ -93,18 +100,18 @@ export default function TeamScene({ t, cues: c, lang }: SceneProps) {
       {/* the village coach */}
       {sMatch > 0.01 && (
         <g opacity={sMatch}>
-          <Bg href={IMG.pitch} />
-          <rect width="740" height="380" fill="#1F2937" opacity={0.4 * lost} />
-          <Fig href={IMG.team} w={525} h={498} x={260} H={270} o={between(t, c.ex, c.pointed)} />
-          <Chip text={L.final} x={590} y={80} s={pop(t, c.final) * (1 - ramp(t, c.pointed, 0.4))} fill="#E09A12" size={17} />
-          <Fig href={IMG.coach} w={324} h={498} x={170} H={270} o={between(t, c.pointed, c.lost)} />
-          <Fig href={IMG.supporters} w={483} h={498} x={500} H={230} y={360} o={between(t, c.pointed + 0.8, c.lost)} />
-          <Chip text={L.all} x={500} y={80} s={pop(t, c.all) * (1 - ramp(t, c.lost, 0.4))} fill="#1A7F43" size={16} />
-          <Fig href={IMG.mic} w={312} h={498} x={370} H={280} o={lost} />
-          <Chip text={L.onme} x={370} y={60} s={pop(t, c.onme) * (1 - ramp(t, c.next, 0.4))} fill="#3F4A5A" size={14} />
-          <Fig href={IMG.team} w={525} h={498} x={220} H={260} o={ramp(t, c.next, 0.6)} />
-          <Fig href={IMG.supporters} w={483} h={498} x={560} H={200} y={360} o={ramp(t, c.next + 0.4, 0.6)} />
-          <Chip text={L.next} x={370} y={50} s={pop(t, c.next + 1)} fill="#1A7F43" size={15} />
+          <Shot href={IMG.match} t={t} a={c.ex} b={c.final} o={between(t, c.ex - 1, c.final)} fx={400} fy={250} />
+          <Shot href={IMG.trophy} t={t} a={c.final} b={c.pointed} o={between(t, c.final, c.pointed)} fx={370} fy={170} z0={1.0} z1={1.1} />
+          <Shot href={IMG.coach} t={t} a={c.pointed} b={c.all} o={between(t, c.pointed, c.all)} fx={500} fy={170} />
+          <Shot href={IMG.supporters} t={t} a={c.all} b={c.lost} o={between(t, c.all, c.lost)} fx={500} fy={200} />
+          <Shot href={IMG.mic} t={t} a={c.lost} b={c.next} o={lost} fx={380} fy={170} z0={1.0} z1={1.1} />
+          <rect width="740" height="380" fill="#1F2937" opacity={0.3 * lost} />
+          <Shot href={IMG.team} t={t} a={c.next} b={c.remember} o={ramp(t, c.next - 0.35, 0.7)} fx={370} fy={170} />
+          <Band at="bottom" />
+          <Chip text={`🏆 ${L.final}`} x={370} y={340} s={pop(t, c.final + 0.3) * (1 - ramp(t, c.pointed - 0.3, 0.3))} fill="#E09A12" size={18} />
+          <Chip text={L.all} x={370} y={340} s={pop(t, c.all) * (1 - ramp(t, c.lost - 0.3, 0.3))} fill="#1A7F43" size={18} />
+          <Chip text={L.onme} x={370} y={340} s={pop(t, c.onme) * (1 - ramp(t, c.next - 0.3, 0.3))} fill="#3F4A5A" size={16} />
+          <Chip text={L.next} x={370} y={340} s={pop(t, c.next + 0.8)} fill="#1A7F43" size={17} />
           {t > c.next + 1 && <Confetti t={t} at={c.next + 1.2} x={370} y={140} />}
         </g>
       )}
@@ -112,13 +119,13 @@ export default function TeamScene({ t, cues: c, lang }: SceneProps) {
       {/* closing: go far together — Path 2 complete */}
       {sEnd > 0.01 && (
         <g opacity={sEnd}>
-          <Bg href={IMG.pitch} />
-          <circle cx="200" cy="230" r="120" fill="url(#s14glow)" />
-          <Fig href={IMG.trophy} w={270} h={498} x={200} H={240} y={350} />
-          <Chip text={L.far} x={520} y={90} s={pop(t, c.remember + 0.6)} fill="#1A7F43" size={17} />
-          <Chip text={`✓ ${L.path}`} x={500} y={160} s={pop(t, c.path2)} fill="#E09A12" size={14} />
-          {t > c.path2 && <Confetti t={t} at={c.path2 + 0.3} x={500} y={160} />}
-          <Zuri t={t} at={c.now} x={660} y={300} />
+          <Shot href={IMG.family} t={t} a={c.remember} b={c.path2} o={1 - ramp(t, c.path2 - 0.35, 0.7)} fx={400} fy={200} />
+          <Shot href={IMG.trophy} t={t} a={c.path2} b={c.now + 2} o={ramp(t, c.path2 - 0.35, 0.7)} fx={370} fy={170} z0={1.04} z1={1.12} />
+          <Band at="bottom" />
+          <Chip text={L.far} x={370} y={340} s={pop(t, c.remember + 0.6) * (1 - ramp(t, c.path2 - 0.3, 0.3))} fill="#1A7F43" size={18} />
+          <Chip text={`✓ ${L.path}`} x={370} y={340} s={pop(t, c.path2 + 0.3)} fill="#E09A12" size={17} />
+          {t > c.path2 && <Confetti t={t} at={c.path2 + 0.5} x={370} y={140} />}
+          <Zuri t={t} at={c.now} x={680} y={110} size={80} />
         </g>
       )}
     </svg>
