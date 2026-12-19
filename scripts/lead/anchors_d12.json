@@ -22,7 +22,11 @@
   "holiday": "Aunty Bih took her first",
   "remember": "So remember",
   "askc": "Ask yourself",
-  "now": "Now, let's see"
+  "now": "Now, let's see",
+  "w1": "first the niece watched",
+  "w2": "then counted with her",
+  "w3": "then counted while",
+  "w4": "then counted alone"
  },
  "fr": {
   "alone": "Un leader qui fait tout",
@@ -47,6 +51,10 @@
   "holiday": "Tata Bih a pris",
   "remember": "Retenez ceci",
   "askc": "Demandez-vous",
-  "now": "Maintenant, voyons"
+  "now": "Maintenant, voyons",
+  "w1": "d'abord la nièce",
+  "w2": "puis comptait avec elle",
+  "w3": "puis comptait sous",
+  "w4": "puis comptait seule"
  }
 }
