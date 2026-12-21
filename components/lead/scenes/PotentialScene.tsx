@@ -5,7 +5,7 @@
 // Full-screen pictures with a slow camera move; labels sit on soft dark bands.
 import { useEffect } from 'react';
 import type { SceneProps } from './types';
-import { Band, Chip, Confetti, FONT, Fig, Glow, Shot, Strike, Zuri, between, clamp, pop, preload, ramp } from './kit';
+import { Band, Chip, Confetti, FONT, Glow, Shot, Strike, Zuri, between, clamp, pop, preload, ramp } from './kit';
 
 const A = '/lead/art/scenes/p3d16';
 const IMG = {
@@ -21,7 +21,7 @@ const IMG = {
   greeter: `${A}/greeter.webp`, // leading the welcome team
   director: `${A}/director.webp`, // fifteen years later
   school: `${A}/school.webp`, // his school
-  river: `${A}/river.webp`, // card 387×516
+  cup: `${A}/cup.webp`, // a small cup by the river
 };
 
 /** A tall picture shown whole, over a soft blurred copy of itself. */
@@ -106,13 +106,13 @@ export default function PotentialScene({ t, cues: c, lang }: SceneProps) {
       {/* not the whole river on day one */}
       {sRiver > 0.01 && (
         <g opacity={sRiver}>
-          <Shot href={IMG.hall} t={t} a={c.river} b={c.ex} fx={500} fy={220} />
-          <rect width="740" height="380" fill="#1B1410" opacity="0.45" />
-          <Fig href={IMG.river} w={387} h={516} x={200} H={290} y={350} />
-          <Chip text={L.river} x={530} y={90} s={pop(t, c.river + 0.5)} fill="#2563EB" size={17} />
-          <Strike text={L.river} x={530} y={90} size={17} p={ramp(t, c.small - 0.3, 0.4)} />
-          <Chip text={`✓ ${L.small}`} x={530} y={170} s={pop(t, c.small)} fill="#1A7F43" size={14} />
-          <Chip text={L.bigger} x={500} y={320} s={pop(t, c.bigger)} fill="#E09A12" size={14} />
+          <Shot href={IMG.cup} t={t} a={c.river} b={c.ex} fx={460} fy={200} z0={1.0} z1={1.1} />
+          <rect width="740" height="380" fill="#1B1410" opacity="0.15" />
+          <Chip text={L.river} x={560} y={60} s={pop(t, c.river + 0.5)} fill="#2563EB" size={17} />
+          <Strike text={L.river} x={560} y={60} size={17} p={ramp(t, c.small - 0.3, 0.4)} />
+          <Chip text={`✓ ${L.small}`} x={560} y={120} s={pop(t, c.small)} fill="#1A7F43" size={14} />
+          <Band at="bottom" o={ramp(t, c.bigger - 0.3, 0.3)} />
+          <Chip text={L.bigger} x={370} y={340} s={pop(t, c.bigger)} fill="#E09A12" size={16} />
         </g>
       )}
 
