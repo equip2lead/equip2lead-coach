@@ -2,31 +2,46 @@
 
 // Day 16 — "Spot potential": the carver sees the figure in the log, FAT people,
 // not the whole river on day one, and the boy who arranged the chairs.
+// Full-screen pictures with a slow camera move; labels sit on soft dark bands.
 import { useEffect } from 'react';
 import type { SceneProps } from './types';
-import { Bg, Chip, Confetti, FONT, Fig, Glow, Strike, Zuri, between, clamp, pop, preload, ramp } from './kit';
+import { Band, Chip, Confetti, FONT, Fig, Glow, Shot, Strike, Zuri, between, clamp, pop, preload, ramp } from './kit';
 
 const A = '/lead/art/scenes/p3d16';
 const IMG = {
-  workshop: `${A}/bg-workshop.webp`,
-  hall: `${A}/bg-hall.webp`,
-  school: `${A}/bg-school.webp`,
-  room: '/lead/art/scenes/p1d2/bg-room.webp',
-  log: `${A}/log.webp`, // 198×516
-  half: `${A}/half.webp`, // 195×452
-  figure: `${A}/figure.webp`, // 189×516
-  carver: `${A}/carver.webp`, // 423×500
-  chairs: `${A}/chairs.webp`, // card 372×516
-  keys: `${A}/keys.webp`, // 435×516
-  greeter: `${A}/greeter.webp`, // 348×516
-  director: `${A}/director.webp`, // 357×497
+  carver2: `${A}/carver2.webp`, // the carver at work
+  log: `${A}/log.webp`, // a rough log
+  half: `${A}/half.webp`, // a figure coming out of the log
+  figure: `${A}/figure.webp`, // the finished figure (portrait 640×960)
+  carver: `${A}/carver.webp`, // the carver looking closely
+  people: `${A}/people.webp`, // the characters together
+  hall: `${A}/hall.webp`, // the community hall in Abidjan
+  chairs: `${A}/chairs.webp`, // the boy arranging chairs
+  keys: `${A}/keys.webp`, // the manager hands him the keys
+  greeter: `${A}/greeter.webp`, // leading the welcome team
+  director: `${A}/director.webp`, // fifteen years later
+  school: `${A}/school.webp`, // his school
   river: `${A}/river.webp`, // card 387×516
 };
 
+/** A tall picture shown whole, over a soft blurred copy of itself. */
+function Portrait({ href, o = 1, t, a }: { href: string; o?: number; t: number; a: number }) {
+  const z = 1 + 0.06 * clamp((t - a) / 6);
+  return (
+    <g opacity={o}>
+      <image href={href} x="-40" y="-40" width="820" height="460" preserveAspectRatio="xMidYMid slice" filter="url(#s16blur)" />
+      <rect width="740" height="380" fill="#1B1410" opacity="0.35" />
+      <g transform={`translate(370,190) scale(${z}) translate(-370,-190)`}>
+        <image href={href} x="243" y="0" width="254" height="380" preserveAspectRatio="xMidYMid meet" />
+      </g>
+    </g>
+  );
+}
+
 const T = {
-  en: { wood: 'Others see wood', become: 'He sees what it can become', talent: 'Talent: common', faith: 'Faithfulness: rare', fat: [['F', 'Faithful'], ['A', 'Available'], ['T', 'Teachable']], river: 'Not the whole river', small: 'A small responsibility first', bigger: 'Faithful in small → trusted with big', never: 'Never late', pupils: 'pupils', chairs: 'It started with chairs', look: 'Look past the rough wood' },
-  fr: { wood: 'Les autres voient du bois', become: 'Lui voit ce que cela peut devenir', talent: 'Talent : courant', faith: 'Fidélité : rare', fat: [['F', 'Fidèle'], ['D', 'Disponible'], ['E', 'Éducable']], river: 'Pas toute la rivière', small: 'D’abord une petite responsabilité', bigger: 'Fidèle dans le petit → confié le grand', never: 'Jamais en retard', pupils: 'élèves', chairs: 'Tout a commencé avec des chaises', look: 'Voir au-delà du bois brut' },
-  es: { wood: 'Otros ven madera', become: 'Él ve lo que puede llegar a ser', talent: 'Talento: común', faith: 'Fidelidad: rara', fat: [['F', 'Fiel'], ['D', 'Disponible'], ['E', 'Enseñable']], river: 'No todo el río', small: 'Primero una pequeña responsabilidad', bigger: 'Fiel en lo poco → confiado en lo mucho', never: 'Nunca tarde', pupils: 'alumnos', chairs: 'Empezó con las sillas', look: 'Mirar más allá de la madera' },
+  en: { center: 'A community centre · Abidjan', chairsL: 'Arranges the chairs, unasked', keysL: 'The keys to the hall', welcome: 'Leads the welcome team', same: 'Leaders see people this way', wood: 'Others see wood', become: 'He sees what it can become', talent: 'Talent: common', faith: 'Faithfulness: rare', fat: [['F', 'Faithful'], ['A', 'Available'], ['T', 'Teachable']], river: 'Not the whole river', small: 'A small responsibility first', bigger: 'Faithful in small → trusted with big', never: 'Never late', pupils: 'pupils', chairs: 'It started with chairs', look: 'Look past the rough wood' },
+  fr: { center: 'Un centre communautaire · Abidjan', chairsL: 'Il range les chaises sans qu’on le lui demande', keysL: 'Les clés de la salle', welcome: 'Il dirige l’équipe d’accueil', same: 'Les leaders voient les gens ainsi', wood: 'Les autres voient du bois', become: 'Lui voit ce que cela peut devenir', talent: 'Talent : courant', faith: 'Fidélité : rare', fat: [['F', 'Fidèle'], ['D', 'Disponible'], ['E', 'Éducable']], river: 'Pas toute la rivière', small: 'D’abord une petite responsabilité', bigger: 'Fidèle dans le petit → confié le grand', never: 'Jamais en retard', pupils: 'élèves', chairs: 'Tout a commencé avec des chaises', look: 'Voir au-delà du bois brut' },
+  es: { center: 'Un centro comunitario · Abiyán', chairsL: 'Ordena las sillas sin que se lo pidan', keysL: 'Las llaves del salón', welcome: 'Dirige el equipo de bienvenida', same: 'Los líderes ven así a las personas', wood: 'Otros ven madera', become: 'Él ve lo que puede llegar a ser', talent: 'Talento: común', faith: 'Fidelidad: rara', fat: [['F', 'Fiel'], ['D', 'Disponible'], ['E', 'Enseñable']], river: 'No todo el río', small: 'Primero una pequeña responsabilidad', bigger: 'Fiel en lo poco → confiado en lo mucho', never: 'Nunca tarde', pupils: 'alumnos', chairs: 'Empezó con las sillas', look: 'Mirar más allá de la madera' },
 };
 const COLORS = ['#F76707', '#1A7F43', '#6741D9'];
 
@@ -40,43 +55,46 @@ export default function PotentialScene({ t, cues: c, lang }: SceneProps) {
   const sBoy = between(t, c.ex, c.remember);
   const sEnd = ramp(t, c.remember - 0.35, 0.7);
 
-  const k1 = ramp(t, c.sees - 0.5, 1);
-  const k2 = ramp(t, c.same - 0.5, 1);
-  const school = ramp(t, c.fifteen - 0.3, 0.8);
-  const pupils = Math.round(600 * clamp((t - c.fifteen) / 2.5));
+  const logAt = 2.4; // "…and sees a figure inside it"
+  const pupils = Math.round(600 * clamp((t - c.fifteen - 0.3) / 2.5));
 
   return (
     <svg viewBox="0 0 740 380" className="h-full w-full" role="img" aria-label={lang === 'fr' ? 'Animation : repérer le potentiel' : 'Animation: spot potential'}>
       <defs>
         <Glow id="s16glow" />
+        <filter id="s16blur">
+          <feGaussianBlur stdDeviation="14" />
+        </filter>
       </defs>
 
       {/* the carver sees the figure inside the log */}
       {sCarve > 0.01 && (
         <g opacity={sCarve}>
-          <Bg href={IMG.workshop} />
-          <Fig href={IMG.carver} w={423} h={500} x={190} H={280} />
-          <circle cx="530" cy="250" r={110 * k2} fill="url(#s16glow)" />
-          <Fig href={IMG.log} w={198} h={516} x={530} H={250} y={370} o={1 - k1} />
-          <Fig href={IMG.half} w={195} h={452} x={530} H={220} y={370} o={k1 * (1 - k2)} />
-          <Fig href={IMG.figure} w={189} h={516} x={530} H={250} y={370} o={k2} />
-          <Chip text={L.wood} x={530} y={60} s={pop(t, c.sees - 1.5) * (1 - ramp(t, c.sees, 0.4))} fill="#8E99A6" size={16} />
-          <Chip text={L.become} x={480} y={60} s={pop(t, c.sees + 0.2)} fill="#E09A12" size={15} />
+          <Shot href={IMG.carver2} t={t} a={0} b={logAt} o={between(t, -1, logAt)} fx={480} fy={190} />
+          <Shot href={IMG.log} t={t} a={logAt} b={c.sees} o={between(t, logAt, c.sees)} fx={420} fy={220} z0={1.0} z1={1.08} />
+          <Shot href={IMG.half} t={t} a={c.sees} b={c.same} o={between(t, c.sees, c.same)} fx={520} fy={200} z0={1.05} z1={1.12} />
+          <Shot href={IMG.carver} t={t} a={c.same} b={c.talent} o={ramp(t, c.same - 0.35, 0.7)} fx={330} fy={180} />
+          <Band at="bottom" />
+          <Chip text={L.wood} x={370} y={340} s={pop(t, logAt + 0.6) * (1 - ramp(t, c.sees - 0.3, 0.3))} fill="#5F6B78" size={17} />
+          <Chip text={`✨ ${L.become}`} x={370} y={340} s={pop(t, c.sees + 0.2) * (1 - ramp(t, c.same - 0.3, 0.3))} fill="#E09A12" size={17} />
+          <Chip text={L.same} x={370} y={340} s={pop(t, c.same + 0.3)} fill="#F76707" size={17} />
         </g>
       )}
 
       {/* talent is common, faithfulness is rare — look for FAT people */}
       {sFat > 0.01 && (
         <g opacity={sFat}>
-          <Bg href={IMG.room} />
-          <Chip text={L.talent} x={210} y={60} s={pop(t, c.talent + 0.6)} fill="#8E99A6" size={17} />
-          <Chip text={L.faith} x={530} y={60} s={pop(t, c.rare)} fill="#E09A12" size={17} />
+          <Shot href={IMG.people} t={t} a={c.talent} b={c.river} fx={370} fy={170} z0={1.08} z1={1.0} />
+          <rect width="740" height="380" fill="#1B1410" opacity={0.25 + 0.35 * ramp(t, c.fat - 0.4, 0.5)} />
+          <Chip text={L.talent} x={210} y={44} s={pop(t, c.talent + 0.6)} fill="#5F6B78" size={17} />
+          <Chip text={L.faith} x={530} y={44} s={pop(t, c.rare)} fill="#E09A12" size={17} />
+          {t > c.rare && t < c.f && <Strike text={L.talent} x={210} y={44} size={17} p={ramp(t, c.rare + 0.4, 0.4)} />}
           {L.fat.map(([letter, word], i) => {
             const s = pop(t, [c.f, c.a, c.t][i]);
             const x = 160 + i * 210;
             return s > 0 ? (
-              <g key={i} transform={`translate(${x},210) scale(${s})`}>
-                <rect x="-70" y="-80" width="140" height="160" rx="20" fill={COLORS[i]} />
+              <g key={i} transform={`translate(${x},215) scale(${s})`}>
+                <rect x="-70" y="-80" width="140" height="160" rx="20" fill={COLORS[i]} stroke="#fff" strokeWidth="4" />
                 <text y="20" textAnchor="middle" fontSize="80" fontWeight="900" fill="#fff" fontFamily={FONT}>{letter}</text>
                 <text y="62" textAnchor="middle" fontSize="16" fontWeight="800" fill="#fff" fontFamily={FONT}>{word}</text>
               </g>
@@ -88,46 +106,51 @@ export default function PotentialScene({ t, cues: c, lang }: SceneProps) {
       {/* not the whole river on day one */}
       {sRiver > 0.01 && (
         <g opacity={sRiver}>
-          <Bg href={IMG.room} />
-          <Fig href={IMG.river} w={387} h={516} x={250} H={300} y={355} />
-          <Chip text={L.river} x={530} y={80} s={pop(t, c.river + 0.5)} fill="#2563EB" size={17} />
-          <Strike text={L.river} x={530} y={80} size={17} p={0} />
-          <Chip text={L.small} x={530} y={150} s={pop(t, c.small)} fill="#1A7F43" size={14} />
-          <Chip text={L.bigger} x={500} y={330} s={pop(t, c.bigger)} fill="#E09A12" size={13} />
+          <Shot href={IMG.hall} t={t} a={c.river} b={c.ex} fx={500} fy={220} />
+          <rect width="740" height="380" fill="#1B1410" opacity="0.45" />
+          <Fig href={IMG.river} w={387} h={516} x={200} H={290} y={350} />
+          <Chip text={L.river} x={530} y={90} s={pop(t, c.river + 0.5)} fill="#2563EB" size={17} />
+          <Strike text={L.river} x={530} y={90} size={17} p={ramp(t, c.small - 0.3, 0.4)} />
+          <Chip text={`✓ ${L.small}`} x={530} y={170} s={pop(t, c.small)} fill="#1A7F43" size={14} />
+          <Chip text={L.bigger} x={500} y={320} s={pop(t, c.bigger)} fill="#E09A12" size={14} />
         </g>
       )}
 
       {/* the boy who arranged the chairs */}
       {sBoy > 0.01 && (
         <g opacity={sBoy}>
-          <Bg href={IMG.hall} o={1 - school} />
-          <Bg href={IMG.school} o={school} />
-          <Fig href={IMG.chairs} w={372} h={516} x={200} H={260} y={360} o={between(t, c.chairs, c.keys)} />
-          <Fig href={IMG.keys} w={435} h={516} x={210} H={270} o={between(t, c.keys, c.welcome)} />
-          <Chip text={`✓ ${L.never}`} x={540} y={90} s={pop(t, c.late) * (1 - school)} fill="#1A7F43" size={16} />
-          <Fig href={IMG.greeter} w={348} h={516} x={210} H={270} o={between(t, c.welcome, c.fifteen)} />
-          <Fig href={IMG.director} w={357} h={497} x={210} H={280} o={school} />
-          {t > c.fifteen && (
-            <g transform={`translate(540,150) scale(${pop(t, c.fifteen)})`}>
-              <circle r="60" fill="#fff" stroke="#F76707" strokeWidth="6" />
-              <text y="10" textAnchor="middle" fontSize="36" fontWeight="900" fill="#F76707" fontFamily={FONT}>{pupils}</text>
-              <text y="34" textAnchor="middle" fontSize="13" fontWeight="800" fill="#8A7B70" fontFamily={FONT}>{L.pupils}</text>
+          <Shot href={IMG.hall} t={t} a={c.ex} b={c.chairs} o={between(t, c.ex - 1, c.chairs)} fx={370} fy={220} />
+          <Shot href={IMG.chairs} t={t} a={c.chairs} b={c.keys} o={between(t, c.chairs, c.keys)} fx={330} fy={200} />
+          <Shot href={IMG.keys} t={t} a={c.keys} b={c.welcome} o={between(t, c.keys, c.welcome)} fx={420} fy={200} />
+          <Shot href={IMG.greeter} t={t} a={c.welcome} b={c.fifteen} o={between(t, c.welcome, c.fifteen)} fx={330} fy={180} />
+          <Shot href={IMG.director} t={t} a={c.fifteen} b={c.started} o={between(t, c.fifteen, c.started)} fx={300} fy={170} />
+          <Shot href={IMG.school} t={t} a={c.started} b={c.remember} o={ramp(t, c.started - 0.35, 0.7)} fx={500} fy={200} z0={1.1} z1={1.0} />
+          <Band at="bottom" />
+          <Chip text={L.center} x={370} y={340} s={pop(t, c.ex + 0.8) * (1 - ramp(t, c.chairs - 0.3, 0.3))} fill="#E09A12" size={17} />
+          <Chip text={L.chairsL} x={370} y={340} s={pop(t, c.chairs + 0.3) * (1 - ramp(t, c.keys - 0.3, 0.3))} fill="#5F6B78" size={16} />
+          <Chip text={`🔑 ${L.keysL}`} x={370} y={340} s={pop(t, c.keys + 0.3) * (1 - ramp(t, c.late - 0.3, 0.3))} fill="#2563EB" size={17} />
+          <Chip text={`✓ ${L.never}`} x={370} y={340} s={pop(t, c.late) * (1 - ramp(t, c.welcome - 0.3, 0.3))} fill="#1A7F43" size={17} />
+          <Chip text={L.welcome} x={370} y={340} s={pop(t, c.welcome + 0.3) * (1 - ramp(t, c.fifteen - 0.3, 0.3))} fill="#F76707" size={17} />
+          {t > c.fifteen && t < c.remember && (
+            <g transform={`translate(640,95) scale(${pop(t, c.fifteen)})`}>
+              <circle r="56" fill="#fff" stroke="#F76707" strokeWidth="6" />
+              <text y="10" textAnchor="middle" fontSize="34" fontWeight="900" fill="#F76707" fontFamily={FONT}>{pupils}</text>
+              <text y="32" textAnchor="middle" fontSize="13" fontWeight="800" fill="#8A7B70" fontFamily={FONT}>{L.pupils}</text>
             </g>
           )}
-          <Chip text={L.chairs} x={520} y={280} s={pop(t, c.started)} fill="#E09A12" size={15} />
-          {t > c.started && <Confetti t={t} at={c.started + 0.2} x={520} y={260} />}
+          <Chip text={L.chairs} x={370} y={340} s={pop(t, c.started + 0.2)} fill="#E09A12" size={18} />
+          {t > c.started && <Confetti t={t} at={c.started + 0.4} x={370} y={160} />}
         </g>
       )}
 
-      {/* closing */}
+      {/* closing: the finished figure */}
       {sEnd > 0.01 && (
         <g opacity={sEnd}>
-          <Bg href={IMG.workshop} />
-          <circle cx="250" cy="250" r="120" fill="url(#s16glow)" />
-          <Fig href={IMG.figure} w={189} h={516} x={250} H={260} y={370} />
-          <Chip text={L.look} x={520} y={100} s={pop(t, c.remember + 0.6)} fill="#E09A12" size={17} />
-          <Chip text={L.small} x={520} y={160} s={pop(t, c.remember + 3)} fill="#1A7F43" size={14} />
-          <Zuri t={t} at={c.now} x={660} y={300} />
+          <Portrait href={IMG.figure} t={t} a={c.remember} />
+          <Band at="bottom" />
+          <Chip text={L.look} x={370} y={340} s={pop(t, c.remember + 0.6) * (1 - ramp(t, c.remember + 3.2, 0.3))} fill="#E09A12" size={18} />
+          <Chip text={L.small} x={370} y={340} s={pop(t, c.remember + 3.5)} fill="#1A7F43" size={17} />
+          <Zuri t={t} at={c.now} x={680} y={110} size={80} />
         </g>
       )}
     </svg>
