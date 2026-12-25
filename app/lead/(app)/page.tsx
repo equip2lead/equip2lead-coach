@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import RemindCard from '@/components/lead/RemindCard';
 import { AnswerBanner } from '@/components/lead/Feedback';
+import HolidayBanner from '@/components/lead/HolidayBanner';
 import { useEffect, useState } from 'react';
 import Onboarding from '@/components/lead/Onboarding';
 import { Baobab, Button, Card, GOLD, GrowingBaobab, PATH_COLORS, Rich, WeaverBird, shade } from '@/components/lead/ui';
@@ -137,6 +138,7 @@ export default function LeadHome() {
           <Stat icon="⭐" value={totalXp(state)} label={s.xp} color={GOLD} />
         </div>
       </header>
+      <HolidayBanner lang={state.lang} />
       {signedIn === true && <AnswerBanner lang={state.lang} />}
       {Object.keys(state.done).length > 0 && (
         <Link
