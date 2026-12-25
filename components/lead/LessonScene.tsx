@@ -5,6 +5,9 @@ import type { ComponentType } from 'react';
 import type { SceneLang, SceneProps } from './scenes/types';
 
 // Follows the lesson's audio element and redraws the scene in time with the voice.
+// The scene runs LEAD seconds ahead of the audio: labels are timed to start a little after
+// their word (≈0.5 s on average) and pop in over ≈0.3 s, so without this they felt late.
+const LEAD = 0.5;
 export default function LessonScene({
   audio,
   Scene,
@@ -47,7 +50,7 @@ export default function LessonScene({
 
   return (
     <div className="mb-4 aspect-[740/380] w-full overflow-hidden rounded-3xl bg-[#FFF3E4]">
-      <Scene t={t} cues={cues} lang={lang} />
+      <Scene t={t > 0 ? t + LEAD : 0} cues={cues} lang={lang} />
     </div>
   );
 }

@@ -12,6 +12,7 @@ import QuizItem from './QuizItem';
 import { art, LEADERS_WORDS } from '@/lib/lead/art';
 import DayVideo from '@/components/lead/DayVideo';
 import SayItOutLoud from '@/components/lead/SayItOutLoud';
+import ShareQuote from '@/components/lead/ShareQuote';
 import { playZuri } from '@/lib/lead/voice';
 import { NEXT_LABEL, whatNext } from '@/lib/lead/next';
 import type { Lang } from '@/lib/lead/i18n';
@@ -183,7 +184,7 @@ export default function LessonFlow({
                 </p>
               </Card>
             )}
-            {lesson.closing && <SeedCard text={lesson.closing} label={s.seed} color={color} />}
+            {lesson.closing && <SeedCard text={lesson.closing} label={s.seed} color={color} share={{ lang, day: lesson.day }} />}
             <div className="mt-auto pt-8">
               <Button
                 color={color}
@@ -272,6 +273,9 @@ export default function LessonFlow({
             <img src={art.proverb} alt="" className="mb-4 aspect-[600/260] w-full rounded-3xl object-cover" />
             <div className="flex flex-1 flex-col justify-center gap-4">
               <ProverbCard text={lesson.proverb} color={color} />
+              <div className="-mt-2 text-center">
+                <ShareQuote lang={lang} day={lesson.day} kind="proverb" text={lesson.proverb} color={color} />
+              </div>
               {LEADERS_WORDS[lesson.day] && (
                 <figure className="m-0 rounded-3xl bg-[#FFF4E6] p-5">
                   <div className="text-xs font-extrabold uppercase tracking-wider text-[#F76707]">{s.leadersWords}</div>
@@ -402,7 +406,7 @@ function NextTimeline({ beats, good, label }: { beats: { when: string; what: str
 
 // "Seed for today": the one thing to keep from the teaching, as a bold card.
 // The baobab grows from seeds; each day plants one.
-export function SeedCard({ text, label, color }: { text: string; label: string; color: string }) {
+export function SeedCard({ text, label, color, share }: { text: string; label: string; color: string; share?: { lang: Lang; day: number } }) {
   return (
     <div className="relative mt-8">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -420,6 +424,7 @@ export function SeedCard({ text, label, color }: { text: string; label: string; 
         <p className="relative mt-3 text-[20px] font-extrabold leading-snug [&_strong]:text-[#FFE8A3]">
           <Rich text={text} />
         </p>
+        {share && <ShareQuote lang={share.lang} day={share.day} kind="seed" text={text} color={color} light />}
       </div>
     </div>
   );
